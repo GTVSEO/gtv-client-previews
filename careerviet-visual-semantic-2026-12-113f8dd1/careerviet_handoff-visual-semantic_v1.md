@@ -7,7 +7,7 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 - Lỗi HTML vượt 2 MB ngày 26/11 không còn trên 3 trang mẫu (L1 nặng 1.039.441 byte ngày 30/12). Thứ tự gửi HTML vẫn sai: footer trước, danh sách tin nằm sau trong một khối ẩn. Máy chủ có bộ nhớ đệm riêng cho bot (`X-Bot-Cache`), nên khi nghiệm thu phải tải cả bằng UA Chrome và UA Googlebot.
 - Có 9 việc P0, đều do Dev làm. Ba việc nên làm chung một lượt: danh sách tin ra khỏi khối chờ (Suspense), còn 1 thẻ H1, sửa link phân trang trong HTML gốc.
 - Ngưỡng 5 tin cho link tầng con và ngân sách byte từng khối là đề xuất của GTV, chưa được khách duyệt.
-- Mục cần chốt trước khi Dev làm: cách xử lý H1 của Job Detail (sửa cơ học hay giữ nguyên chữ nhà tuyển dụng).
+- Vincent chốt 30/12/2026: H1 của Job Detail chỉ sửa cơ học, khẩu hiệu xuống dòng phụ nguyên văn; `title` trong schema giữ như nhà tuyển dụng gửi; tên tin trên thẻ dùng H3, tên công ty dùng `p`. Cần báo CareerViet trước khi Dev làm.
 - Trạng thái các việc khách đã nhận hoặc từ chối nằm trong `du-lieu-do/nguon/NGUON.md` (chỉ có ở bản nội bộ).
 
 ## Dev (Next.js, SSR, API): 61 việc
