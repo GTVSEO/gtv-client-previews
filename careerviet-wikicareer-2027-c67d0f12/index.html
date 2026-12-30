@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wiki Career 2027 (Q1) · Đề xuất Concept Umbrella &amp; Nội dung (CareerViet × GTV)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0693e3;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --accent: #9900ef;
+      --accent-soft: #f3e8ff;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --grad: linear-gradient(135deg, #0693e3 0%, #6366f1 55%, #9900ef 100%);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 32px;
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--grad);
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    h1 {
+      font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(26px, 3.8vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: 26px 0;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .section-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(21px, 2.6vw, 27px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      color: var(--ink-muted);
+      max-width: 820px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 920px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .hero-card { padding: 24px 20px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 34%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-purple { background: var(--accent-soft); color: #7e22ce; }
+    .badge-rose { background: var(--rose-soft); color: #be123c; }
+    .badge-emerald { background: var(--emerald-soft); color: #047857; }
+    .badge-amber { background: var(--amber-soft); color: #b45309; }
+
+    .card h3 {
+      font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .kv-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kv-list li {
+      font-size: 14.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .kv-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-list strong { color: var(--ink); }
+
+    .principles-bar {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+    }
+    .principles-bar ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+    .principles-bar li { margin-bottom: 4px; }
+
+    /* Umbrella highlight */
+    .umbrella-box {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .umbrella-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 10%, rgba(6, 147, 227, 0.35), transparent 55%);
+      pointer-events: none;
+    }
+    .umbrella-title {
+      font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 6px 0 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .umbrella-note {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 4-episode flow */
+    .ep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .ep-card.ep-1 { border-top: 4px solid var(--rose); }
+    .ep-card.ep-2 { border-top: 4px solid var(--primary); }
+    .ep-card.ep-3 { border-top: 4px solid var(--emerald); }
+    .ep-card.ep-4 { border-top: 4px solid var(--accent); }
+    .ep-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .ep-title {
+      font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .ep-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .ep-meta p { margin-bottom: 6px; }
+    .ep-bridge {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13px;
+      color: var(--primary-dark);
+      font-style: italic;
+    }
+
+    /* Timeline bar */
+    .timeline-bar {
+      display: flex;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .tl-seg {
+      padding: 10px 8px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 680px) {
+      .timeline-bar { flex-direction: column; }
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 640px;
+    }
+    th {
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Takeaway box */
+    .takeaway-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .takeaway-box ol {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .takeaway-box li {
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+
+    /* Step cards for keynote */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .step-time {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+    .step-card ul {
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+    .step-card li { margin-bottom: 6px; }
+
+    /* Interactive Decision Panel */
+    .decision-panel {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .decision-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .decision-item:last-of-type { border-bottom: none; }
+    @media (max-width: 720px) {
+      .decision-item { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .decision-q {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .decision-q span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-btn {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .choice-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .action-bar {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-primary {
+      background: var(--grad);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .copy-status {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      display: none;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <span class="brand-tag">Wiki Career 2027 · CareerViet × GTV SEO</span>
+      <nav class="nav-links">
+        <a href="#hinh-thuc">1. Hai phương án tổ chức</a>
+        <a href="#umbrella">2. Umbrella &amp; 4 số</a>
+        <a href="#so-1">3. Chi tiết Số 1</a>
+        <a href="#chot">4. Chốt phương án</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow">Tài liệu đề xuất &amp; chốt nội dung · Q1/2027</span>
+        <h1>Đề xuất Concept Umbrella &amp; Cấu trúc Chuỗi 4 Số Wiki Career 2027</h1>
+        <p class="hero-sub">
+          Tài liệu tổng hợp đề xuất điều chỉnh chủ đề, mạch nối 4 số và kịch bản Số 1 để CareerViet và GTV SEO thống nhất nhanh trước khi mở đăng ký. Trọng tâm là ngôn ngữ đời thường, không kỹ thuật, giúp người mới dùng AI áp dụng được ngay tuần sau.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">Đơn vị phối hợp</div>
+            <div class="meta-value">CareerViet × GTV SEO × Hoa Sen Home</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Diễn giả Số 1</div>
+            <div class="meta-value">Đỗ Anh Việt (CEO GTV) &amp; HR Director Hoa Sen Home</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Mốc Số 1 dự kiến</div>
+            <div class="meta-value">14:00, Thứ Tư 20/01/2027 (hoặc 19, 21/01)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Ngày lập bản đề xuất</div>
+            <div class="meta-value">31/12/2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 2 OPTIONS -->
+    <section id="hinh-thuc">
+      <div class="section-head">
+        <span class="section-num">Phần 01 · Định vị tệp khán giả</span>
+        <h2>Hai phương án hình thức tổ chức đang cân nhắc</h2>
+        <p class="section-desc">
+          Mỗi số trong chuỗi có thể mở rộng hoặc dịch chuyển tệp người nghe theo chủ đề, nhưng cả 4 số bám chung một trục nội dung. Việc chốt rõ Option 1 hay Option 2 cho Số 1 sẽ giúp chọn đúng ví dụ minh họa và kịch bản demo.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-rose">Option 1 · Offline tại Hoa Sen Home</span>
+          <h3>Quy mô tập trung (50–70 khách mời)</h3>
+          <ul class="kv-list">
+            <li><strong>Hình thức:</strong> Tổ chức trực tiếp tại Hoa Sen Home theo thư mời riêng (có thể kèm livestream nếu làm Hybrid).</li>
+            <li><strong>Tệp khán giả chính:</strong> Khách hàng doanh nghiệp của CareerViet, CEO, quản lý, đông nhân sự phòng HCNS và đội ngũ retail của Hoa Sen Home.</li>
+            <li><strong>Trình độ AI phổ biến:</strong> Mới dùng AI vài tháng ở mức cơ bản, chủ yếu hỏi đáp lẻ tẻ, không chuyên kỹ thuật.</li>
+            <li><strong>Lợi thế:</strong> Tương tác trực tiếp sâu, kết nối B2B và tham quan showroom.</li>
+            <li><strong>Định hướng ví dụ &amp; demo:</strong> Bám sát bài toán vận hành chuỗi bán lẻ và công việc của phòng HCNS.</li>
+          </ul>
+        </div>
+
+        <div class="card card-featured">
+          <span class="badge badge-blue">Option 2 · Online Webinar Mass Audience</span>
+          <h3>Quy mô rộng (Dự kiến thu phí ~100.000đ/vé)</h3>
+          <ul class="kv-list">
+            <li><strong>Hình thức:</strong> Webinar trực tuyến mở rộng cho cộng đồng CareerViet và GTV. Mức phí nhỏ giúp lọc người tham dự nghiêm túc.</li>
+            <li><strong>Tệp khán giả chính:</strong> Người đi làm đa ngành, trưởng nhóm, quản lý cấp trung trên toàn quốc.</li>
+            <li><strong>Đồng diễn giả Số 1:</strong> Đỗ Anh Việt (CEO GTV) đồng dẫn cùng HR Director Hoa Sen Home.</li>
+            <li><strong>Lợi thế:</strong> Phủ rộng, tạo phễu lớn cho cả chuỗi 4 số và giữ tỷ lệ quay lại cao giữa các tập.</li>
+            <li><strong>Định hướng ví dụ &amp; demo:</strong> Mở rộng bài toán cho cả văn phòng, HCNS và kinh doanh/bán lẻ để mọi nhóm nghề đều áp dụng được.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="principles-bar">
+        <strong>Nguyên tắc thiết kế nội dung chung cho cả 2 Option:</strong>
+        <ul>
+          <li>Không dùng thuật ngữ kỹ thuật nặng và không yêu cầu người nghe biết lập trình.</li>
+          <li>Mọi ví dụ và demo đều chạy trực tiếp trên công cụ AI phổ thông (bản miễn phí hoặc gói 20 USD/tháng).</li>
+          <li>Tránh lý thuyết quản trị vĩ mô; ưu tiên cách làm cụ thể để thứ Hai người nghe áp dụng được ngay.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: UMBRELLA & 4 EPISODES -->
+    <section id="umbrella">
+      <div class="section-head">
+        <span class="section-num">Phần 02 · Concept Umbrella &amp; Lộ trình Q1/2027</span>
+        <h2>Đề xuất Concept Umbrella mới và mạch nối 4 số</h2>
+        <p class="section-desc">
+          Điều chỉnh nhẹ tên gọi so với brief nháp để bỏ cảm giác học thuật (<em>"tái định hình tổ chức"</em>) và bỏ thuật ngữ dễ gây hiểu nhầm cho người mới (<em>"Bộ não thứ hai"</em>).
+        </p>
+      </div>
+
+      <div class="umbrella-box">
+        <span class="badge badge-blue" style="margin-bottom: 6px;">Phương án A · Khuyên chọn</span>
+        <div class="umbrella-title">Nâng cấp cách làm việc thời AI: Từ dùng lẻ tẻ đến làm việc có chuẩn</div>
+        <div class="umbrella-note">
+          Trúng thẳng thực tế của hầu hết doanh nghiệp hiện nay (nhân sự dùng AI tự phát, kết quả lệch nhau). Dễ hiểu với cả sếp lẫn nhân viên, hợp cho cả Option 1 (Offline) lẫn Option 2 (Webinar thu phí 100k).
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px; padding: 16px 20px; background: var(--surface-alt);">
+        <span class="badge badge-purple" style="margin-bottom: 4px;">Phương án B · Bám sát tên Wiki Career</span>
+        <p style="font-size: 14.5px; color: var(--ink);">
+          <strong>Tái thiết nghề nghiệp thời AI: Sếp dẫn đường, nhân sự nâng cấp.</strong>
+          <span style="color: var(--ink-muted);">Phù hợp nếu CareerViet muốn nhấn mạnh yếu tố định hướng sự nghiệp dài hạn.</span>
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="ep-card ep-1">
+          <div>
+            <div class="ep-num">SỐ 1 · 20/01 · QUẢN TRỊ</div>
+            <div class="ep-title">Sếp dẫn đội ngũ làm việc cùng AI (không cần kỹ thuật)</div>
+            <div class="ep-meta">
+              <p><strong>Tệp chính:</strong> Quản lý, trưởng nhóm, HR, CEO</p>
+              <p><strong>Trọng tâm:</strong> Chuyển đội nhóm từ "mạnh ai nấy hỏi ChatGPT" sang làm việc có chuẩn và kiểm soát được chất lượng.</p>
+              <p><strong>Quà tặng:</strong> Bộ 5 mẫu giao việc và kiểm tra kết quả bằng AI cho quản lý.</p>
+            </div>
+          </div>
+          <div class="ep-bridge">Câu nối → Khi sếp đã đặt chuẩn, làm sao gom tài liệu của nhóm vào một chỗ để ai dùng AI cũng ra kết quả đều tay?</div>
+        </div>
+
+        <div class="ep-card ep-2">
+          <div>
+            <div class="ep-num">SỐ 2 · 23–25/02 · HỆ THỐNG</div>
+            <div class="ep-title">Đóng gói quy trình thành "trợ lý AI" dùng chung</div>
+            <div class="ep-meta">
+              <p><strong>Thay cho:</strong> "Bộ não thứ hai bằng AI"</p>
+              <p><strong>Tệp chính:</strong> Quản lý, HCNS, chuyên viên văn phòng</p>
+              <p><strong>Trọng tâm:</strong> Gom quy định, biểu mẫu và kinh nghiệm xử lý việc cho AI đọc để tránh trả lời chung chung.</p>
+              <p><strong>Quà tặng:</strong> Bộ khung chuẩn bị tài liệu đầu vào cho trợ lý AI.</p>
+            </div>
+          </div>
+          <div class="ep-bridge">Câu nối → Khi công việc đã chuẩn hóa bằng AI, thị trường 2027 sẽ tuyển và đánh giá nhân sự theo tiêu chuẩn nào?</div>
+        </div>
+
+        <div class="ep-card ep-3">
+          <div>
+            <div class="ep-num">SỐ 3 · 09–11/03 · THỊ TRƯỜNG</div>
+            <div class="ep-title">Tiêu chuẩn nhân sự 2027: Việc nào giao AI, việc nào người giữ?</div>
+            <div class="ep-meta">
+              <p><strong>Tệp chính:</strong> Người đi làm, ứng viên, HR, quản lý</p>
+              <p><strong>Trọng tâm:</strong> Đọc xu hướng tuyển dụng từ CareerViet; phân biệt người "biết gõ lệnh" với người "làm chủ việc cùng AI".</p>
+              <p><strong>Quà tặng:</strong> Bảng tự chấm năng lực làm việc cùng AI 2027.</p>
+            </div>
+          </div>
+          <div class="ep-bridge">Câu nối → Đã nhìn rõ khoảng trống năng lực, mỗi người và trưởng nhóm nên nâng cấp 90 ngày tới từ đâu?</div>
+        </div>
+
+        <div class="ep-card ep-4">
+          <div>
+            <div class="ep-num">SỐ 4 · 30/03–01/04 · NÂNG CẤP</div>
+            <div class="ep-title">Lộ trình 90 ngày nâng cấp năng lực làm việc thời AI</div>
+            <div class="ep-meta">
+              <p><strong>Tệp chính:</strong> Mass audience (nhân sự, trưởng nhóm, quản lý)</p>
+              <p><strong>Trọng tâm:</strong> Kế hoạch thực hành theo tuần để áp AI vào 1–2 đầu việc cốt lõi theo từng nhóm nghề (văn phòng, HCNS, bán lẻ).</p>
+              <p><strong>Quà tặng:</strong> Mẫu lộ trình nâng cấp năng lực 90 ngày.</p>
+            </div>
+          </div>
+          <div class="ep-bridge">Tổng kết chuỗi Q1/2027 và mở hướng sang chuỗi Q2.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EPISODE 1 DEEP DIVE -->
+    <section id="so-1">
+      <div class="section-head">
+        <span class="section-num">Phần 03 · Kịch bản chi tiết Số 1 (Buổi mở màn)</span>
+        <h2>Cấu trúc 90 phút &amp; Phân vai rõ giữa GTV và Hoa Sen Home</h2>
+        <p class="section-desc">
+          Giữ nguyên khung 90 phút của CareerViet, làm sắc nét vai trò từng diễn giả để không trùng lặp nội dung và đảm bảo người mới dùng AI nghe là áp dụng được.
+        </p>
+      </div>
+
+      <!-- Visual 90-min bar -->
+      <div class="timeline-bar" aria-label="Phân bổ thời lượng 90 phút">
+        <div class="tl-seg" style="flex: 5; background: #64748b;">Khai mạc 5'</div>
+        <div class="tl-seg" style="flex: 25; background: #1e3a8a;">Bàn tròn CEO × HR · 25'</div>
+        <div class="tl-seg" style="flex: 30; background: #e11d48;">CEO Thực Chiến (GTV) · 30'</div>
+        <div class="tl-seg" style="flex: 15; background: #059669;">Hậu trường HSH · 15'</div>
+        <div class="tl-seg" style="flex: 10; background: #7c3aed;">Hỏi đáp 10'</div>
+        <div class="tl-seg" style="flex: 5; background: #475569;">Kết 5'</div>
+      </div>
+
+      <!-- Part 1: Panel -->
+      <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; margin-bottom: 10px;">
+        A. Bàn tròn CEO × HR Director Hoa Sen Home (25 phút): "Khi AI vào công ty: Sếp và HR đang đối mặt điều gì?"
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 6%;">#</th>
+              <th style="width: 34%;">Câu hỏi điều phối</th>
+              <th style="width: 22%;">Đơn vị trả lời chính</th>
+              <th style="width: 38%;">Góc chia sẻ dự kiến</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>AI đang thay đổi cách đội ngũ làm việc hằng ngày ra sao?</td>
+              <td>Cả hai đơn vị</td>
+              <td>Mở bối cảnh thực tế: khoảng cách giữa kỳ vọng của lãnh đạo và thực tế nhân sự đang dùng AI tự phát.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Trong năm 2027, nhóm công việc nào tăng nhu cầu và nhóm nào giảm?</td>
+              <td>HR Director Hoa Sen Home</td>
+              <td>Góc nhìn từ chuỗi bán lẻ và khối vận hành/HCNS quy mô lớn.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Doanh nghiệp đang điều chỉnh cách tuyển dụng và đánh giá nhân sự thế nào?</td>
+              <td>HR Director Hoa Sen Home</td>
+              <td>Tiêu chí mới khi phỏng vấn và đánh giá hiệu suất trong thời AI.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Nhà quản lý cần bổ sung 3 năng lực cốt lõi nào để không bị tụt lại?</td>
+              <td>CEO GTV</td>
+              <td>3 năng lực không cần kỹ thuật: (1) Biết tách việc lặp cho AI và giữ việc phán đoán cho người, (2) Biết đặt chuẩn đầu ra rõ trước khi giao, (3) Biết kiểm tra lỗi ngầm của AI.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td>Một CEO trực tiếp dẫn dắt đội ngũ làm việc cùng AI hằng ngày ra sao?</td>
+              <td>CEO GTV <em>(mở Keynote)</em></td>
+              <td>Câu chuyện thật tại GTV: sếp không chỉ hô hào nhân viên dùng AI, mà tự làm mẫu trước, đóng gói thành chuẩn rồi mới đưa xuống nhóm.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Part 2: Keynote -->
+      <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; margin: 24px 0 10px;">
+        B. Keynote "CEO Thực Chiến" (30 phút): Từ "mạnh ai nấy dùng ChatGPT" đến đội ngũ làm việc chuẩn AI
+      </h3>
+
+      <div class="takeaway-box">
+        <span class="badge badge-purple" style="margin-bottom: 4px;">3 Key Takeaway cho truyền thông (theo yêu cầu Slide 9)</span>
+        <ol>
+          <li>Nhận diện đúng 3 lý do khiến nhân sự đã dùng AI nhưng năng suất đội nhóm chưa tăng.</li>
+          <li>Nắm vững quy tắc 2 làn việc (AI làm phần nháp và tổng hợp, người giữ phần quyết định và kiểm chứng) kèm cách đặt chuẩn đầu ra.</li>
+          <li>Có ngay lộ trình 30 ngày và bộ 5 mẫu áp dụng để đưa AI vào một đầu việc thật của nhóm ngay tuần sau.</li>
+        </ol>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 18px;">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="badge badge-rose" style="margin: 0;">Phần 1</span>
+            <span class="step-time">~7 phút</span>
+          </div>
+          <h3>Bắt đúng bệnh: Vì sao có AI nhưng nhóm chưa nhanh hơn?</h3>
+          <ul>
+            <li>Nhân viên dùng AI lén lút vì ngại bị đánh giá là lười.</li>
+            <li>10 người hỏi AI ra 10 kiểu lệch chuẩn, sếp tốn thêm thời gian sửa.</li>
+            <li>Dùng AI làm nhanh việc cũ nhưng vẫn giữ nguyên các bước trung gian thừa.</li>
+          </ul>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="badge badge-blue" style="margin: 0;">Phần 2</span>
+            <span class="step-time">~15 phút</span>
+          </div>
+          <h3>3 nguyên tắc thực chiến tại GTV &amp; Demo trực tiếp</h3>
+          <ul>
+            <li><strong>Nguyên tắc 1:</strong> Đưa "bộ chuẩn + bối cảnh thật" thay vì dạy mẹo viết câu lệnh.</li>
+            <li><strong>Nguyên tắc 2:</strong> Chia rõ 2 làn việc (AI nháp và tổng hợp, người quyết định và duyệt lỗi).</li>
+            <li><strong>Demo sống (5–7'):</strong> Chạy trên giao diện chat cơ bản (chọn Kịch bản A hoặc B ở dưới).</li>
+            <li><strong>Nguyên tắc 3:</strong> Làm thắng ở 1 nhóm nhỏ, đo bằng giờ tiết kiệm thật rồi nhân rộng.</li>
+          </ul>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="badge badge-emerald" style="margin: 0;">Phần 3</span>
+            <span class="step-time">~8 phút</span>
+          </div>
+          <h3>Lộ trình 30 ngày cho quản lý không rành kỹ thuật</h3>
+          <ul>
+            <li><strong>Tuần 1:</strong> Chọn đúng 1 đầu việc lặp lại hàng tuần (tốn từ 2 giờ trở lên).</li>
+            <li><strong>Tuần 2:</strong> Quản lý tự chạy thử với AI đến khi đạt 70–80% yêu cầu và lưu mẫu.</li>
+            <li><strong>Tuần 3–4:</strong> Đưa mẫu cho cả nhóm dùng, giữ bước duyệt cuối ở người và đo kết quả.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2 Demo Options -->
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-amber">Kịch bản Demo A · Ưu tiên Option 1 (Offline Retail)</span>
+          <h3>Phân tích phản hồi khách hàng chuỗi cửa hàng</h3>
+          <p style="font-size: 14.5px; color: var(--ink-muted);">
+            Đưa 1 file mẫu tổng hợp phản hồi khách hàng từ nhiều cửa hàng kèm bộ tiêu chí đánh giá dịch vụ của quản lý. Trong 2 phút, AI phân nhóm 3 vấn đề lặp lại nhiều nhất theo từng điểm bán và đề xuất đầu việc cho buổi họp đầu tuần.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-emerald">Kịch bản Demo B · Hợp cả Offline &amp; Webinar Mass</span>
+          <h3>Trợ lý tra cứu quy định &amp; chính sách nội bộ</h3>
+          <p style="font-size: 14.5px; color: var(--ink-muted);">
+            Đưa 1 bộ quy định nội bộ hoặc chính sách nhân sự dài 10–15 trang, dựng nhanh khung hỏi đáp giúp nhân viên mới và quản lý tra cứu đúng quy định trong vài giây thay vì nhắn hỏi lặp lại phòng HCNS.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE SIGN-OFF -->
+    <section id="chot">
+      <div class="section-head">
+        <span class="section-num">Phần 04 · Chốt phương án nhanh</span>
+        <h2>6 hạng mục cần CareerViet và GTV thống nhất</h2>
+        <p class="section-desc">
+          Bấm chọn phương án mong muốn ở từng dòng bên dưới, sau đó bấm <strong>Sao chép tóm tắt lựa chọn</strong> để gửi nhanh qua Zalo/Email, hoặc mở bản Google Docs để comment chi tiết từng đoạn.
+        </p>
+      </div>
+
+      <div class="decision-panel">
+        <div class="decision-item" data-key="1. Hình thức Số 1">
+          <div class="decision-q">1. Hình thức tổ chức Số 1<span>Quyết định quy mô và độ rộng ví dụ</span></div>
+          <div class="choice-group">
+            <button type="button" class="choice-btn" data-val="Option 1: Offline 50–70 người tại Hoa Sen Home">Option 1: Offline tại Hoa Sen Home (50–70 người)</button>
+            <button type="button" class="choice-btn active" data-val="Option 2: Online Webinar Mass Audience (thu phí ~100k)">Option 2: Webinar Mass Audience (~100k)</button>
+            <button type="button" class="choice-btn" data-val="Hybrid (Offline tại Hoa Sen Home + Livestream)">Hybrid (Offline + Livestream)</button>
+          </div>
+        </div>
+
+        <div class="decision-item" data-key="2. Concept Umbrella">
+          <div class="decision-q">2. Concept Umbrella 4 số<span>Cái dù truyền thông chung cho Q1/2027</span></div>
+          <div class="choice-group">
+            <button type="button" class="choice-btn active" data-val="Phương án A: Nâng cấp cách làm việc thời AI (Từ dùng lẻ tẻ đến làm việc có chuẩn)">Phương án A (Khuyên chọn): Từ dùng lẻ tẻ đến làm việc có chuẩn</button>
+            <button type="button" class="choice-btn" data-val="Phương án B: Tái thiết nghề nghiệp thời AI (Sếp dẫn đường, nhân sự nâng cấp)">Phương án B: Tái thiết nghề nghiệp thời AI</button>
+          </div>
+        </div>
+
+        <div class="decision-item" data-key="3. Mạch 4 số & Tên Số 2">
+          <div class="decision-q">3. Điều chỉnh tên Số 2 &amp; quà tặng<span>Bỏ tên kỹ thuật "Bộ não thứ hai" và "AI Skill"</span></div>
+          <div class="choice-group">
+            <button type="button" class="choice-btn active" data-val="Đồng ý đổi Số 2 sang 'Đóng gói quy trình thành trợ lý AI' và đổi tên quà tặng dễ hiểu">Đồng ý điều chỉnh theo đề xuất</button>
+            <button type="button" class="choice-btn" data-val="Giữ nguyên tên cũ theo brief nháp">Giữ nguyên tên trong brief nháp</button>
+          </div>
+        </div>
+
+        <div class="decision-item" data-key="4. Kịch bản Demo Số 1">
+          <div class="decision-q">4. Kịch bản Demo Keynote Số 1<span>Thay cho ví dụ tóm tắt báo cáo tuần</span></div>
+          <div class="choice-group">
+            <button type="button" class="choice-btn" data-val="Demo A: Phân tích phản hồi khách hàng chuỗi cửa hàng">Demo A: Phản hồi khách hàng chuỗi bán lẻ</button>
+            <button type="button" class="choice-btn active" data-val="Demo B: Trợ lý tra cứu quy định &amp; chính sách nội bộ">Demo B: Trợ lý tra cứu quy định nội bộ</button>
+          </div>
+        </div>
+
+        <div class="decision-item" data-key="5. Lịch tổ chức Số 1">
+          <div class="decision-q">5. Ngày tổ chức Số 1 (14:00)<span>Theo 3 phương án lịch của CareerViet</span></div>
+          <div class="choice-group">
+            <button type="button" class="choice-btn" data-val="Thứ Ba 19/01/2027">Thứ Ba 19/01</button>
+            <button type="button" class="choice-btn active" data-val="Thứ Tư 20/01/2027 (đề xuất)">Thứ Tư 20/01 (đề xuất)</button>
+            <button type="button" class="choice-btn" data-val="Thứ Năm 21/01/2027">Thứ Năm 21/01</button>
+          </div>
+        </div>
+
+        <div class="decision-item" data-key="6. Đơn vị đào tạo cuối buổi">
+          <div class="decision-q">6. Tên đơn vị đào tạo (nếu giới thiệu khóa AI)<span>Tách rõ GTV SEO Agency và The AI Growth (TAG)</span></div>
+          <div class="choice-group">
+            <button type="button" class="choice-btn active" data-val="Ghi rõ The AI Growth (TAG) nếu giới thiệu khóa học AI, giữ GTV SEO cho vai trò đối tác chuyên môn">Tách rõ GTV SEO và The AI Growth (TAG)</button>
+            <button type="button" class="choice-btn" data-val="Chỉ đứng vai trò chia sẻ chuyên môn GTV SEO, không giới thiệu khóa học">Chỉ chia sẻ chuyên môn, không giới thiệu khóa học</button>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <button type="button" id="copySummaryBtn" class="btn-primary">Sao chép tóm tắt lựa chọn</button>
+            <a href="https://docs.google.com/document/d/1mfEL8Ld8ByoBWwjJjWXMK79tXKUlTFrhUL-tOf-9qJM/edit?usp=drivesdk" target="_blank" rel="noopener" class="btn-secondary">Mở bản Google Docs để comment</a>
+          </div>
+          <span id="copyStatus" class="copy-status">Đã sao chép vào bộ nhớ tạm.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Tài liệu trao đổi nội bộ giữa CareerViet và GTV SEO · Wiki Career 2027 (Q1) · Không công khai trên công cụ tìm kiếm.
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.choice-group').forEach(function(group) {
+      group.addEventListener('click', function(e) {
+        var btn = e.target.closest('.choice-btn');
+        if (!btn) return;
+        group.querySelectorAll('.choice-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', function() {
+      var lines = ['CHỐT PHƯƠNG ÁN WIKI CAREER 2027 (Q1) - CAREERVIET x GTV:'];
+      document.querySelectorAll('.decision-item').forEach(function(item) {
+        var key = item.getAttribute('data-key');
+        var active = item.querySelector('.choice-btn.active');
+        var val = active ? active.getAttribute('data-val') : 'Chưa chọn';
+        lines.push('- ' + key + ': ' + val);
+      });
+      var text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(function() {
+        var status = document.getElementById('copyStatus');
+        status.style.display = 'inline';
+        setTimeout(function() { status.style.display = 'none'; }, 3000);
+      });
+    });
+  </script>
+</body>
+</html>
