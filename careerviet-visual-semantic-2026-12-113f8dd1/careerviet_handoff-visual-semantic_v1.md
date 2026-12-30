@@ -10,7 +10,7 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 - Mục cần chốt trước khi Dev làm: cách xử lý H1 của Job Detail (sửa cơ học hay giữ nguyên chữ nhà tuyển dụng).
 - Trạng thái các việc khách đã nhận hoặc từ chối nằm trong `du-lieu-do/nguon/NGUON.md` (chỉ có ở bản nội bộ).
 
-## Dev (Next.js, SSR, API): 58 việc
+## Dev (Next.js, SSR, API): 61 việc
 
 | Mức | Mã | Trang | Việc | Vì sao | Nghiệm thu |
 |---|---|---|---|---|---|
@@ -58,6 +58,8 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 | P1 | C2-7 | Detail | In từ máy chủ một câu tóm tắt ngay sau H1, ghép từ chức danh, tỉnh, hình thức, kinh nghiệm, hạn nộp; thiếu trường nào thì bỏ cụm đó. | D1 và D2 không có câu tóm tắt nào trong màn đầu; mô tả công việc bắt đầu ở y 1.028 và 970. | curl D1 và D2: câu tóm tắt nằm ngay sau thẻ đóng H1, không có cụm trống. |
 | P1 | D1-2 | Listing | Đặt thứ tự khối sau danh sách trong một cấu hình theo số tin: từ 50 tin hiện đủ khối, 15 đến 49 tin bỏ Tìm hẹp hơn, dưới 15 tin chỉ còn danh sách, nội dung ngắn và 1 link trang cha. Mỗi trang chỉ có 1 Contextual Border. | Hiện mục giới thiệu CareerViet, hỏi đáp và dữ kiện nằm liền nhau, không có ranh giới; mỗi loại trang lại cần số khối khác nhau. | Mở L1, L2, L3 và xem HTML gốc: thứ tự H2 trùng cây heading phần D; đường kẻ ranh giới xuất hiện đúng 1 lần. |
 | P1 | D1-6 | Detail | Sửa mẫu meta description: dùng câu "{công ty} tuyển {chức danh} tại {quận, tỉnh}, trả {lương}, yêu cầu {kinh nghiệm}, nhận hồ sơ đến {hạn}"; thiếu trường nào bỏ vế đó, công ty trống thì ghi "Công ty ẩn danh qua CareerViet". | D1 đang ra "lương Lương:  22 - 30 Triệu VND"; D2 bắt đầu bằng "tuyển dụng" vì trống tên công ty. | Xem mã nguồn D1 và D2: thẻ meta description không có "lương Lương", câu bắt đầu bằng tên công ty hoặc "Công ty ẩn danh". |
+| P1 | E1-1 | Listing | Sửa mẫu meta description Listing: thay "cập nhập" bằng "cập nhật", bỏ "doanh nghiệp uy tín, lương cao, phúc lợi tốt", điền số công ty và lương trung vị kèm số tin làm mẫu. Thiếu số thì bỏ vế đó. | Meta của L1 và L2 sai chính tả, và lời tự khen giống nhau trên mọi trang. | Xem mã nguồn L1, L2: thẻ meta description không có "cập nhập" và "uy tín"; có số công ty trùng câu tóm tắt dưới H1. |
+| P1 | E1-7 | Detail | In thêm một link chữ từ máy chủ ở cuối phần tin: "Việc làm {ngành} tại {tỉnh}", trỏ tới trang Ngành x Tỉnh (ví dụ L1). Lấy URL từ dữ liệu BreadcrumbList đang có. | 0 trên 40 tin có thẻ link sang L1, dù 20 tin có ghi URL này trong mã. Trang ngành toàn quốc và trang tỉnh đang nhận link thay. | Xem mã nguồn D1: có thẻ a href chứa ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html, chữ link là tên ngành và tỉnh. |
 | P2 | A2-6 | Detail | Tin không có số lương: hiện "Lương chưa công bố" và link sang trang lương của chức danh trên VietnamSalary. Tin ẩn tên: hiện "Công ty ẩn danh". | 19/40 tin đo ghi "Cạnh tranh"; TopCV, VietnamWorks đã có link mức lương ở vị trí này. | Mở D2: thấy hai cụm chữ mới, link VietnamSalary trả mã 200. |
 | P2 | A4-5 | Listing | Gắn sự kiện GA4 cho lượt bấm tab và chip: tên tab, nhãn chip, vị trí chip. | Chưa có số để biết ứng viên dùng trục nào. | Bấm 1 chip, GA4 DebugView nhận đúng 1 sự kiện có đủ 3 tham số. |
 | P2 | A5-3 | Listing | Trong cùng lượt sửa thẻ: tên việc đổi từ h2 sang h3, tên công ty từ h3 sang p, thêm một h2 '{số tin} tin {ngành} đang tuyển' trước danh sách. | 98/109 thẻ H2 và H3 của L1 nằm trong thẻ tin, lấn 8 mục nội dung cùng cấp. Tháng 11 hoãn vì lợi ích nhỏ; nay làm kèm vì file mẫu thẻ phải mở để sửa A5-1 và A5-2. | Đếm trong view-source của L1: 9 thẻ h2, 53 thẻ h3 (50 tên việc và 3 câu hỏi, đổi theo số câu hỏi), không có h3 nào chứa link /nha-tuyen-dung/. |
@@ -72,6 +74,7 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 | P2 | C2-10 | Detail | Đổi 3 biểu tượng layers, calendar_today, event từ font Material Icons sang SVG. | Khi font không tải, chữ tên biểu tượng đè lên nhãn. | Chặn font trong DevTools rồi tải lại: không thấy chữ layers, calendar_today, event. |
 | P2 | C2-13 | Detail | Lọc khối link khu vực cuối trang theo tỉnh của tin, bỏ mục "Việc làm Khác" bị lặp và địa danh nước ngoài. | D1 có 121 link khu vực, "Khác" xuất hiện 2 lần. | Đếm link trong khối trên D1: không có mục trùng tên. |
 | P2 | D1-7 | Cả hai | Dọn heading không phải tên mục: "Xem thêm" (L3), "Dành cho nhà tuyển dụng", "Từ khoá / Kỹ năng", "Gợi ý hồ sơ" (Detail); đổi "Thông tin khác" từ H3 thành H2; "Các công việc tương tự" chỉ in 1 lần. | Các nhãn giao diện đang nằm chung dàn ý với nội dung; "Thông tin khác" đang bị hiểu là mục con của địa điểm. | Trích heading từ HTML gốc D1, D2, L3 và so với cây heading phần D. |
+| P2 | E1-8 | Cả hai | Sửa alt: logo mặc định dùng alt rỗng, logo tin ẩn danh không ghi "CareerViet", banner "matching-ai" đổi thành câu mô tả công dụng. Thêm caption cho bảng lương L1 và bỏ căn đều hai bên trong ô bảng. | 6 lượt ảnh trên L1 là logo mặc định nhưng alt ghi tên công ty; D2 ghi "CareerViet" cho một công ty ẩn danh; chữ trong ô bảng bị giãn ở 390px. | Xem mã nguồn L1 và D2: không còn alt "matching-ai"; bảng lương có thẻ caption; ở 390px chữ trong ô không giãn. |
 
 ## Product/CMS (form đăng tin HR): 13 việc
 
@@ -109,7 +112,7 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 | P2 | C1-12 | Listing | Canh trái ô bảng lương ở 390 (ML-12). | Canh đều hai bên làm chữ giãn. | Mở bảng lương L1 ở 390: khoảng cách giữa các chữ đều nhau. |
 | P2 | C2-11 | Detail | Tăng vùng bấm menu, "Xem thêm", chia sẻ cuối tin lên từ 44x44px; thêm aria-label cho 3 biểu tượng ở thanh đáy và hiện chữ "Lưu". | Hiện là 24x30, 112x32, 32x32px; thanh đáy ở 390 mất hết chữ của việc phụ. | DevTools: khung các nút từ 44x44; trình đọc màn hình đọc được tên 3 nút. |
 
-## Content/SEO: 12 việc
+## Content/SEO: 19 việc
 
 | Mức | Mã | Trang | Việc | Vì sao | Nghiệm thu |
 |---|---|---|---|---|---|
@@ -120,11 +123,18 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 | P1 | D1-3 | Listing | L2: đổi "dược sĩ bệnh viện" thành "dược sĩ" ở 5 H2, thêm H3 "Dược sĩ bệnh viện và dược lâm sàng" đứng đầu mục vị trí. | H1 và danh sách nói về dược sĩ nói chung, còn 5 trên 6 H2 chỉ nói dược sĩ bệnh viện. | Mở L2, đếm H2 có chữ "bệnh viện": 0. H3 đầu tiên của mục vị trí có chữ "bệnh viện". |
 | P1 | D1-4 | Listing | L3: dùng "Củ Chi" ở mọi H2, giải thích một lần quan hệ giữa huyện Củ Chi cũ và các xã sau sáp nhập trong hỏi đáp. | H1 ghi "Huyện Củ Chi", 4 H2 ghi "Xã Củ Chi", trong khi bài nói xã chỉ là một phần địa bàn cũ. | Mở L3, tìm "Xã Củ Chi" trong H2: 0 kết quả; hỏi đáp có câu giải thích địa giới. |
 | P1 | D1-5 | Listing | Viết lại câu đầu của mỗi H2 theo bảng Predicate; thay "hơn 500 nhà tuyển dụng" và "hơn 55% tin" bằng biến dùng chung với câu tóm tắt dưới H1. | Danh sách tin cho ra 480 công ty và 52,7% tin có số lương, khác số trong bài. | Đọc câu đầu của từng H2 trên L1: có chủ thể, động từ và số; số công ty trong bài bằng số dưới H1. |
+| P1 | E1-2 | Listing | L1: thêm 8 cụm đạt ngưỡng vào đúng mục theo Bảng 2: hóa đơn, quy định, kỹ năng, sử dụng phần mềm kế toán, mới ra trường, thực tập sinh kế toán, mức lương phổ biến, Thủ Đức. Thêm Tân Bình vào mục Khu vực. | Các cụm này có ở 3 trên 5 trang đối thủ và 0 lần trên L1. Thủ Đức là nơi nhiều tin nhất (127 tin). | Tìm từng cụm trên L1: mỗi cụm có ít nhất 1 lần, nằm trong câu có dữ kiện; câu đầu mục Khu vực có 3 quận kèm số tin. |
+| P1 | E1-3 | Listing | L1: thay đoạn mở và đoạn sau bảng lương bằng bản viết lại ở Bảng 5; thay câu đầu của mục Vị trí, Chế độ, Yêu cầu, Khu vực theo Bảng 3. | Câu đầu của 4 mục chưa trả lời heading hoặc thiếu số tin; khoảng lương trong bài lệch với danh sách tin. | Đọc riêng câu đầu của từng H2: có tên nghề, địa danh và con số. |
+| P1 | E1-4 | Listing | L3: viết lại theo Bảng 5 và cây heading phần D; gỡ 12 khoảng lương không có nguồn, thay bằng lương trung vị của 38 tin ghi rõ lương. | 3 trên 4 mục có nội dung của L3 không có con số nào; khoảng lương không ghi nguồn và ngày. | Mở L3: mỗi H2 có ít nhất một số kèm ngày; không còn đoạn về địa đạo, diện tích, dân số. |
+| P1 | E1-5 | Listing | L2: thêm H3 "Dược sĩ nhà máy và khối chất lượng" với số tin, lương QC và yêu cầu GMP nếu tin có ghi. Bỏ link sang bài việc làm thêm tại nhà. | Truy vấn "tuyển dụng dược sĩ nhà máy" đứng thứ 5 về click của L2 nhưng bài chỉ nhắc nhà máy một lần, trong link R&D. | Mở L2, tìm "nhà máy": có H3 và một câu có số tin. |
+| P1 | E1-6 | Listing | L1: khi đổi tên hoặc dời H2, giữ cụm "việc làm kế toán TPHCM" và "tìm việc kế toán" trong tên hoặc câu dẫn mục Hỏi đáp. | Hai cụm nằm trong 5 truy vấn nhiều click nhất của L1 và mỗi cụm chỉ có 1 lần trong bài, đúng ở hai H2 sắp đổi. | Sau khi đăng, tìm hai cụm trên L1: mỗi cụm còn ít nhất 1 lần, trước Contextual Border. |
 | P2 | A4-4 | Listing | Chọn 10 trang -k, -kl cạnh tranh từ 50 tin để thử tab có 40 đến 60 từ theo trục Hình thức, Cấp bậc, Ngoại ngữ; giữ 10 trang tương đương làm nhóm so sánh trong 6 tuần. | Dữ liệu query chỉ có tín hiệu ở nhóm trang từ khoá, chưa đủ để làm toàn site. | Có danh sách 20 URL kèm ngày bắt đầu; view-source thấy đủ chữ của mọi tab. |
 | P2 | A8-3 | Listing | Chuyển 2 câu tư vấn (AI và nghề kế toán, tin ghi rõ lương hay thoả thuận) sang section Góc nhìn chuyên gia, nền #FFF8E8, sau Contextual Border 48px, có người thật đứng tên. | Lời khuyên đang nằm chung khối với dữ kiện và không ghi người nói. | Khối có ảnh, tên, chức danh, ngày; chưa có người đứng tên thì khối không hiện. |
 | P2 | A9-6 | Listing | Chuyển mục "Vì sao nên tìm việc… trên CareerViet" xuống sau Contextual Border hoặc rút còn một dòng dẫn tới VietnamSalary, CVHay, AI Matching. | Lời tự giới thiệu đang cùng nền và cùng cấp H2 với dữ kiện. | Mở L1: sau hỏi đáp không còn H2 tự giới thiệu chung khối. |
 | P2 | B2-12 | Detail | Soạn mẫu JD dạng câu hỏi cho Kế toán và Dược, rồi mở rộng theo ngành có nhiều tin. | 7/40 tin có JD dưới 200 chữ. | Trên staging, bấm "Chèn mẫu JD Kế toán": hiện 4 nhóm câu hỏi. |
 | P2 | C1-14 | Listing | Thêm mục lục ở đầu khối nội dung khi mở ở 390 (ML-14). | Khối mở ra dài 8.199px, không có đường đi nhanh. | Chạm một mục trong mục lục thì tới đúng H2, header dính không che tiêu đề. |
+| P2 | E1-9 | Listing | Chốt nghĩa hai cặp từ trên L1: kế toán với kiểm toán (một câu ở đoạn mở), kế toán viên với nhân viên kế toán (ghi trong ngoặc ở bảng lương). | H1 ghi hai nghề, bài gần như chỉ nói kế toán; bài và bảng lương gọi một vị trí bằng hai tên. | Đọc đoạn mở và bảng lương L1: mỗi cặp từ được giải thích đúng một lần. |
+| P2 | E1-10 | Listing | Bỏ lời tự khen ở phần cuối L1 và L2; xác nhận nguồn của "hơn 20.000 nhà tuyển dụng" và "hơn 450.000 việc làm" trên L2 hoặc gỡ. | Các câu này không kiểm được và lặp lại lời giới thiệu công cụ. | Tìm "gom toàn bộ", "không bỏ sót tin" trên L1: 0 kết quả. Hai số trên L2 có nguồn và ngày, hoặc đã gỡ. |
 
 ## Số liệu cần xác nhận [CẦN SỐ]
 
@@ -149,6 +159,11 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 | C1-7 | Tỷ lệ tin quá hạn trên toàn bộ Listing |
 | D1-3 | Team xác nhận có trang riêng cho "dược sĩ bệnh viện" hay không |
 | D1-4 | Số tin theo khu công nghiệp; danh sách xã mới có nguồn |
+| E1-2 | Số tin nhận người mới ra trường |
+| E1-3 | Cỡ mẫu VietnamSalary theo chức danh tại TP.HCM; số tin theo từng chức danh; đếm lại các tỷ lệ 80%, 17%, 49%, 60% |
+| E1-4 | Số tin theo khu công nghiệp Tây Bắc Củ Chi, Tân Phú Trung, Đông Nam; số tin nhận người lớn tuổi |
+| E1-5 | Số tin dược sĩ làm tại nhà máy trong 33 tin |
+| E1-6 | Kỳ dữ liệu của tab GSC Sheet164 |
 | A2-6 | Lương thị trường của Kế toán trưởng |
 | A4-4 | Click, hiển thị 28 ngày của 20 URL trước khi chạy |
 | A4-5 | Tỷ lệ bấm dải chip quận hiện tại |
@@ -159,3 +174,4 @@ GTV SEO lập ngày 30/12/2026. Bản có ảnh, phác hoạ và bằng chứng:
 | A8-6 | Số tin có câu hỏi ứng viên gửi qua hệ thống hiện tại, nếu có |
 | A9-8 | Tỷ lệ công ty đang có ảnh trong hồ sơ |
 | C1-13 | Số lượt đăng ký nhận tin từ di động |
+| E1-10 | Số nhà tuyển dụng và số việc làm toàn sàn, kèm ngày |
