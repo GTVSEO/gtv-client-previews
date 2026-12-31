@@ -28,7 +28,7 @@ var K=[.2,.5,1,2,3,5,10,20,30,50],M=$('.may'),uoc='';
 if(M){var sl=$('input[type=range]',M),o=$('output',M);sl.max=K.length-1;
 function tinh(){var kg=K[+sl.value],me=$('[name=e-method]',M).value,le=+$('[name=e-len]',M).value,g=GIA[me][le],t=kg<2?['Starter','standard price',2,'Growth, up to 5% off']:kg<5?['Growth','up to 5% off',5,'Distributor, up to 10% off']:kg<20?['Distributor','up to 10% off',20,'OEM and bulk, quoted factory rate']:['OEM and bulk','quoted factory rate'];
 o.textContent=kg<1?kg*1000+' g':kg+' kg';sl.setAttribute('aria-valuetext',o.textContent);$('.tru',M).disabled=+sl.value===0;$('.cong',M).disabled=+sl.value===K.length-1;
-$('#kq-tien').textContent=tien(g[0]*kg*10)+' to '+tien(g[1]*kg*10);$('#kq-gia').textContent=u(g[0])+' to '+u(g[1])+' per 100 g, before tier discount';var gi=kg<2?0:kg<5?.05:kg<20?.1:0;$('#kq-bac').textContent='Tier: '+t[0]+', '+t[1]+(gi?', as low as '+tien(g[0]*kg*10*(1-gi))+' to '+tien(g[1]*kg*10*(1-gi)):'')+'.';$('#kq-con').textContent=t[2]?'Add '+(+(t[2]-kg).toFixed(1))+' kg to reach '+t[3]+'.':'Send your specs for a written quote.';
+$('#kq-tien').textContent=tien(g[0]*kg*10)+' to '+tien(g[1]*kg*10);$('#kq-gia').textContent=u(g[0])+' to '+u(g[1])+' per 100 g, before tier discount';var gi=kg<2?0:kg<5?.05:kg<20?.1:0;$('#kq-bac').textContent=t[0]+' tier, '+t[1]+(gi?': about '+tien(g[0]*kg*10*(1-gi))+' to '+tien(g[1]*kg*10*(1-gi)):'')+'.';$('#kq-con').textContent=t[2]?'Add '+(+(t[2]-kg).toFixed(1))+' kg to reach '+t[3]+'.':'Send your specs for a written quote.';
 uoc=o.textContent+' of '+me.toLowerCase()+' extensions, '+$('[name=e-len]',M).selectedOptions[0].textContent;}
 M.addEventListener('input',tinh);$('.tru',M).addEventListener('click',function(){sl.value=+sl.value-1;tinh()});$('.cong',M).addEventListener('click',function(){sl.value=+sl.value+1;tinh()});tinh();
 $('#dua-form').addEventListener('click',function(){co=true;ghi();$('#quote').scrollIntoView();$('#f-spec').focus({preventScroll:true})});}
@@ -44,3 +44,12 @@ var hc=$('.hero .cta'),tb2=$('.bar');if(hc&&tb2&&'IntersectionObserver' in windo
 /* Bóng mờ báo hàng tab còn vuốt được */
 $$('.it .hang').forEach(function(h){function m(){h.classList.toggle('con',h.scrollLeft+h.clientWidth<h.scrollWidth-4)}h.addEventListener('scroll',m,{passive:true});addEventListener('resize',m);m()});
 })();
+/* v3: bộ chuyển dọc và ngang. Tắt JS thì mọi phần đều hiện */
+(function(){var A=[].slice,hep=matchMedia('(max-width:760px)'),chuot=matchMedia('(hover:hover) and (pointer:fine)');
+A.call(document.querySelectorAll('.vs,.ht')).forEach(function(v){var I=A.call(v.querySelectorAll('.vs-i')),cho;function mo(k){I.forEach(function(x,j){x.querySelector('button').setAttribute('aria-expanded',j===k);x.querySelector('.vs-p').hidden=j!==k})}
+I.forEach(function(x,j){var b=x.querySelector('h3 button');b.addEventListener('click',function(){mo(hep.matches&&b.getAttribute('aria-expanded')==='true'?-1:j)});if(chuot.matches){b.addEventListener('mouseenter',function(){if(!hep.matches)cho=setTimeout(function(){mo(j)},160)});b.addEventListener('mouseleave',function(){clearTimeout(cho)})}
+b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();I[(j+d+I.length)%I.length].querySelector('button').focus()})});mo(0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')A.call(document.querySelectorAll('.tt')).forEach(function(t){t.classList.add('dong')})});
+A.call(document.querySelectorAll('.tt')).forEach(function(t){['mouseenter','focusin'].forEach(function(n){t.addEventListener(n,function(){t.classList.remove('dong')})})})})();
+/* Tooltip không vượt mép màn hình */
+(()=>{const kep=()=>document.querySelectorAll('.tt>span').forEach(s=>{s.style.setProperty('--dx','0px');const r=s.getBoundingClientRect(),W=document.documentElement.clientWidth;const d=r.left<12?12-r.left:r.right>W-12?W-12-r.right:0;s.style.setProperty('--dx',d+'px')});kep();addEventListener('load',kep);addEventListener('resize',kep);document.fonts&&document.fonts.ready.then(kep)})();
