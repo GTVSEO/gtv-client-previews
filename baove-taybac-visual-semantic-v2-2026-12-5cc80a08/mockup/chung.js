@@ -7,9 +7,9 @@ $$('.it').forEach(function(t){var B=$$('.hang button',t);function dat(i){B.forEa
 B.forEach(function(b,i){b.addEventListener('click',function(){dat(b.getAttribute('aria-expanded')==='true'?-1:i)})});dat(-1)});
 /* Xem thêm */
 $$('[data-rm]').forEach(function(d){var x=$('.rm-more',d),b=document.createElement('button');b.type='button';b.className='rm';function s(v){x.hidden=!v;b.textContent=v?'Thu gọn':d.dataset.rm;b.setAttribute('aria-expanded',v)}b.addEventListener('click',function(){s(x.hidden)});d.appendChild(b);s(false)});
-/* Bộ chuyển dọc, ngang: desktop luôn mở một ô, điện thoại đóng hết */
+/* Bộ chuyển dọc, ngang: luôn mở sẵn ô đầu. Riêng bộ chuyển ngang (quy trình) đóng hết trên điện thoại */
 $$('.vs').forEach(function(v){var I=$$('.vs-i',v);function mo(k){I.forEach(function(x,j){$('button',x).setAttribute('aria-expanded',j===k);$('.vs-p',x).hidden=j!==k})}
-I.forEach(function(x,j){var b=$('button',x);b.addEventListener('click',function(){mo(hep.matches&&b.getAttribute('aria-expanded')==='true'?-1:j)});b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();$('button',I[(j+d+I.length)%I.length]).focus()})});mo(hep.matches?-1:0);hep.addEventListener('change',function(){mo(hep.matches?-1:0)})});
+I.forEach(function(x,j){var b=$('button',x);b.addEventListener('click',function(){mo(hep.matches&&b.getAttribute('aria-expanded')==='true'?-1:j)});b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();$('button',I[(j+d+I.length)%I.length]).focus()})});mo(hep.matches&&v.classList.contains('ht')?-1:0);hep.addEventListener('change',function(){mo(hep.matches&&v.classList.contains('ht')?-1:0)})});
 /* Lọc thẻ dịch vụ */
 $$('.chips').forEach(function(c){var L=$$('[data-nhom]',document.getElementById(c.dataset.cho));c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',c).forEach(function(x){x.setAttribute('aria-pressed',x===b)});L.forEach(function(l){l.hidden=b.dataset.v!=='all'&&l.dataset.nhom!==b.dataset.v})})});
 /* Ước tính theo bảng giá trên trang, triệu đồng mỗi vị trí mỗi tháng */
