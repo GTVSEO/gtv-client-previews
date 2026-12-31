@@ -78,3 +78,6 @@ h1{font-size:30px}h2{font-size:25px}.w{padding:0 16px}main>section{padding:40px 
 .ft{padding-bottom:110px}.tt>span{position:fixed;left:16px;right:16px;width:auto;bottom:84px;transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .logo{display:inline-flex;align-items:center;min-height:44px}
+.the2 article img{object-fit:contain;background:#fff}
+#s4 .w.cao{align-items:start}
+.gui h2+p{margin-top:12px}
