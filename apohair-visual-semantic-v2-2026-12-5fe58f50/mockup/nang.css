@@ -78,7 +78,7 @@ h1{font-size:48px;color:var(--rose-d);-webkit-text-stroke:.4px currentColor}h2{f
 @media(min-width:761px){.tt>span{translate:var(--dx,0px) 0}.tt>span::after{translate:calc(var(--dx,0px)*-1) 0}}
 .neo{position:absolute;display:block;width:0;height:0;scroll-margin-top:90px}main>section{position:relative}
 
-/* v4 sau lượt kiểm chéo: dải số nằm trên section kế, vùng chạm 44 px, nút play không che chữ trên bìa video */
+/* v4 sau lượt Neon: dải số nằm trên section kế, vùng chạm 44 px, nút play không che chữ trên bìa video */
 main>.hero{z-index:2}.hero .so5{position:relative;z-index:2}
 .tt>button{position:relative}.tt>button::after{content:"";position:absolute;inset:-9px -6px}.tt>button.i::after{inset:-11px}#products .dau{max-width:none;margin-bottom:14px}#products .loc{margin:0}
 .ghepanh .vid::after{top:24%}
