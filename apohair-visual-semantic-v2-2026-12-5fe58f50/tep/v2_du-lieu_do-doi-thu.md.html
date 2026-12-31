@@ -1,0 +1,478 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><title>do-doi-thu.md</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 16px;overflow-wrap:anywhere}table{border-collapse:collapse;font-size:15px}td{border-bottom:1px solid #ddd;padding:6px 12px 6px 0;vertical-align:top}tr:first-child td{font-weight:700}.g{margin:4px 0 4px 14px}.c{overflow-x:auto}pre{white-space:pre-wrap;font-size:14px}</style><p><a href="../">Về báo cáo</a></p><h1>do-doi-thu.md</h1><h1>Apohair v2: đo sống 3 đối thủ (lane 2B)</h1>
+<p>Đo ngày 30/12/2026 khoảng 23:33 đến 23:45 (+07), bằng Chrome thật (Playwright, <code>chromiumSandbox: true</code>), desktop 1440x900, mobile 390x844 (UA iPhone), thêm một lượt tắt JavaScript. Script: <code>cong-cu/measure-site-lane2b.mjs</code>. Số gốc: <code>du-lieu/lane2b/measure-{cyhair,ple,dt3}.json</code>, HTML gốc: <code>du-lieu/lane2b/html/</code>.</p>
+<p>Đối thủ #3 là lynhair.com, theo <code>du-lieu/doi-thu-3.txt</code> của Lane 1A (hạng 3 &quot;vietnamese hair&quot;, SpySERP project 149520, Google US desktop).</p>
+<h2>0. Phát hiện chính</h2>
+<p>1. <b>Không bên nào dùng bảng thông số hay form báo giá</b> trên các trang đã đo. Bảng duy nhất là bảng so nhà cung cấp Mỹ với nhà cung cấp nước ngoài ở trang sỉ của PLE (12 hàng, <code>ple-hybrid2-d-s05.jpg</code>). Không trang nào có form nhiều trường; chỉ có ô email nhận tin.</p>
+<p>2. <b>Trang sỉ của PLE là mẫu hybrid đầy đủ nhất</b>: H1, 3 gạch đầu dòng, CTA trong màn đầu (y=754 desktop), dải số liệu, 6 tiêu chí, 3 bước, đối tượng mua, bảng so sánh, 8 câu FAQ có FAQPage schema, CTA cuối. Cao 5.497 px desktop, chỉ 3 ảnh. Trên mobile bảng chuyển thành 12 khối xếp dọc, trang dài 9.551 px (11,3 màn).</p>
+<p>3. <b>CYhair mỏng về chữ và thiếu H1</b>: trang chủ và trang tape-in không có thẻ H1 nào (cả HTML gốc). Trang tape-in có H1-H3 nội dung bằng 0, chỉ có một đoạn mô tả nằm dưới lưới 12 sản phẩm. Bù lại có giá lẻ trên thẻ, video xưởng, 8 gương mặt tư vấn, địa chỉ xưởng và văn phòng ở footer.</p>
+<p>4. <b>Lynhair viết MOQ rõ</b>: &quot;300g, equal to 3 bundles&quot; (đoạn mở đầu và FAQ trang danh mục raw hair). Không hiện giá; CTA là &quot;Get wholesale price&quot; và &quot;Buy now&quot;.</p>
+<p>5. <b>Bằng chứng nhà máy</b>: CYhair dùng video YouTube và ảnh công nhân; Lynhair dùng ảnh xưởng, khách đến thăm, ảnh chat, bản đồ; PLE không có xưởng, dùng 2 cửa hàng thật ở Georgia, Inc. 5000 và 3.063 đánh giá Google.</p>
+<p>6. <b>Cả 3 đều render chữ từ server</b>: chữ mất khi tắt JavaScript là 0 ở PLE và Lynhair, 2 từ ở CYhair (số điện thoại và email bị mã hoá). Phép đo này chỉ tính các dòng chữ đang hiện khi bật JS, dài từ 12 ký tự.</p>
+<p>7. <b>Dải tab thông tin ngang của totebagfactory</b> nằm ngay dưới H1 trong khối đầu trang, mặc định đóng sau nút mũi tên, 10 tab, 821 từ đã có sẵn trong HTML gốc (mục 4).</p>
+<p>Cách đếm cần giữ khi so với Apohair: &quot;số từ&quot; là chữ đang hiện (<code>body.innerText</code>, gồm header và footer); &quot;CTA đầu trong nội dung&quot; bỏ header, footer, giỏ hàng và nút chat nổi; section do script chia theo khối xếp dọc (khối thấp dưới 140 px gộp vào khối sau), nên y của mép section có thể lệch vài chục px so với ranh giới thiết kế.</p>
+<h2>1. Bảng so số đo theo loại trang</h2>
+<h3>Trang chủ</h3>
+<div class="c"><table>
+<tr><td>Chỉ số</td><td>CYhair</td><td>Private Label (PLE)</td><td>Lynhair (đối thủ #3)</td></tr>
+<tr><td>URL</td><td>https://cyhair.com/</td><td>https://www.privatelabelextensions.com/</td><td>https://lynhair.com/</td></tr>
+<tr><td>HTML gốc (KB, đã giải nén)</td><td>679</td><td>987</td><td>640</td></tr>
+<tr><td>Node DOM: JS tắt / desktop / mobile</td><td>3430 / 3529 / 3541</td><td>3928 / 4091 / 4072</td><td>2515 / 2547 / 2546</td></tr>
+<tr><td>JSON-LD: số khối / KB</td><td>1 / 10.3</td><td>1 / 6.7</td><td>2 / 4.2</td></tr>
+<tr><td>JSON-LD @type</td><td>Place, PostalAddressx2, Organization, ImageObjectx3, ContactPoint, WebSite, SearchAction, AboutPage, Person, Article, VideoObjectx9</td><td>Organization, ImageObject, Place, PostalAddressx4, Person, ContactPoint, Store,HealthAndBeautyBusinessx2, GeoCoordinatesx3, GeoCircle, OpeningHoursSpecificationx3, WebSite, SearchAction, EntryPoint</td><td>Place, GeoCoordinates, PostalAddressx2, Organization, ImageObjectx2, ContactPointx7, WebSite, SearchAction, WebPagex2</td></tr>
+<tr><td>sameAs (số link)</td><td>2</td><td>5</td><td>7</td></tr>
+<tr><td>Title</td><td>CYhair - Vietnamese Hair Factory &amp; Wholesale Hair Vendors</td><td>Private Label Extensions / Human Hair Wigs, Bundles &amp; Extensions</td><td>Raw Vietnamese Hair Vendors / Lyn Hair Factory Vietnam</td></tr>
+<tr><td>H1 đang hiện</td><td>KHÔNG CÓ H1</td><td>Get your holiday hair.</td><td>LYN HAIR FACTORY – RAW VIETNAMESE HAIR VENDOR</td></tr>
+<tr><td>Số H2 / H3 đang hiện (desktop)</td><td>7 / 4</td><td>7 / 8</td><td>9 / 2</td></tr>
+<tr><td>Số từ cả trang D / M</td><td>659 / 632</td><td>599 / 596</td><td>998 / 972</td></tr>
+<tr><td>Chữ mất khi tắt JS (từ)</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Chiều cao trang D / M (px)</td><td>7894 / 8298</td><td>8568 / 9183</td><td>8241 / 12523</td></tr>
+<tr><td>Số màn hình phải cuộn D / M</td><td>8.8 / 9.8</td><td>9.5 / 10.9</td><td>9.2 / 14.8</td></tr>
+<tr><td>y H1 D / M</td><td>- / -</td><td>350 / 511</td><td>697 / 276</td></tr>
+<tr><td>CTA đầu trong nội dung, desktop</td><td>SHOP NOW (y=1985)</td><td>SHOP BUNDLES (y=572)</td><td>GET WHOLESALE PRICE (y=1710)</td></tr>
+<tr><td>CTA đầu trong nội dung, mobile</td><td>SHOP NOW (y=1804)</td><td>SHOP BUNDLES (y=684)</td><td>GET WHOLESALE PRICE (y=1945)</td></tr>
+<tr><td>CTA trong màn đầu D (gồm header)</td><td>CONTACT US, CATALOG</td><td>SHOP BUNDLES</td><td>WHOLESALE, HAIR PRICE LIST, CATALOG</td></tr>
+<tr><td>CTA trong màn đầu M</td><td>không có</td><td>SHOP BUNDLES</td><td>không có</td></tr>
+<tr><td>Sản phẩm đầu y D / M</td><td>2215 / 2095</td><td>1446 / 1641</td><td>1976 / 2528</td></tr>
+<tr><td>Số thẻ sản phẩm hiện D / M</td><td>8 / 8</td><td>15 / 12</td><td>8 / 8</td></tr>
+<tr><td>Giá đầu, desktop</td><td>350 $ (y=2572)</td><td>$33.00 (y=1989)</td><td>không hiện giá</td></tr>
+<tr><td>Giá đầu, mobile</td><td>255 $ (y=2368)</td><td>$33.00 (y=1934)</td><td>không hiện giá</td></tr>
+<tr><td>Số section D / M</td><td>12 / 11</td><td>14 / 14</td><td>14 / 17</td></tr>
+<tr><td>Ảnh hiện / thiếu alt (desktop)</td><td>34 / 20</td><td>46 / 2</td><td>42 / 0</td></tr>
+<tr><td>Tràn ngang mobile (px)</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Giờ đo (+07)</td><td>2026-12-30 23:38:15</td><td>2026-12-30 23:38:35</td><td>2026-12-30 23:38:55</td></tr>
+</table></div>
+<h3>Trang danh mục / hybrid chính</h3>
+<div class="c"><table>
+<tr><td>Chỉ số</td><td>CYhair (danh mục tape-in)</td><td>Private Label (PLE) (collection tape-in)</td><td>Lynhair (đối thủ #3) (danh mục raw-vietnamese-hair-bundles)</td></tr>
+<tr><td>URL</td><td>https://cyhair.com/tape-in-hair-extensions/</td><td>https://www.privatelabelextensions.com/collections/tape-in</td><td>https://lynhair.com/raw-vietnamese-hair-bundles/</td></tr>
+<tr><td>HTML gốc (KB, đã giải nén)</td><td>194</td><td>764</td><td>308</td></tr>
+<tr><td>Node DOM: JS tắt / desktop / mobile</td><td>1100 / 1152 / 1151</td><td>2857 / 3164 / 3139</td><td>1057 / 1153 / 1152</td></tr>
+<tr><td>JSON-LD: số khối / KB</td><td>1 / 0.8</td><td>4 / 13.0</td><td>2 / 9.7</td></tr>
+<tr><td>JSON-LD @type</td><td>Organization, WebSite, CollectionPage</td><td>Organization, ImageObject, Place, PostalAddressx4, Person, ContactPoint, Store,HealthAndBeautyBusinessx2, GeoCoordinatesx3, GeoCircle, OpeningHoursSpecificationx3, WebSite, SearchAction, EntryPoint, ItemListx2, ListItemx18, CollectionPage, BreadcrumbList</td><td>Place, GeoCoordinates, PostalAddressx2, Organization, ImageObject, ContactPointx7, WebSite, CollectionPage, Productx17, BreadcrumbList, ListItemx3</td></tr>
+<tr><td>sameAs (số link)</td><td>1</td><td>5</td><td>7</td></tr>
+<tr><td>Title</td><td>Buy Tape-In Hair Extensions Wholesale Price Direct Human Hair Factory</td><td>Tape In Extensions / 100% Human Remy Hair, Wholesale – Private Label</td><td>Vietnamese Raw Hair for Retail and Wholesale / Lyn Hair</td></tr>
+<tr><td>H1 đang hiện</td><td>KHÔNG CÓ H1</td><td>Tape-in Hair Extensions</td><td>VIETNAMESE RAW HAIR</td></tr>
+<tr><td>Số H2 / H3 đang hiện (desktop)</td><td>0 / 0</td><td>3 / 1</td><td>2 / 0</td></tr>
+<tr><td>Số từ cả trang D / M</td><td>538 / 454</td><td>666 / 652</td><td>879 / 829</td></tr>
+<tr><td>Chữ mất khi tắt JS (từ)</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Chiều cao trang D / M (px)</td><td>3145 / 4447</td><td>4577 / 6093</td><td>5396 / 7453</td></tr>
+<tr><td>Số màn hình phải cuộn D / M</td><td>3.5 / 5.3</td><td>5.1 / 7.2</td><td>6.0 / 8.8</td></tr>
+<tr><td>y H1 D / M</td><td>- / -</td><td>390 / 337</td><td>231 / 319</td></tr>
+<tr><td>CTA đầu trong nội dung, desktop</td><td>không thấy trong nội dung</td><td>không thấy trong nội dung</td><td>BUY NOW (y=1016)</td></tr>
+<tr><td>CTA đầu trong nội dung, mobile</td><td>không thấy trong nội dung</td><td>không thấy trong nội dung</td><td>BUY NOW (y=1320)</td></tr>
+<tr><td>CTA trong màn đầu D (gồm header)</td><td>CONTACT US, CATALOG</td><td>không có</td><td>WHOLESALE, HAIR PRICE LIST, CATALOG</td></tr>
+<tr><td>CTA trong màn đầu M</td><td>không có</td><td>không có</td><td>VIETNAMESE HUMAN HAIR WHOLESALE</td></tr>
+<tr><td>Sản phẩm đầu y D / M</td><td>555 / 477</td><td>693 / 642</td><td>611 / 1043</td></tr>
+<tr><td>Số thẻ sản phẩm hiện D / M</td><td>12 / 12</td><td>8 / 8</td><td>17 / 17</td></tr>
+<tr><td>Giá đầu, desktop</td><td>159 $ (y=910)</td><td>$82.00 (y=1029)</td><td>không hiện giá</td></tr>
+<tr><td>Giá đầu, mobile</td><td>105 $ (y=762)</td><td>$82.00 (y=924)</td><td>không hiện giá</td></tr>
+<tr><td>Số section D / M</td><td>4 / 3</td><td>8 / 9</td><td>6 / 8</td></tr>
+<tr><td>Ảnh hiện / thiếu alt (desktop)</td><td>15 / 1</td><td>33 / 2</td><td>19 / 0</td></tr>
+<tr><td>Tràn ngang mobile (px)</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Giờ đo (+07)</td><td>2026-12-30 23:39:20</td><td>2026-12-30 23:39:52</td><td>2026-12-30 23:40:09</td></tr>
+</table></div>
+<h3>Trang hybrid thứ hai</h3>
+<div class="c"><table>
+<tr><td>Chỉ số</td><td>CYhair (lưu trữ bài blog &quot;Vietnamese Hair&quot;)</td><td>Private Label (PLE) (trang dịch vụ sỉ wholesale-hair-vendor)</td><td>Lynhair (đối thủ #3) (danh mục tape-in)</td></tr>
+<tr><td>URL</td><td>https://cyhair.com/vietnamese-hair/</td><td>https://www.privatelabelextensions.com/pages/wholesale-hair-vendor</td><td>https://lynhair.com/hair-extensions/tape-in-hair-extensions/</td></tr>
+<tr><td>HTML gốc (KB, đã giải nén)</td><td>167</td><td>540</td><td>171</td></tr>
+<tr><td>Node DOM: JS tắt / desktop / mobile</td><td>1041 / 1092 / 1091</td><td>1918 / 2186 / 2216</td><td>634 / 756 / 755</td></tr>
+<tr><td>JSON-LD: số khối / KB</td><td>1 / 1.8</td><td>3 / 12.1</td><td>2 / 4.9</td></tr>
+<tr><td>JSON-LD @type</td><td>Place, PostalAddressx2, Organization, ImageObject, ContactPoint, WebSite, CollectionPage</td><td>Organizationx2, ImageObject, Place, PostalAddressx5, Person, ContactPoint, Store,HealthAndBeautyBusinessx2, GeoCoordinatesx3, GeoCircle, OpeningHoursSpecificationx3, WebSite, SearchAction, EntryPoint, Service, Country, BusinessAudience, FAQPage, Questionx8, Answerx8</td><td>Place, GeoCoordinates, PostalAddressx2, Organization, ImageObject, ContactPointx7, WebSite, CollectionPage, Productx4, BreadcrumbList, ListItemx4</td></tr>
+<tr><td>sameAs (số link)</td><td>1</td><td>5</td><td>7</td></tr>
+<tr><td>Title</td><td>Vietnamese Hair / CYHAIR</td><td>Wholesale Hair Vendor in Atlanta, USA / No Minimum Order – Private Label</td><td>Tape in hair extensions - Lyn Hair Factory</td></tr>
+<tr><td>H1 đang hiện</td><td>CATEGORY ARCHIVES: VIETNAMESE HAIR</td><td>A wholesale hair vendor you can actually reach.</td><td>Tape in hair extensions</td></tr>
+<tr><td>Số H2 / H3 đang hiện (desktop)</td><td>0 / 0</td><td>6 / 15</td><td>1 / 0</td></tr>
+<tr><td>Số từ cả trang D / M</td><td>548 / 537</td><td>1050 / 1036</td><td>433 / 383</td></tr>
+<tr><td>Chữ mất khi tắt JS (từ)</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Chiều cao trang D / M (px)</td><td>3015 / 6716</td><td>5497 / 9551</td><td>2412 / 3340</td></tr>
+<tr><td>Số màn hình phải cuộn D / M</td><td>3.4 / 8.0</td><td>6.1 / 11.3</td><td>2.7 / 4.0</td></tr>
+<tr><td>y H1 D / M</td><td>170 / 140</td><td>182 / 579</td><td>231 / 341</td></tr>
+<tr><td>CTA đầu trong nội dung, desktop</td><td>Wholesale Hair Suppliers (y=1616)</td><td>SEE WHOLESALE PRICING (y=754)</td><td>Wholesale Cambodian Raw Tape In Hair Extensions (y=880)</td></tr>
+<tr><td>CTA đầu trong nội dung, mobile</td><td>Wholesale Hair Suppliers (y=5048)</td><td>SEE WHOLESALE PRICING (y=1043)</td><td>Wholesale Cambodian Raw Tape In Hair Extensions (y=1159)</td></tr>
+<tr><td>CTA trong màn đầu D (gồm header)</td><td>CONTACT US, CATALOG</td><td>SEE WHOLESALE PRICING</td><td>WHOLESALE, HAIR PRICE LIST, CATALOG</td></tr>
+<tr><td>CTA trong màn đầu M</td><td>không có</td><td>không có</td><td>VIETNAMESE HUMAN HAIR WHOLESALE</td></tr>
+<tr><td>Sản phẩm đầu y D / M</td><td>- / -</td><td>- / -</td><td>535 / 959</td></tr>
+<tr><td>Số thẻ sản phẩm hiện D / M</td><td>0 / 0</td><td>0 / 0</td><td>4 / 4</td></tr>
+<tr><td>Giá đầu, desktop</td><td>không hiện giá</td><td>không hiện giá</td><td>không hiện giá</td></tr>
+<tr><td>Giá đầu, mobile</td><td>không hiện giá</td><td>không hiện giá</td><td>không hiện giá</td></tr>
+<tr><td>Số section D / M</td><td>3 / 13</td><td>8 / 20</td><td>4 / 5</td></tr>
+<tr><td>Ảnh hiện / thiếu alt (desktop)</td><td>12 / 0</td><td>3 / 1</td><td>6 / 0</td></tr>
+<tr><td>Tràn ngang mobile (px)</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Giờ đo (+07)</td><td>2026-12-30 23:40:03</td><td>2026-12-30 23:40:49</td><td>2026-12-30 23:41:00</td></tr>
+</table></div>
+<h3>Trang giới thiệu</h3>
+<div class="c"><table>
+<tr><td>Chỉ số</td><td>CYhair</td><td>Private Label (PLE)</td><td>Lynhair (đối thủ #3)</td></tr>
+<tr><td>URL</td><td>https://cyhair.com/about-us/</td><td>https://www.privatelabelextensions.com/pages/about-us</td><td>https://lynhair.com/about-us/</td></tr>
+<tr><td>HTML gốc (KB, đã giải nén)</td><td>160</td><td>539</td><td>176</td></tr>
+<tr><td>Node DOM: JS tắt / desktop / mobile</td><td>887 / 939 / 938</td><td>1897 / 2181 / 2201</td><td>771 / 881 / 880</td></tr>
+<tr><td>JSON-LD: số khối / KB</td><td>1 / 5.7</td><td>2 / 8.1</td><td>1 / 3.5</td></tr>
+<tr><td>JSON-LD @type</td><td>Place, PostalAddressx2, Organization, ImageObjectx3, ContactPoint, WebSite, WebPage, Person, Article, VideoObjectx3</td><td>Organizationx2, ImageObject, Place, PostalAddressx6, Personx2, ContactPoint, Store,HealthAndBeautyBusinessx2, GeoCoordinatesx3, GeoCircle, OpeningHoursSpecificationx3, WebSite, SearchAction, EntryPoint, AboutPage, AggregateRating, Storex2</td><td>Place, GeoCoordinates, PostalAddressx2, Organization, ImageObjectx2, ContactPointx7, WebSite, AboutPage</td></tr>
+<tr><td>sameAs (số link)</td><td>2</td><td>5</td><td>7</td></tr>
+<tr><td>Title</td><td>About Us</td><td>About Us / The Store of Private Label - Since 2014</td><td>Vietnamese Hair Factory &amp; Manufacturer / Lyn Hair</td></tr>
+<tr><td>H1 đang hiện</td><td>About CYhair</td><td>From a 300-square-foot office to the Inc. 5000</td><td>ABOUT LYN HAIR FACTORY - AUTHENTIC VIETNAMESE HAIR SUPPLIER</td></tr>
+<tr><td>Số H2 / H3 đang hiện (desktop)</td><td>2 / 0</td><td>7 / 16</td><td>8 / 4</td></tr>
+<tr><td>Số từ cả trang D / M</td><td>459 / 448</td><td>963 / 949</td><td>858 / 837</td></tr>
+<tr><td>Chữ mất khi tắt JS (từ)</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Chiều cao trang D / M (px)</td><td>6054 / 8988</td><td>7506 / 10862</td><td>4747 / 10366</td></tr>
+<tr><td>Số màn hình phải cuộn D / M</td><td>6.7 / 10.6</td><td>8.3 / 12.9</td><td>5.3 / 12.3</td></tr>
+<tr><td>y H1 D / M</td><td>200 / 170</td><td>281 / 195</td><td>157 / 130</td></tr>
+<tr><td>CTA đầu trong nội dung, desktop</td><td>không thấy trong nội dung</td><td>VIEW OUR INC. PROFILE ↗ (y=3487)</td><td>không thấy trong nội dung</td></tr>
+<tr><td>CTA đầu trong nội dung, mobile</td><td>không thấy trong nội dung</td><td>VIEW OUR INC. PROFILE ↗ (y=4967)</td><td>không thấy trong nội dung</td></tr>
+<tr><td>CTA trong màn đầu D (gồm header)</td><td>CONTACT US, CATALOG</td><td>SHOP BEST SELLERS</td><td>WHOLESALE, HAIR PRICE LIST, CATALOG</td></tr>
+<tr><td>CTA trong màn đầu M</td><td>không có</td><td>SHOP BEST SELLERS</td><td>không có</td></tr>
+<tr><td>Sản phẩm đầu y D / M</td><td>- / -</td><td>- / -</td><td>- / -</td></tr>
+<tr><td>Số thẻ sản phẩm hiện D / M</td><td>0 / 0</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>Giá đầu, desktop</td><td>không hiện giá</td><td>không hiện giá</td><td>không hiện giá</td></tr>
+<tr><td>Giá đầu, mobile</td><td>không hiện giá</td><td>không hiện giá</td><td>không hiện giá</td></tr>
+<tr><td>Số section D / M</td><td>10 / 12</td><td>13 / 13</td><td>10 / 15</td></tr>
+<tr><td>Ảnh hiện / thiếu alt (desktop)</td><td>10 / 2</td><td>12 / 5</td><td>18 / 0</td></tr>
+<tr><td>Tràn ngang mobile (px)</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Giờ đo (+07)</td><td>2026-12-30 23:40:56</td><td>2026-12-30 23:41:59</td><td>2026-12-30 23:41:44</td></tr>
+</table></div>
+<h2>2. Cách 3 bên xử lý các hạng mục</h2>
+<div class="c"><table>
+<tr><td>Hạng mục</td><td>CYhair</td><td>PLE</td><td>Lynhair</td></tr>
+<tr><td>Giá</td><td>Giá lẻ trên thẻ sản phẩm (ví dụ &quot;350 $&quot; trang chủ, &quot;159 $&quot; tape-in). Không thấy bảng giá sỉ, chỉ có chữ &quot;Wholesale Price&quot; trong breadcrumb và tên sản phẩm</td><td>Giá lẻ trên thẻ (&quot;$33.00&quot;, &quot;$82.00&quot;). Giá sỉ ẩn sau đơn đăng ký tài khoản, duyệt trong 1 ngày làm việc</td><td>Không hiện giá. Menu &quot;Hair price list&quot;, nút &quot;Get wholesale price&quot;</td></tr>
+<tr><td>MOQ</td><td>Không thấy trên 4 trang đã đo</td><td>&quot;No minimum order&quot; lặp ở H1 block, tiêu chí, 3 bước, bảng, FAQ</td><td>&quot;300g, equal to 3 bundles&quot; ở trang danh mục raw hair</td></tr>
+<tr><td>Bộ lọc</td><td>Cột danh mục + sắp xếp theo độ phổ biến; 37 sản phẩm tape-in, 12 sản phẩm mỗi trang</td><td>Chọn theo chiều dài (16, 18, 20, 22 inch); không có bộ lọc bên</td><td>Cột &quot;Shop by quality / category&quot; + sắp xếp mới nhất</td></tr>
+<tr><td>Bảng thông số</td><td>Không</td><td>Không (chỉ bảng so nhà cung cấp)</td><td>Không</td></tr>
+<tr><td>Form báo giá</td><td>Không; footer có ô email, chat nổi</td><td>Không có form trên trang; nút dẫn sang đơn đăng ký sỉ (chưa mở, chưa đo)</td><td>Không; WhatsApp của từng nhân viên sales, nút chat nổi</td></tr>
+<tr><td>Bằng chứng nhà máy</td><td>3 video factory tour, ảnh công nhân, địa chỉ xưởng Củ Chi</td><td>Không phải xưởng; 2 cửa hàng thật, kho Atlanta</td><td>Ảnh xưởng, video, địa chỉ xưởng Bắc Ninh, bản đồ</td></tr>
+<tr><td>Đánh giá</td><td>Ảnh chụp chat khách, video &quot;customers show&quot;; không có sao, không schema</td><td>Sao và số review trên thẻ; &quot;4.8 từ 3.063 đánh giá Google&quot;; AggregateRating ở trang about</td><td>Sao trên một số thẻ (1 đến 2 lượt mỗi sản phẩm), ảnh chat, ảnh khách ghé</td></tr>
+<tr><td>FAQ</td><td>Link FAQS ở footer; không có FAQ trên 4 trang</td><td>5 câu ở collection, 8 câu + FAQPage ở trang sỉ</td><td>7 câu ở danh mục raw hair, không FAQPage schema</td></tr>
+<tr><td>Số liệu công ty</td><td>&quot;since 2004&quot;, &quot;more than 15 years&quot;, &quot;3 largest factories&quot;, &quot;more than 150 workers&quot; (about)</td><td>Since 2014, 100.000+ khách, 10.000+ stylist, 4.8 sao, Inc. 5000 No. 278 (2018)</td><td>Founded 2010, 15+ năm, tối đa 5 tấn/tháng, xuất 4+ tấn/tháng, 150+ đối tác, 300+ người hiến tóc</td></tr>
+<tr><td>Địa chỉ</td><td>Văn phòng Tân Sơn Hoà và xưởng Củ Chi ở footer; JSON-LD ghi địa chỉ khác (59 Cộng Hoà, Tân Bình)</td><td>2 địa chỉ ở Georgia, có Store schema, giờ mở cửa, toạ độ</td><td>Văn phòng Mỹ Đình và xưởng Bắc Ninh ở footer; JSON-LD ghi 138 Trần Bình</td></tr>
+<tr><td>sameAs trong JSON-LD</td><td>1 đến 2 link (Facebook, chính site)</td><td>5 link</td><td>7 link</td></tr>
+</table></div>
+<p>Số liệu công ty là lời tự công bố của từng bên, lane này chưa kiểm chứng.</p>
+<h2>3. Từng trang: section, cây heading, mạnh yếu</h2>
+<h3>CYhair: trang chủ</h3>
+<p>https://cyhair.com/ (đo 2026-12-30 23:38:15 +07). Ảnh: <code>anh/doi-thu/cyhair-home-d-fold.jpg</code>, <code>anh/doi-thu/cyhair-home-m-fold.jpg</code>, <code>anh/doi-thu/cyhair-home-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Bằng chứng xưởng ở ngay đầu trang: ảnh công nhân trong màn đầu và 3 video factory tour từ y=740 (<code>cyhair-home-d-s03.jpg</code>).</p>
+<p class="g">• Có đường vào sản phẩm theo 8 tab loại hàng, 8 thẻ có giá, sản phẩm đầu y=2215 (<code>-s05.jpg</code>).</p>
+<p class="g">• 8 gương mặt tư vấn viên có tên và logo báo chí, giảm cảm giác ẩn danh (<code>-s10.jpg</code>, <code>-s06.jpg</code>).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Không có H1 (0 thẻ trong HTML gốc); 400 ký tự đầu nội dung bắt đầu bằng &quot;FACTORY TOUR&quot;, không có câu định nghĩa công ty.</p>
+<p class="g">• Chữ rất ít ở nửa trên: khối video 864 px có 2 từ, khối feedback 784 px có 4 từ; CTA nội dung đầu &quot;Shop now&quot; ở y=1985 desktop.</p>
+<p class="g">• 20 trên 34 ảnh đang hiện thiếu alt; mobile màn đầu không có CTA nào.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>More Than A Partner Search for: Cart OUR PRODUCTS ABOUT US C</td><td>0</td><td>140</td><td>15</td><td>1</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s02</td><td>(không chữ)</td><td>140</td><td>600</td><td>0</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>FACTORY TOUR</td><td>740</td><td>864</td><td>2</td><td>0</td><td>video x3</td></tr>
+<tr><td>s04</td><td>OUR PRODUCTS</td><td>1634</td><td>436</td><td>55</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s05</td><td>OUR MAIN PRODUCTS</td><td>2069</td><td>1029</td><td>196</td><td>8</td><td>thẻ x8, tab</td></tr>
+<tr><td>s06</td><td>PRESS SAYING ABOUT CYHAIR</td><td>3098</td><td>393</td><td>7</td><td>6</td><td>slider</td></tr>
+<tr><td>s07</td><td>Leading Enterprises Shines at the Vietnamese national pavili</td><td>3522</td><td>501</td><td>22</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>THE CUSTOMERS SHOW</td><td>4103</td><td>786</td><td>3</td><td>0</td><td>video x3, slider</td></tr>
+<tr><td>s09</td><td>FEEDBACK FROM CYHAIR’S CUSTOMER</td><td>4919</td><td>784</td><td>4</td><td>5</td><td>đánh giá</td></tr>
+<tr><td>s10</td><td>SUPPORT ONLINE</td><td>5873</td><td>931</td><td>23</td><td>8</td><td>chữ/ảnh</td></tr>
+<tr><td>s11</td><td>OUR BLOG</td><td>6864</td><td>421</td><td>262</td><td>3</td><td>thẻ x5, slider</td></tr>
+<tr><td>s12</td><td>FOOTER: Office: 11A Hong Ha, Tan Son Hoa Ward, Ho Chi Minh C</td><td>7315</td><td>579</td><td>67</td><td>1</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/273/4; s02 273/753/2; s03 1055/834/55; s04 1889/190/19; s05 2095/1397/161; s06 3493/299/3; s07 3822/377/22; s08 4279/857/7; s09 5246/1170/23; s10 6476/386/262; s11 6893/1405/67</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H2] FACTORY TOUR &gt; [H3] OUR PRODUCTS &gt; [H3] OUR PRICES &gt; [H3] OUR SALE POLICIES &gt; [H3] OUR SERVICES &gt; [H2] OUR MAIN PRODUCTS &gt; [H2] PRESS SAYING ABOUT CYHAIR &gt; [H2] THE CUSTOMERS SHOW &gt; [H2] FEEDBACK FROM CYHAIR’S CUSTOMER &gt; [H2] SUPPORT ONLINE &gt; [H2] OUR BLOG</p>
+<p><b>400 ký tự đầu vùng nội dung (trang không có H1 hiện)</b>: FACTORY TOUR OUR PRODUCTS 100% Natural hair are collected from healthy and young donors Vietnamese women without chemicals re-treating. OUR PRICES We are factory directly selling to consumer with good quality at competitive prices. OUR SALE POLICIES Production meets the customer’s demands, commitment to customer information security. OUR SERVICES Fast shipping, support 24/7 AND MORE SHOP NOW OUR M</p>
+<h3>CYhair: trang danh mục / hybrid chính</h3>
+<p>https://cyhair.com/tape-in-hair-extensions/ (đo 2026-12-30 23:39:20 +07). Ảnh: <code>anh/doi-thu/cyhair-hybrid-d-fold.jpg</code>, <code>anh/doi-thu/cyhair-hybrid-m-fold.jpg</code>, <code>anh/doi-thu/cyhair-hybrid-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Sản phẩm hiện sớm: y=555 desktop, y=477 mobile; 12 thẻ có giá trên trang đầu.</p>
+<p class="g">• Cột danh mục bên trái chia tape-in thành 4 dạng (invisible, long, normal, stitched) (<code>cyhair-hybrid-d-s02.jpg</code>).</p>
+<p class="g">• Trang nhẹ: 194 KB HTML, 1.100 node khi tắt JS.</p>
+<p><b>Yếu</b></p>
+<p class="g">• Không có H1, không có H2 hay H3 nội dung.</p>
+<p class="g">• Chữ giải thích chỉ là một đoạn dưới phân trang; không FAQ, không bảng, không MOQ, không CTA báo giá trong nội dung.</p>
+<p class="g">• JSON-LD chỉ 785 byte (Organization, WebSite, CollectionPage), không BreadcrumbList, không ItemList.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>More Than A Partner Search for: Cart OUR PRODUCTS ABOUT US C</td><td>0</td><td>140</td><td>15</td><td>1</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s02</td><td>Home / Vietnamese Human Hair Products Luxury Quality Wholesa</td><td>140</td><td>395</td><td>41</td><td>2</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s03</td><td>QUICK VIEW NORMAL TAPE IN HAIR Tape In Extensions Burmese Cu</td><td>555</td><td>1779</td><td>279</td><td>12</td><td>thẻ x12</td></tr>
+<tr><td>s04</td><td>FOOTER: 1 2 3 4 Office: 11A Hong Ha, Tan Son Hoa Ward, Ho Ch</td><td>2338</td><td>807</td><td>71</td><td>1</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/309/41; s02 339/2266/255; s03 2609/1838/71</p>
+<p><b>Cây H1-H3 đang hiện</b>: không có heading nào</p>
+<p><b>400 ký tự đầu vùng nội dung (trang không có H1 hiện)</b>: Product Categories Bulk Hair Extensions Clip-In Hair Extensions Hair Pieces Human Hair Bundles Human Hair Extensions Human Hair Wiglets Human Hair Wigs Keratin Tip Hair Extensions Tape-In Hair Extensions Invisible Tape In Hair Long Tape In Hair Normal Tape In Hair Stitched Tape In Hair QUICK VIEW NORMAL TAPE IN HAIR Tape In Extensions Burmese Curly 20 Inches Natural Color Super Double Drawn Grade </p>
+<h3>CYhair: trang hybrid thứ hai</h3>
+<p>https://cyhair.com/vietnamese-hair/ (đo 2026-12-30 23:40:03 +07). Ảnh: <code>anh/doi-thu/cyhair-hybrid2-d-fold.jpg</code>, <code>anh/doi-thu/cyhair-hybrid2-m-fold.jpg</code>, <code>anh/doi-thu/cyhair-hybrid2-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Gom bài cùng chủ đề &quot;Vietnamese hair&quot; thành một trang có URL riêng, 26 bài theo bộ đếm ở cột danh mục.</p>
+<p class="g">• Cột bên có danh mục blog kèm số bài, giúp đi sâu cụm chủ đề (<code>cyhair-hybrid2-d-s02.jpg</code>).</p>
+<p class="g">• Ảnh đại diện mỗi bài đều có alt (0 ảnh thiếu alt trên 12).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Đây là trang lưu trữ tự động, H1 là &quot;Category Archives: Vietnamese Hair&quot;, không có đoạn mở đầu nào.</p>
+<p class="g">• Không sản phẩm, không giá; link sang sỉ chỉ là tên danh mục &quot;Wholesale Hair Suppliers&quot;.</p>
+<p class="g">• Mobile xếp 1 cột, cao 6.716 px (8 màn) cho 10 thẻ bài.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>More Than A Partner Search for: Cart OUR PRODUCTS ABOUT US C</td><td>0</td><td>140</td><td>15</td><td>1</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s02</td><td>CATEGORY ARCHIVES: VIETNAMESE HAIR</td><td>170</td><td>2163</td><td>273</td><td>10</td><td>thẻ x10</td></tr>
+<tr><td>s03</td><td>FOOTER: 1 2 3 Office: 11A Hong Ha, Tan Son Hoa Ward, Ho Chi</td><td>2338</td><td>678</td><td>70</td><td>1</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/216/8; s02 216/352/27; s03 598/330/27; s04 958/330/29; s05 1318/330/31; s06 1678/330/32; s07 2038/312/23; s08 2381/312/25; s09 2723/330/26; s10 3083/312/23; s11 3425/352/26; s12 3812/1415/190; s13 5311/1405/67</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] Category Archives: Vietnamese Hair</p>
+<p><b>400 ký tự sau H1</b>: Colored Human Hair Bundles With Closure: Styling &amp; Buying Guide Colored human hair bundles with closure have revolutionized the hair extension industry, offering women a... 19 Aug Why is the Raw Vietnamese Hair Factory the Best Choice? Why is the Raw Vietnamese Hair Factory the Best Choice? Quality is always the top... 09 Jan Predict the Top 10 Best Quality Raw Vietnamese Hair Vendors in 2025 Pred</p>
+<h3>CYhair: trang giới thiệu</h3>
+<p>https://cyhair.com/about-us/ (đo 2026-12-30 23:40:56 +07). Ảnh: <code>anh/doi-thu/cyhair-about-d-fold.jpg</code>, <code>anh/doi-thu/cyhair-about-m-fold.jpg</code>, <code>anh/doi-thu/cyhair-about-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• H1 rõ, đoạn đầu nói ngay loại công ty, địa điểm và 150 công nhân (<code>cyhair-about-d-fold.jpg</code>).</p>
+<p class="g">• 3 video factory tour và ảnh thật từng công đoạn (may, sấy, gội) (<code>-s03.jpg</code>, <code>-s04.jpg</code>, <code>-s06.jpg</code>).</p>
+<p class="g">• Ảnh người cầm giấy tờ công ty và ảnh đội sales (<code>-s07.jpg</code>, <code>-s08.jpg</code>).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Gần như không có cấu trúc: 1 H1, 2 H2; nhiều khối ảnh cao 427 đến 922 px có 0 từ, không chú thích.</p>
+<p class="g">• Số liệu khó khớp: &quot;since 2004&quot; đi với &quot;more than 15 years&quot;; &quot;first and only factory in HCMC&quot; đi với &quot;3 largest factories in Vietnam&quot;.</p>
+<p class="g">• Không CTA trong nội dung sau nút &quot;Visit our store&quot;, không CTA cuối trang.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>More Than A Partner Search for: Cart OUR PRODUCTS ABOUT US C</td><td>0</td><td>140</td><td>15</td><td>1</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s02</td><td>About CYhair</td><td>170</td><td>461</td><td>108</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>Factory Tour</td><td>661</td><td>807</td><td>2</td><td>0</td><td>video x3</td></tr>
+<tr><td>s04</td><td>(không chữ)</td><td>1498</td><td>427</td><td>0</td><td>2</td><td>chữ/ảnh</td></tr>
+<tr><td>s05</td><td>We started to research and produce hair since 2004. Up to no</td><td>1925</td><td>183</td><td>96</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s06</td><td>(không chữ)</td><td>2108</td><td>922</td><td>0</td><td>2</td><td>chữ/ảnh</td></tr>
+<tr><td>s07</td><td>THE OFFICE – OUR SALES SUPPORT TEAM</td><td>3106</td><td>784</td><td>65</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>The working environment at CYhair is extremely dynamic, with</td><td>3950</td><td>727</td><td>44</td><td>2</td><td>chữ/ảnh</td></tr>
+<tr><td>s09</td><td>(không chữ)</td><td>4677</td><td>610</td><td>0</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s10</td><td>FOOTER: Today, the hair market is more and more popular. Man</td><td>5320</td><td>734</td><td>116</td><td>1</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/1026/112; s02 1057/710/2; s03 1796/651/0; s04 2477/651/0; s05 3188/540/0; s06 3728/410/96; s07 4163/1170/0; s08 5336/696/75; s09 6092/995/44; s10 7087/180/0; s11 7300/198/49; s12 7582/1405/67</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] About CYhair &gt; [H2] Factory Tour &gt; [H2] THE OFFICE – OUR SALES SUPPORT TEAM</p>
+<p><b>400 ký tự sau H1</b>: CYhair Vietnamese Hair Factory is the first and only human hair extensions factory in Ho Chi Minh City, Vietnam. We provide everything you need for hair business: 100% Human Hair – Premium Quality – Factory Price – Large Stock – Fast Shipping. Every month our research and development department will come out with 3 to 5 new designs to meet the market trends. 24 hours customer service will provide </p>
+<h3>Private Label (PLE): trang chủ</h3>
+<p>https://www.privatelabelextensions.com/ (đo 2026-12-30 23:38:35 +07). Ảnh: <code>anh/doi-thu/ple-home-d-fold.jpg</code>, <code>anh/doi-thu/ple-home-m-fold.jpg</code>, <code>anh/doi-thu/ple-home-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• H1 ở y=350 và CTA &quot;Shop bundles&quot; ở y=572, cả hai trong màn đầu desktop và mobile.</p>
+<p class="g">• Đường mua ngắn: khối danh mục y=770, sản phẩm y=1446 có sao, số review và giá (<code>ple-home-d-s04.jpg</code>).</p>
+<p class="g">• Có khối riêng cho người mua sỉ &quot;Wholesale pricing&quot; (<code>-s07.jpg</code>) và bằng chứng người thật: 2 cửa hàng, ảnh khách, 4.8 từ 3.063 đánh giá.</p>
+<p><b>Yếu</b></p>
+<p class="g">• HTML gốc 987 KB, 3.928 node khi tắt JS, lớn nhất trong 3 trang chủ.</p>
+<p class="g">• 2 thẻ H1 (một ẩn &quot;Private Label&quot;); H1 đang hiện là khẩu hiệu mùa lễ, không mô tả ngành hàng.</p>
+<p class="g">• Chữ thưa: khoảng 600 từ cho 8.568 px; khối video ở giữa trang chỉ có 2 đến 19 từ.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>Get your holiday hair.</td><td>110</td><td>660</td><td>31</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s02</td><td>Shop by category</td><td>770</td><td>416</td><td>27</td><td>5</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>100% Human Hair</td><td>1187</td><td>230</td><td>34</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s04</td><td>Malaysian Straight 100% Human Hair Bundles Malaysian Straigh</td><td>1446</td><td>1142</td><td>102</td><td>12</td><td>thẻ x6, video x6</td></tr>
+<tr><td>s05</td><td>All bundles</td><td>2616</td><td>653</td><td>2</td><td>0</td><td>video x4</td></tr>
+<tr><td>s06</td><td>The Raw Edit</td><td>3307</td><td>725</td><td>19</td><td>0</td><td>thẻ x5</td></tr>
+<tr><td>s07</td><td>Wholesale pricing. Professional quality.</td><td>4032</td><td>540</td><td>46</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>Bulk human braiding hair</td><td>4572</td><td>680</td><td>88</td><td>14</td><td>thẻ x4</td></tr>
+<tr><td>s09</td><td>Popular human hair wigs</td><td>5292</td><td>998</td><td>49</td><td>6</td><td>chữ/ảnh</td></tr>
+<tr><td>s10</td><td>Two Atlanta stores</td><td>6394</td><td>337</td><td>39</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s11</td><td>HEADER: Worn by 100,000+ customers</td><td>6836</td><td>398</td><td>21</td><td>5</td><td>chữ/ảnh</td></tr>
+<tr><td>s12</td><td>Your #1 Hair Extension Vendor</td><td>7298</td><td>337</td><td>37</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s13</td><td>Get 15% off your first order</td><td>7635</td><td>350</td><td>56</td><td>0</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s14</td><td>FOOTER: © 2026 Private Label Terms and Policies</td><td>7986</td><td>582</td><td>7</td><td>1</td><td>FAQ/accordion x4</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 129/717/31; s02 846/370/9; s03 1217/310/27; s04 1527/1243/111; s05 2797/374/0; s06 3198/626/48; s07 3825/803/46; s08 4627/853/88; s09 5481/706/49; s10 6217/473/39; s11 6783/460/21; s12 7366/322/37; s13 7808/420/56; s14 8288/895/7</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] Get your holiday hair. &gt; [H3] Shop by category &gt; [H3] 100% Human Hair &gt; [H3] 100,000+ Customers &gt; [H3] Fast Shipping + Easy Payments &gt; [H3] Best-selling bundles &gt; [H2] The Raw Edit &gt; [H2] Wholesale pricing. Professional quality. &gt; [H3] Bulk human braiding hair &gt; [H2] Popular human hair wigs &gt; [H2] Two Atlanta stores &gt; [H3] Atlanta &gt; [H3] Tucker &gt; [H2] Worn by 100,000+ customers &gt; [H2] Your #1 Hair Extension Vendor &gt; [H2] Get 15% off your first order</p>
+<p><b>400 ký tự sau H1</b>: 100% human bundles, wigs and braiding hair for every party, photo and family dinner this season. Shop bundles Shop wigs Free shipping $99+ 30-day returns Shop by category Human Hair Bundles Human Hair Bundles Human Hair Wigs Human Hair Wigs Braiding Hair Braiding Hair Lace Closures Lace Closures Lace Frontals Lace Frontals 100% Human Hair Premium bundles, wigs, closures &amp; frontals 100,000+ Custome</p>
+<h3>Private Label (PLE): trang danh mục / hybrid chính</h3>
+<p>https://www.privatelabelextensions.com/collections/tape-in (đo 2026-12-30 23:39:52 +07). Ảnh: <code>anh/doi-thu/ple-hybrid-d-fold.jpg</code>, <code>anh/doi-thu/ple-hybrid-m-fold.jpg</code>, <code>anh/doi-thu/ple-hybrid-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Dải tin cậy ngay dưới banner (đánh giá, freeship, gửi từ Atlanta, đổi trả) và chọn nhanh theo chiều dài (<code>ple-hybrid-d-s02.jpg</code>).</p>
+<p class="g">• Sản phẩm đầu y=693, 8 thẻ có sao và giá; nhãn &quot;only 1 length left&quot;.</p>
+<p class="g">• Sau lưới có bài giải thích 270 từ và 5 câu FAQ; có BreadcrumbList, ItemList (<code>-s03.jpg</code>, <code>-s04.jpg</code>).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Không CTA sỉ nào trong nội dung trang, dù title ghi &quot;Wholesale&quot;.</p>
+<p class="g">• Đoạn giải thích chữ hồng nhạt cỡ nhỏ, khó đọc (nhìn từ ảnh <code>-s03.jpg</code>, chưa đo độ tương phản).</p>
+<p class="g">• HTML gốc 764 KB cho 8 sản phẩm; khối &quot;You may also like&quot; 962 px đẩy người xem sang danh mục khác.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>Tape-in Hair Extensions</td><td>110</td><td>405</td><td>19</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s02</td><td>4.8 ★ from 3,063 Google reviews Free shipping over $99 Ships</td><td>515</td><td>910</td><td>182</td><td>21</td><td>thẻ x8, đánh giá</td></tr>
+<tr><td>s03</td><td>The popularity of tape-in extensions continues to grow!</td><td>1517</td><td>476</td><td>270</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s04</td><td>Human Hair Tape-in Extensions</td><td>2041</td><td>432</td><td>39</td><td>0</td><td>FAQ/accordion x5</td></tr>
+<tr><td>s05</td><td>You may also like</td><td>2474</td><td>962</td><td>58</td><td>9</td><td>chữ/ảnh</td></tr>
+<tr><td>s06</td><td>Visit Our Locations</td><td>3436</td><td>343</td><td>23</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s07</td><td>Unlock Exclusive Benefit Subscribe today for VIP access to n</td><td>3779</td><td>216</td><td>22</td><td>0</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s08</td><td>FOOTER: © 2026 Private Label Terms and Policies</td><td>3995</td><td>582</td><td>7</td><td>1</td><td>FAQ/accordion x4</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 129/295/19; s02 438/196/20; s03 642/1208/162; s04 1928/971/270; s05 2932/412/39; s06 3343/1090/58; s07 4515/410/20; s08 4959/239/22; s09 5198/895/7</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] Tape-in Hair Extensions &gt; [H2] The popularity of tape-in extensions continues to grow! &gt; [H2] Human Hair Tape-in Extensions &gt; [H3] You may also like &gt; [H2] Visit Our Locations</p>
+<p><b>400 ký tự sau H1</b>: Tape in extensions that lie flat and reapply. Wholesale pricing for stylists. 4.8 ★ from 3,063 Google reviews Free shipping over $99 Ships from Atlanta Mon–Fri 30-day returns Shop by length 16&quot; 18&quot; 20&quot; 22&quot; Raw Straight 100% Human Hair Tape In Extensions Only 2 lengths left Raw Straight 100% Human Hair Tape In Extensions 13 reviews $82.00 Raw Body Wave 100% Human Hair Tape In Extensions Only 2 leng</p>
+<h3>Private Label (PLE): trang hybrid thứ hai</h3>
+<p>https://www.privatelabelextensions.com/pages/wholesale-hair-vendor (đo 2026-12-30 23:40:49 +07). Ảnh: <code>anh/doi-thu/ple-hybrid2-d-fold.jpg</code>, <code>anh/doi-thu/ple-hybrid2-m-fold.jpg</code>, <code>anh/doi-thu/ple-hybrid2-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Màn đầu đủ H1, định nghĩa &quot;hair vendor&quot;, 3 cam kết vận hành, CTA &quot;See wholesale pricing&quot; y=754 (<code>ple-hybrid2-d-s01.jpg</code>).</p>
+<p class="g">• Cấu trúc trả lời theo câu hỏi người mua: 6 tiêu chí, 3 bước, 6 nhóm khách, bảng so sánh 12 hàng (<code>-s02.jpg</code> đến <code>-s05.jpg</code>).</p>
+<p class="g">• 8 câu FAQ có FAQPage + Service + BusinessAudience schema; CTA lặp 3 lần (đầu, giữa, cuối).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Chỉ 3 ảnh đang hiện, gần như không có ảnh người, kho hay sản phẩm ngoài một bó tóc.</p>
+<p class="g">• Mobile dài 9.551 px (11,3 màn) vì bảng thành 12 khối; CTA đầu xuống y=1043, ngoài màn đầu.</p>
+<p class="g">• Không có form tại chỗ và không có ảnh chứng minh kho dù viết &quot;our own warehouse&quot;.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>A wholesale hair vendor you can actually reach.</td><td>150</td><td>691</td><td>98</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s02</td><td>HEADER: Six things to check before you commit to a hair vend</td><td>882</td><td>784</td><td>281</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>HEADER: Three steps, about one business day</td><td>1770</td><td>458</td><td>120</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s04</td><td>HEADER: Built for hair businesses, not just stylists</td><td>2332</td><td>556</td><td>191</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s05</td><td>HEADER: US hair vendor vs overseas hair vendor</td><td>2992</td><td>904</td><td>216</td><td>0</td><td>bảng x1</td></tr>
+<tr><td>s06</td><td>HEADER: Choosing a hair vendor</td><td>4000</td><td>557</td><td>70</td><td>0</td><td>FAQ/accordion x8</td></tr>
+<tr><td>s07</td><td>The vendor question, settled.</td><td>4608</td><td>307</td><td>28</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>FOOTER: © 2026 Private Label Terms and Policies</td><td>4915</td><td>582</td><td>7</td><td>1</td><td>FAQ/accordion x4</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 169/1036/98; s02 1272/141/22; s03 1492/1429/259; s04 3025/714/120; s05 3843/1306/191; s06 5252/203/34; s07 5483/223/31; s08 5706/173/9; s09 5879/173/12; s10 6052/173/17; s11 6225/173/18; s12 6398/173/15; s13 6571/173/11; s14 6744/195/14; s15 6939/173/14; s16 7112/173/12; s17 7285/174/8; s18 7483/752/81; s19 8287/369/28; s20 8656/895/7</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] A wholesale hair vendoryou can actually reach. &gt; [H2] Six things to check before you commit to a hair vendor &gt; [H3] Where the hair actually ships from &gt; [H3] Whether you can start small &gt; [H3] Whether you can reach a human &gt; [H3] How long they have been around &gt; [H3] Whether you can see it before you buy &gt; [H3] Whether they can grow with you &gt; [H2] Three steps, about one business day &gt; [H3] Apply for a wholesale account &gt; [H3] We review and approve &gt; [H3] Test one unit, then scale &gt; [H2] Built for hair businesses, not just stylists &gt; [H3] Hair store owners &gt; [H3] Ecommerce hair sellers &gt; [H3] Dropshippers &gt; [H3] Salon owners &gt; [H3] Brand builders &gt; [H3] Braiders and braid shops &gt; [H2] US hair vendor vs overseas hair vendor &gt; [H2] Choosing a hair vendor &gt; [H2] The vendor question, settled.</p>
+<p><b>400 ký tự sau H1</b>: A hair vendor is the wholesale supplier a hair business buys its inventory from. Private Label Extensions has been that vendor since 2014 , a US-based wholesale hair supplier in Atlanta, Georgia, shipping 100% human bundles, wigs, closures, frontals and bulk braiding hair to more than 100,000 customers. Ships from Atlanta , days, not weeks No minimum order , test before you commit Same vendor, sam</p>
+<h3>Private Label (PLE): trang giới thiệu</h3>
+<p>https://www.privatelabelextensions.com/pages/about-us (đo 2026-12-30 23:41:59 +07). Ảnh: <code>anh/doi-thu/ple-about-d-fold.jpg</code>, <code>anh/doi-thu/ple-about-m-fold.jpg</code>, <code>anh/doi-thu/ple-about-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Câu chuyện có mốc: H1 &quot;300 square foot office to Inc. 5000&quot;, dòng thời gian 2014 đến nay (<code>ple-about-d-s07.jpg</code>).</p>
+<p class="g">• Số liệu đi kèm nguồn kiểm được: dải 4 số, link hồ sơ Inc., 4.8 sao 3.000+ đánh giá Google (<code>-s02.jpg</code>, <code>-s06.jpg</code>, <code>-s10.jpg</code>).</p>
+<p class="g">• Người sáng lập có tên, ảnh, sách, podcast; ảnh cửa hàng và lớp học thật (<code>-s09.jpg</code>, <code>-s05.jpg</code>).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Trang dài: 7.506 px desktop, 10.862 px mobile (12,9 màn), 13 section.</p>
+<p class="g">• 5 trên 12 ảnh đang hiện thiếu alt.</p>
+<p class="g">• CTA hướng mua lẻ (&quot;Shop best sellers&quot;), không có lối cho người mua sỉ ở màn đầu.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>HEADER: From a 300-square-foot office to the Inc. 5000</td><td>110</td><td>806</td><td>66</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s02</td><td>100,000+ CUSTOMERS SERVED 10,000+ LICENSED STYLISTS 4.8 ★ 3,</td><td>916</td><td>167</td><td>14</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>Built by listening to the women who wear it and the stylists</td><td>1210</td><td>563</td><td>126</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s04</td><td>A supplier stylists and entrepreneurs build on</td><td>1845</td><td>551</td><td>106</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s05</td><td>Showrooms you can actually walk into</td><td>2468</td><td>443</td><td>84</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s06</td><td>Named one of America&#x27;s fastest-growing private companies</td><td>3030</td><td>589</td><td>88</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s07</td><td>Twelve years, one focus</td><td>3619</td><td>526</td><td>99</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>What you can count on every time you order</td><td>4145</td><td>657</td><td>105</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s09</td><td>Mikey Moran</td><td>4802</td><td>661</td><td>119</td><td>2</td><td>chữ/ảnh</td></tr>
+<tr><td>s10</td><td>4.8 Average rating from 3,000+ Google reviews READ CUSTOMER</td><td>5463</td><td>280</td><td>31</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s11</td><td>Start with our customer favorites</td><td>5743</td><td>724</td><td>30</td><td>4</td><td>chữ/ảnh</td></tr>
+<tr><td>s12</td><td>Visit our Georgia showrooms</td><td>6522</td><td>337</td><td>45</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s13</td><td>FOOTER: © 2026 Private Label Terms and Policies</td><td>6923</td><td>582</td><td>7</td><td>1</td><td>FAQ/accordion x4</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 129/1095/66; s02 1224/225/14; s03 1543/928/126; s04 2519/911/106; s05 3478/775/84; s06 4397/606/88; s07 5067/1109/99; s08 6176/910/105; s09 7085/1063/119; s10 8198/411/31; s11 8658/718/30; s12 9415/506/45; s13 9966/895/7</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] From a 300-square-foot office to the Inc. 5000 &gt; [H2] Built by listening to the women who wear it and the stylists who insta &gt; [H3] It started with a hair bill &gt; [H3] A supplier stylists and entrepreneurs build on &gt; [H3] Showrooms you can actually walk into &gt; [H2] Named one of America&#x27;s fastest-growing private companies &gt; [H2] Twelve years, one focus &gt; [H3] Founded in Atlanta &gt; [H3] Dropship Beauty launches &gt; [H3] Hair Biz Radio &gt; [H3] Inc. 5000, No. 278 &gt; [H3] Back on the Inc. 5000 &gt; [H3] Fearless Beauty &gt; [H3] 100,000+ customers &gt; [H2] What you can count on every time you order &gt; [H3] 100% human hair, honestly described &gt; [H3] Fast shipping from Georgia &gt; [H3] Love Your Hair Guarantee &gt; [H3] Trusted by the pros &gt; [H2] Mikey Moran &gt; [H2] Start with our customer favorites &gt; [H2] Visit our Georgia showrooms &gt; [H3] Atlanta &gt; [H3] Tucker</p>
+<p><b>400 ký tự sau H1</b>: Private Label Extensions is an Atlanta hair company built on one idea: salon-quality human hair shouldn&#x27;t cost a salon-sized fortune. Since 2014 we&#x27;ve served more than 100,000 customers and 10,000+ licensed stylists, online and in our two Georgia showrooms. Shop best sellers Visit our stores Inc. 5000 No. 278 America&#x27;s fastest-growing, 2018 100,000+ Customers served 10,000+ Licensed stylists 4.8 ★</p>
+<h3>Lynhair (đối thủ #3): trang chủ</h3>
+<p>https://lynhair.com/ (đo 2026-12-30 23:38:55 +07). Ảnh: <code>anh/doi-thu/dt3-home-d-fold.jpg</code>, <code>anh/doi-thu/dt3-home-m-fold.jpg</code>, <code>anh/doi-thu/dt3-home-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• H1 chứa đúng cụm &quot;Raw Vietnamese Hair Vendor&quot;, đoạn đầu định nghĩa công ty và nhóm khách (wholesaler, salon, seller, distributor).</p>
+<p class="g">• Nhiều ảnh bằng chứng: khách đến xưởng, ảnh chat, đội sales có tên, quy trình (<code>dt3-home-d-s09.jpg</code>, <code>-s10.jpg</code>, <code>-s11.jpg</code>).</p>
+<p class="g">• CTA &quot;Get wholesale price&quot;, &quot;Browse our catalog&quot; đi kèm khối sản phẩm có tab 6 loại; khoảng 1.000 từ, nhiều nhất trong 3 trang chủ.</p>
+<p><b>Yếu</b></p>
+<p class="g">• H1 ở y=697 desktop vì banner cao; CTA sỉ đầu tiên ở y=1710, ngoài màn đầu.</p>
+<p class="g">• Không giá, không MOQ, không FAQ trên trang chủ.</p>
+<p class="g">• Mobile dài 12.523 px (14,8 màn); số WhatsApp lặp dưới từng ảnh sales làm khối này dài thêm.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>ABOUT US WHOLESALE HAIR PRICE LIST CART / 0 $ ABOUT US OUR P</td><td>0</td><td>667</td><td>21</td><td>2</td><td>chữ/ảnh</td></tr>
+<tr><td>s02</td><td>LYN HAIR FACTORY – RAW VIETNAMESE HAIR VENDOR</td><td>667</td><td>164</td><td>72</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>15+ Years of Experience 100% Human Hair Options Factory-Dire</td><td>912</td><td>253</td><td>19</td><td>6</td><td>chữ/ảnh</td></tr>
+<tr><td>s04</td><td>(không chữ)</td><td>1164</td><td>546</td><td>0</td><td>0</td><td>video x4</td></tr>
+<tr><td>s05</td><td>OUR MAIN PRODUCTS</td><td>1710</td><td>248</td><td>25</td><td>0</td><td>tab</td></tr>
+<tr><td>s06</td><td>VIETNAMESE RAW HAIR Ocean Wavy hair bundles 18 inch – 100% R</td><td>1976</td><td>1032</td><td>140</td><td>8</td><td>thẻ x8, đánh giá</td></tr>
+<tr><td>s07</td><td>WHY BUYERS CHOOSE LYN HAIR AS A RAW VIETNAMESE HAIR VENDOR?</td><td>3008</td><td>708</td><td>84</td><td>4</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>DIRECT FROM VIETNAMESE HAIR FACTORY – NO MIDDLEMAN</td><td>3746</td><td>558</td><td>85</td><td>0</td><td>video x1</td></tr>
+<tr><td>s09</td><td>TRUSTED BY GLOBAL HAIR BUYERS</td><td>4340</td><td>485</td><td>5</td><td>6</td><td>chữ/ảnh</td></tr>
+<tr><td>s10</td><td>WHAT WHOLESALE BUYERS SAY ABOUT OUR QUALITY?</td><td>4862</td><td>661</td><td>7</td><td>4</td><td>chữ/ảnh</td></tr>
+<tr><td>s11</td><td>MEET OUR PROFESSIONAL SALES TEAM</td><td>5524</td><td>483</td><td>43</td><td>6</td><td>slider</td></tr>
+<tr><td>s12</td><td>OUR INSTAGRAM</td><td>6036</td><td>769</td><td>19</td><td>2</td><td>chữ/ảnh</td></tr>
+<tr><td>s13</td><td>LATEST HAIR NEWS &amp; KNOWLEDGE</td><td>6806</td><td>548</td><td>247</td><td>3</td><td>thẻ x4</td></tr>
+<tr><td>s14</td><td>FOOTER: Premium Vietnamese Human Hair, Factory Direct.</td><td>7353</td><td>887</td><td>178</td><td>2</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/246/0; s02 246/452/72; s03 729/581/27; s04 1310/635/0; s05 1945/276/9; s06 2252/257/16; s07 2528/1581/140; s08 4109/1105/84; s09 5244/978/85; s10 6259/1100/19; s11 7397/804/26; s12 8200/1086/43; s13 9316/1026/19; s14 10342/569/247; s15 10956/241/21; s16 11300/1086/140; s17 12396/111/17</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] LYN HAIR FACTORY – Raw Vietnamese Hair VENDOR &gt; [H2] OUR MAIN PRODUCTS &gt; [H2] WHY BUYERS CHOOSE LYN HAIR AS A RAW VIETNAMESE HAIR VENDOR? &gt; [H2] Direct from Vietnamese Hair Factory – No Middleman &gt; [H2] Trusted by Global Hair Buyers &gt; [H2] What wholesale Buyers Say About Our QUALITY? &gt; [H2] Meet Our Professional Sales Team &gt; [H2] Follow Lyn Hair Factory On Social Media &gt; [H3] Our Instagram &gt; [H3] Our TikTok &gt; [H2] Latest Hair News &amp; Knowledge &gt; [H2] Premium Vietnamese Human Hair, Factory Direct.</p>
+<p><b>400 ký tự sau H1</b>: Lyn Hair is one of the trusted raw Vietnamese hair vendors supplying premium human hair to wholesalers, salon owners, online sellers, and distributors worldwide. As a professional Vietnamese hair factory , we supply raw hair, Remy hair, and virgin hair across a wide range of products, including bundles, closures, frontals, wigs, braiding hair, and hair extensions, with consistent quality, factory </p>
+<h3>Lynhair (đối thủ #3): trang danh mục / hybrid chính</h3>
+<p>https://lynhair.com/raw-vietnamese-hair-bundles/ (đo 2026-12-30 23:40:09 +07). Ảnh: <code>anh/doi-thu/dt3-hybrid-d-fold.jpg</code>, <code>anh/doi-thu/dt3-hybrid-m-fold.jpg</code>, <code>anh/doi-thu/dt3-hybrid-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Có đoạn mở đầu trước lưới, ghi ngay chiều dài 8 đến 30 inch và đơn sỉ từ 300g (<code>dt3-hybrid-d-s02.jpg</code>).</p>
+<p class="g">• Sản phẩm đầu y=611, 17 thẻ; sau lưới có đoạn tóm tắt và 7 câu FAQ gồm câu MOQ (<code>-s04.jpg</code>, <code>-s05.jpg</code>).</p>
+<p class="g">• Có BreadcrumbList và 17 mục Product trong JSON-LD.</p>
+<p><b>Yếu</b></p>
+<p class="g">• Không giá; 17 mục Product không có Offer.</p>
+<p class="g">• Chỉ 1 H1 và 2 H2; không có H2 chia ý giữa đoạn mở đầu, lưới và đoạn tóm tắt.</p>
+<p class="g">• Không bảng thông số, không form; lưới mobile đẩy FAQ xuống y khoảng 5.250.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>ABOUT US WHOLESALE HAIR PRICE LIST CART / 0 $ ABOUT US OUR P</td><td>0</td><td>201</td><td>53</td><td>2</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s02</td><td>VIETNAMESE RAW HAIR</td><td>231</td><td>357</td><td>135</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>VIETNAMESE RAW HAIR Ocean Wavy hair bundles 18 inch – 100% R</td><td>611</td><td>3110</td><td>291</td><td>17</td><td>thẻ x17, đánh giá</td></tr>
+<tr><td>s04</td><td>Finding a reliable supplier for 100% unprocessed human hair</td><td>3752</td><td>255</td><td>133</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s05</td><td>RAW VIETNAMESE HAIR FAQs</td><td>4030</td><td>449</td><td>51</td><td>0</td><td>FAQ/accordion x7</td></tr>
+<tr><td>s06</td><td>FOOTER: Premium Vietnamese Human Hair, Factory Direct.</td><td>4509</td><td>887</td><td>179</td><td>2</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/289/33; s02 319/701/135; s03 1043/3476/291; s04 4551/636/133; s05 5250/561/47; s06 5886/241/21; s07 6230/1086/141; s08 7326/111/17</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] VIETNAMESE RAW HAIR &gt; [H2] RAW VIETNAMESE HAIR FAQs &gt; [H2] Premium Vietnamese Human Hair, Factory Direct.</p>
+<p><b>400 ký tự sau H1</b>: Lyn Hair’s Vietnamese Raw Hair is made from 100% human hair collected from Vietnamese donors in their natural state. Soft, silky, unprocessed, and naturally shiny, it is a great choice for customers who want beautiful hair that looks natural and lasts well over time. Our raw Vietnamese hair is easy to blend, has minimal shedding, resists tangling, and can be dyed or even bleached to #613 when proc</p>
+<h3>Lynhair (đối thủ #3): trang hybrid thứ hai</h3>
+<p>https://lynhair.com/hair-extensions/tape-in-hair-extensions/ (đo 2026-12-30 23:41:00 +07). Ảnh: <code>anh/doi-thu/dt3-hybrid2-d-fold.jpg</code>, <code>anh/doi-thu/dt3-hybrid2-m-fold.jpg</code>, <code>anh/doi-thu/dt3-hybrid2-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Đoạn mở đầu 2 ý (chiều dài 8 đến 32 inch, dùng 1 đến 2 năm) đặt trước lưới.</p>
+<p class="g">• Sản phẩm đầu y=535 desktop, y=959 mobile; trang ngắn 2.412 px.</p>
+<p class="g">• HTML nhẹ nhất: 171 KB, 634 node khi tắt JS; breadcrumb 4 cấp.</p>
+<p><b>Yếu</b></p>
+<p class="g">• Chỉ 4 sản phẩm, 189 từ trong vùng main.</p>
+<p class="g">• Không FAQ, không thông số, không MOQ, không giá.</p>
+<p class="g">• Trong 4 thẻ có 1 sản phẩm tóc Cambodia nằm giữa trang tape-in tóc Việt.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>ABOUT US WHOLESALE HAIR PRICE LIST CART / 0 $ ABOUT US OUR P</td><td>0</td><td>201</td><td>57</td><td>2</td><td>ô nhập 1 trường</td></tr>
+<tr><td>s02</td><td>Tape in hair extensions</td><td>231</td><td>281</td><td>110</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>TAPE IN HAIR EXTENSIONS Tape-in burmese curly hair extension</td><td>535</td><td>959</td><td>49</td><td>4</td><td>thẻ x4</td></tr>
+<tr><td>s04</td><td>FOOTER: Premium Vietnamese Human Hair, Factory Direct.</td><td>1525</td><td>887</td><td>180</td><td>2</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/311/37; s02 341/1357/159; s03 1773/241/21; s04 2117/1086/142; s05 3213/111/17</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] Tape in hair extensions &gt; [H2] Premium Vietnamese Human Hair, Factory Direct.</p>
+<p><b>400 ký tự sau H1</b>: Introducing Vietnamese Tape Hair Extensions from Lyn Hair Factory, crafted with 100% Vietnamese human hair. These extensions offer lengths ranging from 8 to 32 inches and boast exceptional softness, smoothness, and knot-free quality. With no tangling, shedding, or unpleasant odor, they provide a worry-free experience. Made purely from Vietnamese hair without synthetic or animal hair blends, they h</p>
+<h3>Lynhair (đối thủ #3): trang giới thiệu</h3>
+<p>https://lynhair.com/about-us/ (đo 2026-12-30 23:41:44 +07). Ảnh: <code>anh/doi-thu/dt3-about-d-fold.jpg</code>, <code>anh/doi-thu/dt3-about-m-fold.jpg</code>, <code>anh/doi-thu/dt3-about-&lt;d|m&gt;-sNN.jpg</code>.</p>
+<p><b>Mạnh</b></p>
+<p class="g">• Bố cục trả lời đúng điều người mua sỉ cần: câu chuyện, xưởng, công suất tháng, lý do tin, thị trường xuất khẩu, liên hệ, địa chỉ (<code>dt3-about-d-s02.jpg</code> đến <code>-s09.jpg</code>).</p>
+<p class="g">• Số liệu cụ thể: từ 2010, tối đa 5 tấn mỗi tháng, 150+ đối tác, 300+ người hiến tóc.</p>
+<p class="g">• Ảnh xưởng thật, video, bản đồ và 2 địa chỉ (văn phòng, xưởng).</p>
+<p><b>Yếu</b></p>
+<p class="g">• Chữ đoạn câu chuyện in nghiêng, nhiều gạch chân, khó đọc (<code>-s02.jpg</code>).</p>
+<p class="g">• Số liệu chỉ tự công bố, không chứng nhận, không link kiểm; khối công suất không có ảnh hay bảng.</p>
+<p class="g">• Mobile 10.366 px (12,3 màn), riêng khối ảnh xưởng cao 1.800 px không có chữ.</p>
+<p><b>Section desktop 1440x900</b></p>
+<div class="c"><table>
+<tr><td>#</td><td>Tên</td><td>y</td><td>cao</td><td>từ</td><td>ảnh</td><td>loại khối</td></tr>
+<tr><td>s01</td><td>ABOUT US WHOLESALE HAIR PRICE LIST CART / 0 $ ABOUT US OUR P</td><td>0</td><td>197</td><td>30</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s02</td><td>OUR STORY: BECOMING A TRUSTED WHOLESALE HAIR VENDOR</td><td>242</td><td>469</td><td>206</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s03</td><td>INSIDE OUR MANUFACTURING FACILITY</td><td>765</td><td>760</td><td>35</td><td>5</td><td>chữ/ảnh</td></tr>
+<tr><td>s04</td><td>WHY SALON OWNERS &amp; DISTRIBUTORS TRUST US</td><td>1555</td><td>228</td><td>73</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s05</td><td>15+ Years of Industry Experience</td><td>1827</td><td>564</td><td>107</td><td>4</td><td>chữ/ảnh</td></tr>
+<tr><td>s06</td><td>OUR GLOBAL EXPORT MARKETS &amp; CUSTOMER SUCCESS Lyn Hair active</td><td>2391</td><td>219</td><td>78</td><td>0</td><td>chữ/ảnh</td></tr>
+<tr><td>s07</td><td>Ms. Emma from the United Kingdom Ms. Linda from South Africa</td><td>2633</td><td>342</td><td>29</td><td>6</td><td>chữ/ảnh</td></tr>
+<tr><td>s08</td><td>CONTACT OUR SALES TEAM DIRECTLY</td><td>2975</td><td>393</td><td>39</td><td>0</td><td>video x1</td></tr>
+<tr><td>s09</td><td>OUR FACTORY LOCATION IN VIETNAM</td><td>3368</td><td>432</td><td>56</td><td>1</td><td>chữ/ảnh</td></tr>
+<tr><td>s10</td><td>FOOTER: Premium Vietnamese Human Hair, Factory Direct.</td><td>3859</td><td>887</td><td>178</td><td>2</td><td>ô nhập 1 trường</td></tr>
+</table></div>
+<p><b>Section mobile 390x844</b> (mã: y/cao/từ): s01 0/265/9; s02 311/196/40; s03 539/1155/186; s04 1750/239/35; s05 2016/1800/0; s06 3848/361/66; s07 4234/268/46; s08 4530/838/68; s09 5370/329/47; s10 5723/1683/60; s11 7405/629/39; s12 8036/658/56; s13 8800/241/21; s14 9144/1086/140; s15 10240/111/17</p>
+<p><b>Cây H1-H3 đang hiện</b>: [H1] About Lyn Hair Factory - Authentic Vietnamese Hair Supplier &gt; [H2] OUR STORY: BECOMING A TRUSTED WHOLESALE HAIR VENDOR &gt; [H2] Inside Our Manufacturing Facility &gt; [H2] MONTHLY PRODUCTION CAPACITY FOR BULK ORDERS &gt; [H2] WHY SALON OWNERS &amp; DISTRIBUTORS TRUST US &gt; [H3] 15+ Years of Industry Experience &gt; [H3] Exporting 4+ Tons of Raw Hair Monthly &gt; [H3] 150+ Long-Term Global Partners &gt; [H3] 300+ Dedicated Donors Nationwide &gt; [H2] Our Global Export Markets &amp; Customer Success &gt; [H2] Contact Our Sales Team Directly &gt; [H2] OUR FACTORY LOCATION IN VIETNAM &gt; [H2] Premium Vietnamese Human Hair, Factory Direct.</p>
+<p><b>400 ký tự sau H1</b>: Lyn Hair is a premier direct-to-buyer hair manufacturer specializing in high-quality human hair extensions for the global wholesale market. Since our founding in 2010, we have worked directly with ethical raw hair sources, maintaining absolute control over our production chain. Our mission is simple: to ensure consistent quality, stable supply, and reliable service for our salon and distributor pa</p>
+<h2>4. Hai mẫu tham khảo</h2>
+<h3>totebagfactory.com: dải tab thông tin ngang</h3>
+<p>URL: https://totebagfactory.com/collections/wholesale-canvas-tote-bags. Số: <code>du-lieu/lane2b/mau-totebag-tab.json</code>. Ảnh: <code>anh/doi-thu/mau-totebag-&lt;d|m&gt;-1-thu-gon.jpg</code>, <code>-2-mo.jpg</code>, <code>-3-tab2.jpg</code>.</p>
+<p class="g">• Vị trí: trong khối đầu trang, ngay dưới H1 &quot;Canvas Tote Bags (88 products)&quot;, phía trên hàng nút lọc theo cỡ và lưới sản phẩm.</p>
+<p class="g">• Mặc định đóng: chỉ hiện 1 câu tóm tắt. Bấm mũi tên cạnh số sản phẩm mới hiện 10 tab và 1 đoạn.</p>
+<p class="g">• Chữ có sẵn trong HTML gốc: có, cả 10 đoạn (821 từ) nằm trong <code>#additional-info</code> bị ẩn bằng class <code>hidden</code>.</p>
+<p class="g">• Tab: 1 hàng không xuống dòng; rộng 2.163 px trong khung 1.194 px (desktop) và 310 px (mobile), phải cuộn ngang. Mỗi lần hiện 1 đoạn; bấm tab đổi URL thành <code>#&lt;tên-tab&gt;</code>.</p>
+<p class="g">• Mở khối chỉ làm trang cao thêm 92 px (desktop) và 236 px (mobile); tab 2 cao thêm 48 và 240 px nữa.</p>
+<p class="g">• Cuối trang còn một khối mô tả dài có link &quot;Show More&quot;: bản ngắn và bản đầy đủ là 2 khối HTML riêng (nội dung lặp 2 lần trong HTML gốc), JavaScript đổi <code>display</code>.</p>
+<h3>koraytugberk.com: nút đọc thêm</h3>
+<p>Chưa lấy được. Tên miền không phân giải: <code>nslookup</code> trả <code>server can&#x27;t find koraytugberk.com: NXDOMAIN</code> (30/12 khoảng 23:40), firecrawl trả <code>dns error: ... nodename nor servname provided</code>. Đã tải thử trang chủ holisticseo.digital (site của cùng tác giả) và không tìm thấy phần tử read more nào. Cần URL đúng nếu vẫn muốn mẫu này.</p>
+<h2>5. Giới hạn của phép đo</h2>
+<p class="g">• Chỉ đo 4 trang mỗi bên; câu &quot;không có&quot; chỉ đúng trong phạm vi đó. Trang FAQ, bảng giá, đơn đăng ký sỉ chưa mở.</p>
+<p class="g">• Đo từ máy ở Việt Nam, locale en-US; chưa đo từ IP Mỹ nên giá, popup có thể khác.</p>
+<p class="g">• Không đo tốc độ tải (LCP, CLS, INP).</p>
+<p class="g">• Popup, cookie, newsletter bị ẩn bằng CSS trước khi chụp; không bấm đồng ý, không gửi form. Ảnh section chụp sau khi ẩn header dính.</p>
+<p class="g">• Một số khung nhúng (video, carousel khách của CYhair, video của PLE và Lynhair) hiện trắng hoặc xám trong vài ảnh desktop; đó là giới hạn khi chụp, không kết luận là lỗi của site.</p>
+<p class="g">• Mức mạnh, yếu là nhận định của lane từ số và ảnh, chưa phải tác động đã chứng minh lên thứ hạng.</p></html>

@@ -1,0 +1,191 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><title>do-apohair.md</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 16px;overflow-wrap:anywhere}table{border-collapse:collapse;font-size:15px}td{border-bottom:1px solid #ddd;padding:6px 12px 6px 0;vertical-align:top}tr:first-child td{font-weight:700}.g{margin:4px 0 4px 14px}.c{overflow-x:auto}pre{white-space:pre-wrap;font-size:14px}</style><p><a href="../">Về báo cáo</a></p><h1>do-apohair.md</h1><h1>Đo sống apohair.com (Lane 2A)</h1>
+<p>Đo từ 30/12/2026 23:20 đến 31/12/2026 00:16 (giờ máy, +07) bằng Chrome thật qua Playwright (<code>channel: &#x27;chrome&#x27;, chromiumSandbox: true</code>), giãn nhịp từ 3 giây giữa các lượt tải trang. Không gửi form, không đặt đơn. Mọi POST của form đã bị chặn ngay trong trình duyệt. Script: <code>cong-cu/</code>. Số thô: <code>du-lieu/lane2a/*.json</code>. HTML gốc: <code>du-lieu/lane2a/html/&lt;trang&gt;-&lt;d|m|g|nojs&gt;.html</code> (bản sau render desktop: <code>&lt;trang&gt;-d-dom.html</code>).</p>
+<p>Phụ lục: cây H2/H3 và section, bảng tương tác từng ca, danh sách URL page và danh mục, ảnh nguyên liệu.</p>
+<h2>0. Phát hiện chính</h2>
+<div class="c"><table>
+<tr><td>#</td><td>Phát hiện</td><td>Bằng chứng</td></tr>
+<tr><td>1</td><td>Trang <code>/oem-odm-services/</code>: 30 nút mở rộng đều chết (3 &quot;Read more&quot;, 10 accordion OEM/ODM, 10 bước quy trình, 1 nút so sánh, 6 FAQ). Khoảng 850 từ nằm trong HTML nhưng người dùng không mở được.</td><td><code>label for=&quot;apo-...&quot;</code> không có <code>&lt;input&gt;</code> nào trong HTML gốc; bấm thật D và M: chữ hiển thị giữ 9,954 ký tự, chiều cao trang không đổi. 39 khối <code>display:none</code>, 853 từ.</td></tr>
+<tr><td>2</td><td>PDP tape-in: chọn đủ 5 nhóm biến thể vẫn không có nút mua hay báo giá, giá giữ dải $31.00 - $108.00/100g.</td><td><code>data-product_variations=&quot;false&quot;</code>, không có <code>.single_add_to_cart_button</code>; ảnh <code>anh/apohair/tuong-tac/pdp-d-buybox.jpg</code>.</td></tr>
+<tr><td>3</td><td>8/8 ảnh mô tả PDP trỏ sang <code>apohair.webnew.info.vn</code> đều hỏng.</td><td><code>naturalWidth=0</code>, <code>net::ERR_CERT_COMMON_NAME_INVALID</code>.</td></tr>
+<tr><td>4</td><td>Trang tape-in ghi &quot;$22–$108/100 grams&quot; (đoạn mở, meta, JSON-LD minPrice 22) nhưng bảng giá trên cùng trang ghi $22–$27 là &quot;Price for set&quot; của Invisible Tape-in; giá theo 100g thấp nhất là $31. PDP cũng ghi $31.</td><td><code>html/tapein-d.html</code>, bảng pricelist.</td></tr>
+<tr><td>5</td><td>Số liệu nhà máy đá nhau ngay trong một trang: 500+ thợ và 700+ thợ cùng ở Trang chủ và bài Vietnamese hair.</td><td>Mục 1.</td></tr>
+<tr><td>6</td><td>Trên mobile, bảng giá tape-in rộng 1,488px trong khung 364px: màn đầu chỉ thấy cột độ dài.</td><td><code>anh/apohair/tapein-m-s05.jpg</code>.</td></tr>
+<tr><td>7</td><td>JSON-LD <code>Person.url</code> <code>/tony-phan/</code> trả 410; có hai thực thể Person cho cùng một người.</td><td>Mục 3.</td></tr>
+<tr><td>8</td><td><code>/about-us/</code> không có H1, title chỉ 13 ký tự (&quot;About Apohair&quot;), 400 ký tự đầu không đo được theo H1. <code>/shop/</code> không có H1, không meta description, không có trong sitemap nhưng index được. <code>/home-page/</code> còn sống, index được, canonical về <code>/</code>.</td><td>Mục 4, <code>phu-luc-url.md</code>.</td></tr>
+<tr><td>9</td><td>Các trang con tape-in (normal, invisible, long, double tabs) và clip-in (normal, seamless), plastic nano ring đang <code>noindex</code>, trong đó 4 trang tape-in được mega menu và JSON-LD của trang tape-in trỏ tới.</td><td><code>lane2a/url-list.json</code>.</td></tr>
+<tr><td>10</td><td>URL cũ về &quot;Vietnam hair&quot;: <code>/vietnamese-hair/</code> 301 sang bài blog; <code>/vietnam-remy-hair/</code>, <code>/vietnam-virgin-hair/</code> 301 sang <code>http://</code> rồi 307 về trang chủ; <code>/vietnam-hair/</code>, <code>/wholesale-hair-extensions/</code> trả 410.</td><td><code>lane2a/redirects.json</code>.</td></tr>
+<tr><td>11</td><td>Form chân trang và liên hệ có <code>action</code> chứa <code>?utm_source=chatgpt.com</code> ở <code>/contact-us/</code>, <code>/oem-odm-services/</code>, bản mobile trang human-hair-extensions. Suy đoán: cache lưu nguyên tham số của lượt truy cập đầu tiên; chưa kiểm.</td><td><code>html/*.html</code>.</td></tr>
+</table></div>
+<h3>So với v1 (đo 30/12 09:00)</h3>
+<p class="g">• Chiều cao, số từ, dung lượng HTML các trang v1 đã đo gần như không đổi (Trang chủ 15,548px và 2,653 từ; tape-in 12,496px; about 12,449px; OEM 9,576px).</p>
+<p class="g">• <b>Sửa v1:</b> widget &quot;Your Planned Wholesale Order&quot; CHẠY đúng (+, -, gõ số, kéo trượt, D và M). v1 ghi NO_EFFECT vì chọn nút bằng chữ &quot;+&quot;, trong khi nút chỉ có icon SVG.</p>
+<p class="g">• <b>Sửa v1:</b> trang OEM có 7 H2 trong HTML và DOM (v1 đếm 0; khả năng do v1 bỏ phần tử đang <code>opacity:0</code> chờ hiệu ứng cuộn, chưa kiểm).</p>
+<p class="g">• <b>Sửa v1:</b> Language Switcher đổi được ES, PT, FR (bấm, không phải rê chuột). <code>href=&quot;#&quot;</code>, URL không đổi, không có hreflang: không có trang ngôn ngữ riêng cho Google.</p>
+<p class="g">• <b>Sửa v1:</b> form có báo lỗi phía trình duyệt khi rời ô (bốn thông báo). Thông báo sau khi bấm Submit rỗng thì chưa kiểm vì POST bị chặn.</p>
+<p class="g">• <b>Mới:</b> lỗi OEM ở phát hiện 1 (v1 chỉ thấy một nút &quot;Read more&quot; không ăn), giá $22 và $31, noindex trang con, chuỗi redirect, URL Person 410.</p>
+<p class="g">• Vẫn đúng: PDP không có nút mua, 8 ảnh staging lỗi SSL, cookie banner mobile che H1 (318/844px).</p>
+<h2>1. Số liệu nhà máy và bảng mâu thuẫn</h2>
+<p>Toàn bộ câu trích có vị trí (trang, section, y): <code>lane2a/facts.json</code> (361 dòng). <code>s</code> là số section desktop, khớp ảnh <code>&lt;trang&gt;-d-sNN.jpg</code>.</p>
+<div class="c"><table>
+<tr><td>Chủ đề</td><td>Bản A (nguyên văn, vị trí)</td><td>Bản B (nguyên văn, vị trí)</td><td>Ghi chú</td></tr>
+<tr><td>Số thợ</td><td>&quot;This is where 500+ workers turn raw Vietnamese human hair into wholesale stock&quot; (<code>/</code> s4); &quot;500+ skilled workers&quot; (<code>/oem-odm-services/</code> s1, s3, s4, s5, s6); &quot;employs 500+ skilled workers&quot; (bài Vietnamese hair, Final Takeaway); &quot;a factory with 500+ skilled workers&quot; (<code>/author/tony-phan/</code> s1)</td><td>&quot;With over 700 skilled craftsmen, we control every step&quot; (<code>/</code> s15 FAQ); &quot;Nam Dinh factory with over 700 skilled craftsmen&quot; (<code>/about-us/</code> s10); &quot;More than 700 workers make hair extensions&quot; (bài Vietnamese hair, hộp About APOHAIR)</td><td>JSON-LD: nhà máy minValue 500 craftsmen, tổ chức minValue 600 employees; &quot;100+ sales&quot; (<code>/about-us/</code> s10)</td></tr>
+<tr><td>Số năm</td><td>&quot;20+ Years Manufacturing&quot; (<code>/</code> s3); &quot;over 20 years&quot; (FAQ, OEM, About)</td><td><code>foundingDate 2011-10-09</code> (JSON-LD); &quot;founded it in 2011&quot; (trang tác giả), tức 15 năm</td><td>Trang tác giả và JSON-LD giải thích bằng xưởng nhỏ từ thập niên 1990. Các khối &quot;20+ years&quot; không nói mốc này</td></tr>
+<tr><td>Giá tape-in</td><td>&quot;$22–$108/100 grams&quot; (tape-in s1, meta)</td><td>&quot;$31 - $41&quot; là mức thấp nhất theo 100g (bảng giá s5); &quot;$22 - $27&quot; là giá theo set; PDP &quot;$31.00 - $108.00/100g&quot;</td><td>Phát hiện 4</td></tr>
+<tr><td>Giá chung</td><td>&quot;$25 – $132 per 100g&quot; (human-hair-extensions s1, title &quot;From $25/100g&quot;)</td><td>Danh mục wigs title &quot;From $66.60&quot;; thẻ Trang chủ &quot;From $27.40/100g&quot;</td><td>Khác dòng sản phẩm, không hẳn mâu thuẫn</td></tr>
+<tr><td>MOQ</td><td>&quot;as long as the total meets the 200g MOQ&quot; (human-hair-extensions FAQ, trộn nhiều loại)</td><td>&quot;200 g per style for hair extensions and bundles, or one unit for wigs&quot; (OEM FAQ, đang bị ẩn do lỗi 1)</td><td>Có thể là hai chính sách (sỉ thường và OEM); cần khách chốt</td></tr>
+<tr><td>Lead time</td><td>&quot;7–14 Days Production Lead Time&quot; (<code>/oem-odm-services/</code> s2); &quot;Production runs 7–14 days after sample sign-off&quot; (OEM FAQ)</td><td>&quot;Standard production takes 7 to 15 days&quot; (bài Vietnamese hair)</td><td></td></tr>
+<tr><td>Công suất</td><td>&quot;20 tons of hair per month and dispatches 500+ bags daily&quot; (<code>/</code> s10)</td><td>&quot;Daily output of 3,000–5,000 finished products&quot; (OEM, JSON-LD); &quot;almost 2 million pieces ... every year&quot; (meta description trang OEM)</td><td>Đơn vị khác nhau, cần khách chốt một bộ</td></tr>
+<tr><td>Địa chỉ văn phòng</td><td>&quot;Building 3A, Lane 82 Duy Tan, Cau Giay&quot; (footer, liên hệ, JSON-LD)</td><td>&quot;6th floor, Golden Field building, My Dinh I ... Nam Tu Liem&quot; (ảnh chứng chỉ ISO 9001 và SA8000)</td><td>Chứng chỉ cấp 03/2025; chưa rõ văn phòng đã chuyển hay chưa</td></tr>
+<tr><td>Địa chỉ nhà máy</td><td>&quot;Minh Luong Hamlet, Van Thang Commune, Ninh Binh&quot; (footer)</td><td>&quot;Minh Luong Village, Yen Luong Commune, Y Yen District, Nam Dinh&quot; (chứng chỉ)</td><td>Bài blog giải thích sáp nhập tỉnh 01/07/2025</td></tr>
+<tr><td>Điện thoại</td><td>JSON-LD <code>+84-862-132-366</code></td><td>Trang liên hệ ghi <code>+1 (815) 688-8386</code> cho cả Office và Factory; header dùng số +1</td><td>Chân trang có cả hai</td></tr>
+<tr><td>Khách hàng</td><td>&quot;90% Reorder Rate&quot; (<code>/</code> s2), &quot;5,000+&quot; đối tác (<code>/</code> s3, JSON-LD &quot;5,000+ salons&quot;)</td><td>Không thấy bản đối chiếu trên site</td><td>Chưa có nguồn chứng minh trên trang</td></tr>
+</table></div>
+<p>Khớp nhau trên mọi trang đã đo: 33,000 m² (355,000 sq ft, 3.3 ha), 20 tấn/tháng, 120+ quốc gia, ISO 9001:2015, SA8000:2014 (ảnh chứng chỉ: hiệu lực đến 09/03/2028 và 16/03/2028; chưa tra ở cổng của đơn vị cấp).</p>
+<h2>2. Byte</h2>
+<p>D = Desktop Chrome 1440x900, M = iPhone 390x844, NoJS = desktop tắt JavaScript. KB = byte/1024. &quot;Tổng tải&quot; là byte nén trên dây (CDP encodedDataLength): lúc load + 3,5 giây, rồi sau khi cuộn hết trang. UA Googlebot smartphone: cả 9 trang trả HTTP 403 (trang chặn của Cloudflare). Đây là UA giả từ IP thường, không chứng minh Googlebot thật bị chặn.</p>
+<div class="c"><table>
+<tr><td>Trang</td><td>Giờ đo (UTC)</td><td>HTML gốc KB</td><td>HTML render KB (D)</td><td>Node DOM (D)</td><td>Request load/cuộn (D)</td><td>Tổng tải KB load/cuộn (D)</td><td>Request (M)</td><td>Tổng tải KB cuộn (M)</td><td>NoJS request / KB</td></tr>
+<tr><td>/</td><td>2026-12-30T16:28</td><td>628</td><td>736</td><td>5,708</td><td>155 / 212</td><td>2,382 / 4,235</td><td>130 / 188</td><td>3,823</td><td>335 / 11,910</td></tr>
+<tr><td>/about-us/</td><td>2026-12-30T16:29</td><td>295</td><td>309</td><td>2,014</td><td>117 / 143</td><td>2,670 / 5,646</td><td>115 / 141</td><td>5,633</td><td>117 / 8,071</td></tr>
+<tr><td>/oem-odm-services/</td><td>2026-12-30T16:40</td><td>267</td><td>278</td><td>1,916</td><td>107 / 110</td><td>1,636 / 2,071</td><td>106 / 109</td><td>1,996</td><td>78 / 2,979</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>2026-12-30T16:31</td><td>479</td><td>497</td><td>4,503</td><td>140 / 164</td><td>1,662 / 3,649</td><td>127 / 163</td><td>3,266</td><td>142 / 3,204</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>2026-12-30T16:32</td><td>507</td><td>527</td><td>4,895</td><td>147 / 169</td><td>1,842 / 3,283</td><td>145 / 166</td><td>3,241</td><td>150 / 2,845</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>2026-12-30T16:33</td><td>313</td><td>323</td><td>2,006</td><td>98 / 114</td><td>1,284 / 2,057</td><td>94 / 109</td><td>1,850</td><td>84 / 1,744</td></tr>
+<tr><td>/shop/</td><td>2026-12-30T16:34</td><td>1,455</td><td>1,467</td><td>3,912</td><td>152 / 154</td><td>1,884 / 2,181</td><td>120 / 132</td><td>2,051</td><td>143 / 1,676</td></tr>
+<tr><td>/contact-us/</td><td>2026-12-30T16:35</td><td>254</td><td>265</td><td>1,723</td><td>114 / 115</td><td>1,856 / 1,860</td><td>113 / 114</td><td>1,702</td><td>72 / 1,378</td></tr>
+<tr><td>/author/tony-phan/</td><td>2026-12-30T16:35</td><td>270</td><td>280</td><td>1,630</td><td>89 / 100</td><td>1,199 / 1,770</td><td>88 / 97</td><td>1,601</td><td>79 / 1,570</td></tr>
+</table></div>
+<h2>3. JSON-LD</h2>
+<div class="c"><table>
+<tr><td>Trang</td><td>Số khối</td><td>Lỗi parse</td><td>@type riêng của trang (ngoài Organization, WebSite, Person, LocalBusiness dùng chung)</td></tr>
+<tr><td>/</td><td>6</td><td>0</td><td>WebPage, SpeakableSpecification, ItemList, ListItem, VideoObject</td></tr>
+<tr><td>/about-us/</td><td>1</td><td>0</td><td>(không có)</td></tr>
+<tr><td>/oem-odm-services/</td><td>1</td><td>0</td><td>(không có)</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>2</td><td>0</td><td>CollectionPage, Collection, PropertyValue, Offer, PriceSpecification, OfferShippingDetails, DefinedRegion, ShippingDeliveryTime, MerchantReturnPolicy, BreadcrumbList, ListItem, FAQPage, Question, Answer</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>2</td><td>0</td><td>CollectionPage, Collection, PropertyValue, Offer, PriceSpecification, OfferShippingDetails, DefinedRegion, ShippingDeliveryTime, MerchantReturnPolicy, BreadcrumbList, ListItem, FAQPage, Question, Answer</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>1</td><td>0</td><td>(không có)</td></tr>
+<tr><td>/shop/</td><td>1</td><td>0</td><td>(không có)</td></tr>
+<tr><td>/contact-us/</td><td>1</td><td>0</td><td>(không có)</td></tr>
+<tr><td>/author/tony-phan/</td><td>2</td><td>0</td><td>ProfilePage</td></tr>
+</table></div>
+<p>NAP và thực thể trong JSON-LD (dùng chung mọi trang, đọc từ HTML gốc):</p>
+<p class="g">• Organization: tên APOHAIR, ĐT +84-862-132-366, địa chỉ Building 3A, Lane 82 Duy Tan Street, Dich Vong Hau; foundingDate 2011-10-09; numberOfEmployees minValue 600; sameAs 8 link; taxID 0106203151.</p>
+<p class="g">• LocalBusiness,Organization &quot;APOGROUP Hair Factory - Manufacturing Facility&quot;: Minh Luong Hamlet, Van Thang Commune; numberOfEmployees minValue 500 (craftsmen); url /manufacturing-capability/.</p>
+<p class="g">• LocalBusiness &quot;Vietnam hair - Apohair company&quot;: địa chỉ văn phòng Hanoi.</p>
+<p class="g">• Trang chủ còn thêm một LocalBusiness thứ hai tên &quot;Apohair&quot; và một WebSite thứ hai tên &quot;APOHAIR | Wholesale Vietnamese Human Hair Factory...&quot;.</p>
+<p class="g">• Person &quot;Phan Van Toan&quot;, url https://apohair.com/tony-phan/ (URL này trả HTTP 410). Trang tác giả lại khai Person thứ hai &quot;Tony Phan&quot; với @id /author/tony-phan/#person.</p>
+<p class="g">• sameAs khác link ở chân trang: LinkedIn (schema /in/apohair/, chân trang /in/apohair-extensions/), Pinterest (schema apohair1, chân trang apohaircompany).</p>
+<p class="g">• /shop/ và /about-us/ không có H1; /about-us/ không có AboutPage, /contact-us/ không có ContactPage.</p>
+<h2>4. Letter</h2>
+<div class="c"><table>
+<tr><td>Trang</td><td>Title (ký tự)</td><td>Meta description (ký tự)</td><td>Canonical</td><td>H1 (số lượng)</td><td>Từ cả trang D / M</td><td>Từ trong #main</td><td>NoJS từ</td><td>Dòng chữ mất khi tắt JS</td></tr>
+<tr><td>/</td><td>APOHAIR / Wholesale Raw/Virgin Vietnamese Human Hair Factory (60)</td><td>APOHAIR is a Vietnamese human hair manufacturer and supplier specializing in hair extensions, wigs, and bundles made from 100% Raw, Virgin, and Remy hair for customers worldwide (177)</td><td>/</td><td>1: APOHAIR - Wholesale Raw/Virgin Vietnamese Human Hair Factory</td><td>2,653 / 2,621</td><td>2,251</td><td>2,623</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/about-us/</td><td>About Apohair (13)</td><td>Over 20 years of establishment and development, APO hair always tries our best and makes every effort to become the leading hair exporter in the international hair market. (171)</td><td>/about-us/</td><td>0: (không có)</td><td>1,693 / 1,664</td><td>1,291</td><td>1,736</td><td>2 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/oem-odm-services/</td><td>Apohair OEM &amp; ODM Services / Apohair (36)</td><td>OEM &amp; ODM Services - Apohair has distributed almost 2 million pieces of finest hair extensions every year to hands of top professional hair stylists and salons all over the world. (179)</td><td>/oem-odm-services/</td><td>1: Wholesale OEM/ODM Hair-Extension Services From a Vietnamese Hair Factory</td><td>1,860 / 1,831</td><td>1,458</td><td>1,902</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>Wholesale Tape-In Hair Extensions Supplier / APOHAIR Factory (60)</td><td>APOHAIR factory supplies wholesale tape in hair extensions made from Virgin/Remy Vietnamese human hair, with prices ranging from $22–$108/100 grams depending on hair grade, length, texture, and color options (207)</td><td>/tape-in-hair-extensions-wholesale/</td><td>1: Wholesale Tape-In Hair Extensions From Vietnamese Hair Factory</td><td>2,630 / 2,519</td><td>2,228</td><td>2,643</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>Wholesale Human Hair Extensions Supplier From $25/100g / APOHAIR Factory (72)</td><td>APOHAIR supplies wholesale hair extensions: Tape-in, clip-in, keratin, weft &amp; ponytail in Virgin/Remy human hair. 10&quot; - 32&quot;, $25 - $132/100g. (141)</td><td>/human-hair-extensions-wholesale/</td><td>1: Wholesale Hair Extensions: Virgin &amp; Remy Human Hair, Factory-Direct</td><td>2,519 / 2,489</td><td>2,117</td><td>2,532</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>What Is Vietnamese Hair? Characteristics and Production Standards (65)</td><td>Learn what Vietnamese hair is, how raw, virgin, and Remy tiers work on our factory floor, and how to test a sample bundle before ordering. (138)</td><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>1: What Is Vietnamese Hair? Characteristics and Production Standards</td><td>3,233 / 3,155</td><td>2,833</td><td>3,278</td><td>2 dòng (chỉ email bị Cloudflare che và 1 dòng hotline)</td></tr>
+<tr><td>/shop/</td><td>Wholesale Vietnamese Human Hair Products (40)</td><td>(trống)</td><td>/shop/</td><td>0: (không có)</td><td>705 / 645</td><td>302</td><td>747</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/contact-us/</td><td>CONTACT US (10)</td><td>Over the years, APOHAIR has been constantly innovating to improve all our product lines. The Galaxy Collection is one of the latest projects that APO team has cherished during the last one year (193)</td><td>/contact-us/</td><td>1: CONTACT US</td><td>745 / 716</td><td>343</td><td>787</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+<tr><td>/author/tony-phan/</td><td>Tony Phan, Founder &amp; CEO, APOHAIR (33)</td><td>Tony Phan has led APOHAIR since he founded it in 2011. In the 1990s, he began making hair extensions and wigs from Vietnamese hair in a small workshop in... (156)</td><td>/author/tony-phan/</td><td>1: Tony Phan</td><td>1,402 / 1,373</td><td>1,002</td><td>1,446</td><td>1 dòng (chỉ email bị Cloudflare che)</td></tr>
+</table></div>
+<p>Tắt JavaScript không làm mất nội dung chữ trên cả 9 trang. Thứ mất là email (Cloudflare email protection). Chiều cao trang tăng mạnh khi tắt JS vì slider xếp dọc: / 15,548 thành 41,361 px, /tape-in-hair-extensions-wholesale/ 12,496 thành 24,046 px, /human-hair-extensions-wholesale/ 11,174 thành 19,589 px.</p>
+<h3>400 ký tự sau H1</h3>
+<p>HTML gốc và DOM cho cùng nội dung ở các trang có H1 (khác nhau chỉ ở kiểu dấu nháy). Dưới đây là bản DOM; bản HTML gốc ở <code>measure-&lt;trang&gt;.json</code>, khóa <code>runs.d.raw.afterH1Raw400</code>.</p>
+<p class="g">• <b>/</b>: &quot;APOHAIR is one of the largest hair factories in Vietnam , operating a 33,000 m2 production facility to produce high-quality wholesale human hair products made from natural raw hair, virgin hair, Remy hair, and luxury hair. It offers various styles of hair extensions and wigs to suit your preferences. Sourced from one of the highest-rated hair markets globally, our raw Vietnamese hair stands out fo&quot;</p>
+<p class="g">• <b>/about-us/</b>: không có H1</p>
+<p class="g">• <b>/oem-odm-services/</b>: &quot;APOHAIR is one of the largest hair factories in Vietnam that offer OEM/ODM service for global hair brands, wholesalers, and distributors. With in-house manufacturing capabilities, APOHAIR helps businesses develop customized hair extensions and wigs or launch ready-made hair products under their own brand worldwide. … Read more ▾ ✓ 20+ years hair manufacturing experience i ✓ 33,000 m² production fa&quot;</p>
+<p class="g">• <b>/tape-in-hair-extensions-wholesale/</b>: &quot;APOHAIR factory supplies wholesale tape in hair extensions made from Virgin/Remy Vietnamese human hair , with prices ranging from $22–$108/100 grams depending on hair grade, length, texture, and color options. Available in 10″ – 30″ lengths, 12 textures, and 36 basic colors, our tape-in collections support professional salons, distributors, retailers, and private-label brands worldwide. Produced a&quot;</p>
+<p class="g">• <b>/human-hair-extensions-wholesale/</b>: &quot;Buy wholesale hair extensions directly from APOHAIR’s Vietnamese factory: Tape-in, clip-in, keratin, weft, and ponytail extensions in Virgin and Remy human hair, priced at $25 – $132 per 100g with a 200g minimum order. Salons, distributors, online retailers, and private-label brands can mix methods, lengths, and colors in a single order. Special offer: up to 10% OFF when ordering from 5kg to 20kg!&quot;</p>
+<p class="g">• <b>/blog/vietnamese-hair/key-characteristics-and-grades/</b>: &quot;Learn what Vietnamese hair is, how raw, virgin, and Remy tiers work on our factory floor, and how to test a sample bundle before ordering. APOHAIR Editorial Team Published Jul 15, 2026 Updated Dec 24, 2026 10 min read Reviewed by Hoang Van Thang Content verified Summarize with ChatGPT Add Us On Share Vietnamese hair bundles in natural black shades, straight and steam-shaped. At a glance What It Is&quot;</p>
+<p class="g">• <b>/shop/</b>: không có H1</p>
+<p class="g">• <b>/contact-us/</b>: &quot;OUR OFFICES Thank you for your interest in us, we are at your service 24/7. If you have any questions, please contact us via the information below or fill out the form. You can contact us at Apohair via the address below. OUR OFFICES +1 (815) 688-8386 Building 3A, Lane 82 Duy Tan, Cau Giay, Hanoi, Vietnam (email công ty) FACTORY +1 (815) 688-8386 Minh Luong, Van Thang Commune, Ninh Binh, Vie&quot;</p>
+<p class="g">• Chen giữa H1 và đoạn mở: OUR OFFICES</p>
+<p class="g">• <b>/author/tony-phan/</b>: &quot;Phan Văn Toàn Founder &amp; CEO Tony Phan has led APOHAIR since he founded it in 2011. In the 1990s, he began making hair extensions and wigs from Vietnamese hair in a small workshop in Nam Dinh Province, now part of Ninh Binh. Under our editorial policy , he gives the final check on blog articles about hair vendors, sourcing, company news, certifications, business processes and import-export. Show mo&quot;</p>
+<p class="g">• Chen giữa H1 và đoạn mở: Phan Văn Toàn, Founder &amp; CEO</p>
+<p>Ở các trang còn lại, không có phần tử chữ nào chen giữa H1 và đoạn mở. Riêng /blog/... có khối ảnh tác giả, nút &quot;Summarize with ChatGPT&quot;, &quot;Add Us On&quot;, &quot;Share&quot; nằm sau đoạn sapo và trước thân bài.</p>
+<h2>5. Pixel</h2>
+<p>Tọa độ y tính bằng px CSS từ đầu trang. Màn đầu: D 900px, M 844px.</p>
+<div class="c"><table>
+<tr><td>Trang</td><td>Máy</td><td>Cao trang</td><td>H1</td><td>Đoạn mở</td><td>CTA đầu (trong thân)</td><td>Sản phẩm đầu</td><td>Bảng giá đầu</td><td>Form trong thân</td></tr>
+<tr><td>/</td><td>D</td><td>15,548</td><td>786</td><td>886</td><td>1177 &quot;Get Wholesale Quote&quot;</td><td>3102</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/</td><td>M</td><td>28,799</td><td>440</td><td>608</td><td>1162 &quot;Get Wholesale Quote&quot;</td><td>4301</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/about-us/</td><td>D</td><td>12,449</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/about-us/</td><td>M</td><td>19,139</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/oem-odm-services/</td><td>D</td><td>9,576</td><td>300</td><td>482</td><td>953 &quot;Request Free Hair Samples&quot;</td><td>-</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/oem-odm-services/</td><td>M</td><td>11,989</td><td>168</td><td>282</td><td>820 &quot;Request Free Hair Samples&quot;</td><td>-</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>D</td><td>12,496</td><td>271</td><td>447</td><td>834 &quot;GET WHOLESALE QUOTE&quot;</td><td>1653</td><td>761</td><td>742</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>M</td><td>17,563</td><td>187</td><td>322</td><td>655 &quot;GET WHOLESALE QUOTE&quot;</td><td>2701</td><td>1404</td><td>1104</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>D</td><td>11,174</td><td>271</td><td>447</td><td>834 &quot;Order In Bulk&quot;</td><td>1316</td><td>chữ giá 507</td><td>chỉ form chân trang</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>M</td><td>15,901</td><td>162</td><td>335</td><td>651 &quot;Order In Bulk&quot;</td><td>2030</td><td>chữ giá 425</td><td>chỉ form chân trang</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>D</td><td>15,230</td><td>293</td><td>428</td><td>621 &quot;Summarize with ChatGPT&quot;</td><td>-</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>M</td><td>19,816</td><td>244</td><td>369</td><td>691 &quot;Summarize with ChatGPT&quot;</td><td>-</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/shop/</td><td>D</td><td>3,810</td><td>-</td><td>-</td><td>507 &quot;Wholesale Bulk Human Hair For &quot;</td><td>308</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/shop/</td><td>M</td><td>6,789</td><td>-</td><td>-</td><td>-</td><td>245</td><td>-</td><td>chỉ form chân trang</td></tr>
+<tr><td>/contact-us/</td><td>D</td><td>2,629</td><td>746</td><td>840</td><td>-</td><td>-</td><td>-</td><td>786</td></tr>
+<tr><td>/contact-us/</td><td>M</td><td>4,276</td><td>463</td><td>545</td><td>-</td><td>-</td><td>-</td><td>1108</td></tr>
+<tr><td>/author/tony-phan/</td><td>D</td><td>4,673</td><td>261</td><td>403</td><td>2547 &quot;Top 10 Wholesale Human Hair Ve&quot;</td><td>-</td><td>chữ giá 3279</td><td>chỉ form chân trang</td></tr>
+<tr><td>/author/tony-phan/</td><td>M</td><td>6,832</td><td>517</td><td>641</td><td>3467 &quot;Top 10 Wholesale Human Hair Ve&quot;</td><td>-</td><td>chữ giá 4151</td><td>chỉ form chân trang</td></tr>
+</table></div>
+<div class="c"><table>
+<tr><td>Trang</td><td>Máy</td><td>Bấm &lt;44px / tổng (bỏ link trong đoạn)</td><td>Cao &lt;24px</td><td>Chữ &lt;12px / khối chữ</td><td>Ảnh: thiếu alt / alt rỗng / thiếu width-height / hỏng</td><td>header/nav/main/footer</td><td>header lồng / main lồng</td><td>Tràn ngang trang</td><td>Đảo thứ tự DOM so với mắt</td></tr>
+<tr><td>/</td><td>D</td><td>100 / 159</td><td>20</td><td>23 / 377</td><td>0 / 41 / 14 / 0 (tổng 451)</td><td>8/0/2/2</td><td>7 / 1</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/</td><td>M</td><td>100 / 156</td><td>23</td><td>47 / 362</td><td>0 / 40 / 14 / 0 (tổng 449)</td><td>8/0/2/2</td><td>7 / 1</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/about-us/</td><td>D</td><td>61 / 90</td><td>32</td><td>0 / 168</td><td>0 / 18 / 2 / 0 (tổng 75)</td><td>1/0/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/about-us/</td><td>M</td><td>52 / 77</td><td>23</td><td>0 / 156</td><td>0 / 18 / 2 / 0 (tổng 75)</td><td>1/0/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/oem-odm-services/</td><td>D</td><td>58 / 78</td><td>27</td><td>1 / 277</td><td>0 / 9 / 2 / 0 (tổng 54)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/oem-odm-services/</td><td>M</td><td>57 / 75</td><td>24</td><td>9 / 265</td><td>0 / 9 / 2 / 0 (tổng 54)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>D</td><td>126 / 152</td><td>55</td><td>10 / 594</td><td>0 / 13 / 241 / 0 (tổng 339)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/tape-in-hair-extensions-wholesale/</td><td>M</td><td>130 / 149</td><td>60</td><td>201 / 548</td><td>0 / 13 / 241 / 0 (tổng 339)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>D</td><td>119 / 140</td><td>56</td><td>0 / 505</td><td>0 / 18 / 391 / 0 (tổng 488)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/human-hair-extensions-wholesale/</td><td>M</td><td>123 / 135</td><td>58</td><td>204 / 493</td><td>0 / 18 / 391 / 0 (tổng 488)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>D</td><td>73 / 128</td><td>32</td><td>4 / 320</td><td>0 / 30 / 2 / 0 (tổng 70)</td><td>2/3/1/2</td><td>1 / 0</td><td>0px</td><td>0 section; 1 phần tử dùng order/reverse</td></tr>
+<tr><td>/blog/vietnamese-hair/key-characteristics-and-grades/</td><td>M</td><td>69 / 112</td><td>35</td><td>4 / 298</td><td>0 / 30 / 2 / 0 (tổng 70)</td><td>2/3/1/2</td><td>1 / 0</td><td>0px</td><td>0 section; 1 phần tử dùng order/reverse</td></tr>
+<tr><td>/shop/</td><td>D</td><td>81 / 117</td><td>18</td><td>20 / 177</td><td>0 / 9 / 2 / 0 (tổng 723)</td><td>1/2/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 12 phần tử dùng order/reverse</td></tr>
+<tr><td>/shop/</td><td>M</td><td>65 / 94</td><td>17</td><td>20 / 157</td><td>0 / 9 / 2 / 0 (tổng 723)</td><td>1/2/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 12 phần tử dùng order/reverse</td></tr>
+<tr><td>/contact-us/</td><td>D</td><td>61 / 78</td><td>30</td><td>0 / 78</td><td>0 / 15 / 2 / 0 (tổng 51)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/contact-us/</td><td>M</td><td>61 / 75</td><td>29</td><td>0 / 66</td><td>0 / 15 / 2 / 0 (tổng 51)</td><td>1/1/1/1</td><td>0 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/author/tony-phan/</td><td>D</td><td>52 / 80</td><td>21</td><td>0 / 193</td><td>0 / 42 / 2 / 0 (tổng 75)</td><td>2/1/1/17</td><td>1 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+<tr><td>/author/tony-phan/</td><td>M</td><td>51 / 73</td><td>19</td><td>0 / 181</td><td>0 / 42 / 2 / 0 (tổng 75)</td><td>2/1/1/17</td><td>1 / 0</td><td>0px</td><td>0 section; 0 phần tử dùng order/reverse</td></tr>
+</table></div>
+<h3>Phần tử đè</h3>
+<p class="g">• Cookie banner: D 500x270px góc dưới trái (10% diện tích màn); M 342x318px từ y=502, chiếm 38% chiều cao màn đầu (33% diện tích). Trên Trang chủ M nó đè lên H1 và đoạn mở.</p>
+<p class="g">• Nút WhatsApp nổi: 56x56px góc dưới phải, mọi trang, cả hai máy. Trên M màn đầu nó đè lên nút &quot;Request A Free Sample&quot; (trang tape-in, human-hair-extensions).</p>
+<p class="g">• Header dính khi cuộn: D cao 99px, M 65px. Nút lên đầu trang 37 đến 39px.</p>
+<p class="g">• Trang blog D có hộp &quot;bv2AsideIn&quot; cố định 374x754px bên phải (21,8% diện tích).</p>
+<p class="g">• Trang About D có cụm chấm điều hướng cố định 45x210px.</p>
+<p class="g">• Bảng giá tape-in trên M: bảng rộng 1,488px nằm trong khung cuộn ngang 364px; màn đầu chỉ thấy cột độ dài, các cột giá phải vuốt ngang.</p>
+<h2>6. Tương tác (tóm tắt)</h2>
+<p>Đếm ca theo kết quả; chi tiết trước và sau từng ca ở <code>lane2a/phu-luc-tuong-tac.md</code>.</p>
+<div class="c"><table>
+<tr><td>Tương tác</td><td>Số ca theo kết quả</td><td>Kết luận</td></tr>
+<tr><td>Widget Planned Wholesale Order (+, -, gõ số, kéo)</td><td>PASS 11</td><td>Chạy. Bậc: Starter 0.2-2kg giá chuẩn, Growth 2-5kg &quot;Up to 5% off&quot;, Distributor 5-20kg &quot;Up to 10%&quot;, OEM/Bulk từ 20kg &quot;Lowest Factory Rates&quot;. Không tính ra tiền. Bước +/-: 0.2kg dưới 2kg, 0.5kg dưới 20kg, 1kg từ 20kg; thanh trượt tối đa 50kg. Logic ở <code>js/flexible-content.js</code> dòng 726. Chỉ trang tape-in có widget</td></tr>
+<tr><td>Tab bậc MOQ (M)</td><td>PASS 4</td><td>4 tab đổi nội dung. Desktop hiện bảng đủ cột, không có tab</td></tr>
+<tr><td>Bộ lọc PLP</td><td>PASS 26</td><td>Chạy (AJAX <code>catalog_filter</code>), D và M. URL không đổi; số kết quả chỉ suy ra được từ nhãn &quot;Load More +N&quot;; mỗi lần Load More thêm 6 (trang 253 sản phẩm cần khoảng 40 lần)</td></tr>
+<tr><td>Sắp xếp</td><td>FAIL 2, PASS 1</td><td>Trang tape-in và human-hair-extensions không có control sort. <code>/shop/</code> sort chạy, đổi URL <code>?orderby=price</code>, nhưng nhiều thẻ đầu là &quot;Contact for price&quot;</td></tr>
+<tr><td>Read more / Show more</td><td>PASS 8, FAIL 6</td><td>Chạy ở tape-in, human-hair-extensions, Trang chủ, tác giả. Hỏng ở OEM</td></tr>
+<tr><td>OEM: toàn bộ nút mở rộng</td><td>FAIL 20</td><td>Hỏng hết</td></tr>
+<tr><td>Tab dòng sản phẩm Trang chủ</td><td>PASS 8</td><td>Chạy. Tab Wigs hiện thẻ danh mục con</td></tr>
+<tr><td>Add To Inquiry</td><td>PASS 4</td><td>Mở WhatsApp kèm tên sản phẩm và thuộc tính đã tick; web không giữ danh sách</td></tr>
+<tr><td>CTA Get Wholesale Quote (Trang chủ)</td><td>PASS 2</td><td>Nút ở y=1,177 cuộn xuống form cuối trang <code>#wholesale-form</code></td></tr>
+<tr><td>FAQ</td><td>PASS 16, FAIL 2</td><td>Chạy ở Trang chủ, tape-in, human-hair-extensions, blog. Hỏng ở OEM</td></tr>
+<tr><td>Form (không gửi)</td><td>CHUA_KIEM 4, PASS 2</td><td>Bắt buộc theo schema CF7: loại khách (radio), quốc gia, tên, WhatsApp, email, tin nhắn. Ô Email và Message không ghi dấu * dù bắt buộc. Rời ô thì báo lỗi; Submit rỗng gọi server</td></tr>
+<tr><td>Language Switcher</td><td>PASS 6</td><td>Dịch phía trình duyệt, URL không đổi</td></tr>
+<tr><td>Cookie banner Accept All</td><td>PASS 1</td><td>Ẩn và giữ sau khi tải lại</td></tr>
+<tr><td>PDP Buy Box</td><td>FAIL 2</td><td>Không có nút mua, không có giá theo biến thể</td></tr>
+<tr><td>Ảnh staging</td><td>FAIL 2</td><td>8/8 hỏng do chứng chỉ</td></tr>
+</table></div>
+<h2>7. Trang ứng viên &quot;Vietnamese hair / wholesale hair extensions&quot;</h2>
+<div class="c"><table>
+<tr><td>URL</td><td>Vì sao đo</td><td>Tình trạng</td></tr>
+<tr><td><code>/human-hair-extensions-wholesale/</code></td><td>Danh mục đánh &quot;wholesale hair extensions&quot;, H1 &quot;Wholesale Hair Extensions: Virgin &amp; Remy Human Hair, Factory-Direct&quot;</td><td>Ứng viên Hybrid rõ nhất: có giá, bảng giá, quy trình, FAQ, 253 sản phẩm. H2 đầu tiên đứng sau 12 H3 tên sản phẩm; title 72 ký tự</td></tr>
+<tr><td><code>/blog/vietnamese-hair/key-characteristics-and-grades/</code></td><td>Đích 301 của <code>/vietnamese-hair/</code>, title &quot;What Is Vietnamese Hair?&quot;</td><td>Bài blog, không phải trang Hybrid; có người viết, người duyệt, bảng phân hạng, nguồn</td></tr>
+<tr><td><code>/shop/</code></td><td>Title &quot;Wholesale Vietnamese Human Hair Products&quot;</td><td>Lưới sản phẩm mỏng (302 từ trong #main), không H1, không mô tả, không trong sitemap</td></tr>
+</table></div>
+<p>Đo nhẹ thêm: <code>/contact-us/</code> (H1 &quot;CONTACT US&quot;, không H2, không ContactPage schema, meta description nói về &quot;Galaxy Collection&quot;) và <code>/author/tony-phan/</code> (H1 &quot;Tony Phan&quot;, H2 Education, Expertise, Mission and Vision, Milestones; ProfilePage + Person).</p>
+<h2>8. Giới hạn</h2>
+<p class="g">• UA Googlebot bị 403 nên chưa biết Googlebot thật nhận gì. Cách kiểm: URL Inspection trong Search Console.</p>
+<p class="g">• Chưa đo Core Web Vitals (không thuộc brief).</p>
+<p class="g">• &quot;Vùng chạm dưới 44px&quot; đếm cả link menu và chân trang; &quot;chữ dưới 12px&quot; đếm khối chữ lá đang hiển thị.</p>
+<p class="g">• Ảnh section chụp sau khi ẩn cookie banner, phần tử <code>fixed</code>, và ép hiện các khối đang chờ hiệu ứng cuộn; ảnh <code>-fold-banner.jpg</code> là màn đầu đúng như người dùng thấy.</p>
+<p class="g">• Ảnh nguyên liệu đã xem qua bảng thumbnail 330px, không mở từng file ở cỡ gốc (trừ 2 ảnh chứng chỉ).</p></html>

@@ -1,0 +1,106 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><title>apohair_handoff-visual-semantic_v2.md</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 16px;overflow-wrap:anywhere}table{border-collapse:collapse;font-size:15px}td{border-bottom:1px solid #ddd;padding:6px 12px 6px 0;vertical-align:top}tr:first-child td{font-weight:700}.g{margin:4px 0 4px 14px}.c{overflow-x:auto}pre{white-space:pre-wrap;font-size:14px}</style><p><a href="../">Về báo cáo</a></p><h1>apohair_handoff-visual-semantic_v2.md</h1><h1>Bàn giao Visual Semantic v2: Apohair (<code>apohair.com</code>)</h1>
+<p>Đo ngày 30 và 31/12/2026 bằng Chrome thật ở 1440×900 và 390×844. GTV SEO làm cho khách Apohair. Chưa sửa gì trên website đang chạy. File này thay bàn giao v1 ở phần Trang chủ, trang Hybrid, trang Giới thiệu và các trang Core.</p>
+<p class="g">• Báo cáo 5 tab: apohair_visual-semantic-tung-section_v2.html</p>
+<p class="g">• Bản vẽ bấm thử được: mockup/index.html (Trang chủ, Hybrid, Giới thiệu; Desktop, Mobile 390, thanh cookie)</p>
+<p class="g">• Mã nguồn bản vẽ: mockup/chung.css, mockup/chung.js, mockup/dung.py</p>
+<p>Mức: <b>P0</b> làm trong tuần. <b>P1</b> làm trong 2 đến 4 tuần. <b>BB</b> bắt buộc xong trước khi đăng trang mới.</p>
+<h2>1. Sửa ngay (P0)</h2>
+<div class="c"><table>
+<tr><td>#</td><td>Việc</td><td>Nhóm</td><td>Kiểm trong 5 phút</td></tr>
+<tr><td>1</td><td>Cấp quyền Search Console cho GTV. Đọc Manual actions, Security issues, Page indexing, Crawl stats</td><td>Account, khách</td><td>Có ảnh chụp 4 mục</td></tr>
+<tr><td>2</td><td>Khách ký một bảng số liệu duy nhất (mục 6)</td><td>Account, khách</td><td>Mọi dòng có người xác nhận và ngày</td></tr>
+<tr><td>3</td><td><code>/oem-odm-services/</code>: 30 nút mở rộng bấm không có tác dụng vì <code>label for=&quot;apo-…&quot;</code> trỏ tới <code>input</code> không có trong HTML. Khoảng 850 từ, gồm 6 câu FAQ, người mua không đọc được</td><td>Dev</td><td>Bấm từng nút: chữ hiện ra. Hiện nay 30 trên 30 không đổi gì</td></tr>
+<tr><td>4</td><td>Trang sản phẩm: thêm nút báo giá, nối giá theo biến thể. 4 trang tape-in đã thử có 0 nút <code>.single_add_to_cart_button</code>, <code>data-product_variations=&quot;false&quot;</code></td><td>Dev</td><td>Chọn đủ biến thể: có giá và nút</td></tr>
+<tr><td>5</td><td>Trang sản phẩm: 7 đến 9 ảnh mô tả mỗi trang trỏ tên miền staging, đều hỏng vì chứng chỉ SSL. Đổi URL về <code>apohair.com</code></td><td>Dev</td><td>Tìm tên miền staging trong HTML gốc: 0 kết quả</td></tr>
+<tr><td>6</td><td><code>/tony-phan/</code> trả 410 nhưng schema toàn site trỏ tới. Chuyển 301 về <code>/author/tony-phan/</code>; đổi <code>founder.@id</code>, <code>Person.@id</code>, <code>Person.url</code>; gộp hai Person thành một</td><td>Dev</td><td>View Source: 0 chuỗi <code>/tony-phan/#person</code> cũ</td></tr>
+<tr><td>7</td><td><code>/tape-in-hair-extensions-wholesale/</code> ghi &quot;$22 to $108 per 100 grams&quot;. $22 là giá theo set. Sửa thành từ $31 ở đoạn mở, meta, FAQ; <code>minPrice</code> trong schema thành 31</td><td>Content, Dev</td><td>Tìm &quot;$22&quot; trong đoạn mở và meta: 0 kết quả</td></tr>
+<tr><td>8</td><td>Gỡ &quot;largest&quot;, &quot;The Biggest&quot;, &quot;#1&quot;, số thợ 600 và 700 ở Trang chủ, <code>/about-us/</code>, bài Vietnamese hair, schema</td><td>Content, Dev, Design (ảnh banner)</td><td>Tìm trong HTML gốc: 0 kết quả</td></tr>
+<tr><td>9</td><td><code>/wholesale-price-list/</code>: giá nằm trong ảnh. Chép sang <code>&lt;table&gt;</code> theo phương pháp × độ dài, ghi ngày áp dụng</td><td>Content, Dev</td><td>Chọn được chữ giá bằng chuột</td></tr>
+<tr><td>10</td><td>Hộp cookie cao 318px che H1 Trang chủ và nút Order In Bulk ở 390. Đổi thành thanh đáy khoảng 93px</td><td>Dev</td><td>Mở lượt đầu ở 390: đọc được H1, câu mở, hai nút</td></tr>
+<tr><td>11</td><td><code>/home-page/</code> và <code>/page/2/</code> là bản sao Trang chủ, trả 200. Chuyển 301 về <code>/</code></td><td>Dev</td><td>Mở hai URL: về Trang chủ</td></tr>
+<tr><td>12</td><td><code>/shop/</code> 1.455 KB, không H1. <code>/lace-closure-and-frontal-wholesale/</code> 1.692 KB, 0 H2. Thêm heading, giảm số thẻ in sẵn</td><td>Dev, Content</td><td>HTML gốc dưới 700 KB, tối đa 1.500 KB</td></tr>
+</table></div>
+<h2>2. Việc chặn đăng (BB)</h2>
+<div class="c"><table>
+<tr><td>Trang</td><td>Việc</td><td>Nhóm</td></tr>
+<tr><td>Cả ba</td><td>Khách duyệt bản vẽ và chữ tiếng Anh trên bản vẽ</td><td>Account, khách</td></tr>
+<tr><td>Cả ba</td><td>Xác nhận quyền dùng ảnh và lời của người mua, ảnh có người trong xưởng</td><td>Account</td></tr>
+<tr><td>Trang chủ</td><td>Bậc giá 2, 5, 20 kg thay cho 30 và 50 kg</td><td>Khách</td></tr>
+<tr><td>Hybrid</td><td>Khách xác nhận bảng giá 4 phương pháp × 3 khoảng dài</td><td>Khách</td></tr>
+<tr><td>Hybrid</td><td>Giá trên thẻ và máy ước tính lấy từ WooCommerce, không gõ tay trong JavaScript</td><td>Dev</td></tr>
+<tr><td>Hybrid</td><td>&quot;Add to quote&quot; lưu danh sách thật và gửi kèm form</td><td>Dev</td></tr>
+<tr><td>Hybrid</td><td>Nối lại link từ blog còn giữ về trang này, mỗi bài một đến hai link trong thân bài</td><td>SEO</td></tr>
+<tr><td>Giới thiệu</td><td>Khách xác nhận bảng dữ kiện 14 dòng, năm của số 30,1% Tây Âu, quy định thăm nhà máy</td><td>Khách</td></tr>
+</table></div>
+<h2>3. Dev</h2>
+<p><b>Khung chung</b></p>
+<p class="g">• Một <code>&lt;header&gt;</code>, một <code>&lt;main&gt;</code>, có <code>&lt;nav&gt;</code> chính và <code>&lt;nav aria-label=&quot;Breadcrumb&quot;&gt;</code>. Trang chủ đang có 8 <code>&lt;header&gt;</code> và 2 <code>&lt;main&gt;</code> lồng nhau.</p>
+<p class="g">• Thứ tự DOM khớp thứ tự nhìn thấy. Không dùng CSS <code>order</code> để đảo khối.</p>
+<p class="g">• Info-tab, Read more, FAQ: chữ in sẵn trong HTML, script chỉ gập lại. Dùng <code>button</code> có <code>aria-expanded</code>, <code>aria-controls</code>; FAQ dùng <code>&lt;details&gt;</code>.</p>
+<p class="g">• Bỏ nút WhatsApp nổi. Trên điện thoại dùng thanh đáy hai nút Get quote và WhatsApp, chỉ hiện sau khi nút ở hero cuộn khỏi khung.</p>
+<p class="g">• Vùng bấm từ 44px. Chữ nhỏ nhất 14px ở điện thoại, 15px ở máy tính.</p>
+<p class="g">• Mọi ảnh có <code>width</code>, <code>height</code>. Ảnh đầu trang tải ngay, ảnh dưới tải trễ.</p>
+<p class="g">• HTML gốc dưới 700 KB cho trang danh mục, tối đa 1.500 KB cho mọi trang.</p>
+<p><b>Trang chủ:</b> 10 khối theo bản vẽ. Cao 6.737px ở 1440, 7.470px ở 390 (đang chạy 15.548 và 28.799).</p>
+<p><b>Hybrid:</b> 12 thẻ in sẵn trong HTML, phần còn lại của 253 sản phẩm tải thêm. Bộ lọc gập thành một nút ở điện thoại. Bảng giá là <code>&lt;table&gt;</code>. Máy bậc giá đang chạy đúng ở trang tape-in, dùng lại phần logic. Ẩn nhóm lọc không loại được sản phẩm nào (Grade, Length, Standard ở trang tape-in).</p>
+<p><b>Giới thiệu:</b> hai <code>&lt;table&gt;</code> (dữ kiện 14 dòng, năng lực); schema thêm <code>AboutPage</code>, số chứng chỉ và đơn vị cấp. Đoạn JSON-LD mẫu nằm ở Tab 4, mục Schema.</p>
+<p><b>Việc khác</b></p>
+<p class="g">• 4 trang con tape-in, 2 trang con clip-in, plastic nano ring đang <code>noindex</code> nhưng menu vẫn dẫn tới: bỏ <code>noindex</code> hoặc gỡ link.</p>
+<p class="g">• Form ở <code>/contact-us/</code>, <code>/oem-odm-services/</code> có <code>action</code> chứa <code>?utm_source=chatgpt.com</code>. Khả năng cache lưu tham số của lượt đầu, chưa kiểm. Xem lại cấu hình cache bỏ qua tham số <code>utm_</code>.</p>
+<p class="g">• So schema Organization và WebSite trước và sau đợt sửa toàn site trong tuần 09/11 đến 13/11; xem Search Console có cảnh báo dữ liệu có cấu trúc trong tuần đó không.</p>
+<p class="g">• Site đang trả 410 cho mọi URL không tồn tại. Đổi mặc định về 404, chỉ dùng 410 cho trang cố ý xoá.</p>
+<h2>4. Design</h2>
+<p class="g">• Màn đầu: H1, câu mở, hai nút, ảnh. Trang chủ thêm bốn số. Hybrid không có dải số để hàng thẻ đầu lộ ra ở y 772 (1440).</p>
+<p class="g">• Màu hồng thương hiệu chỉ cho nút chính, giá và link. Nền đổi trắng, xám <code>#f3f4f6</code>, tối, hồng nhạt để báo chuyển ý.</p>
+<p class="g">• Nền hồng nhạt chỉ dùng cho lời người mua. FAQ nằm trên nền trắng vì là chính sách của nhà máy.</p>
+<p class="g">• Ảnh cần chụp hoặc xin bản nét: chân dung người sáng lập, ảnh 12 cấu tạo extension nền sáng, cùng góc, không watermark và không vòng tròn chữ, ảnh thẻ closure và wig.</p>
+<p class="g">• Không dùng: ảnh tiệc 2023, ảnh staging, ảnh có tên <code>Gemini_Generated_Image</code>, ảnh trao tóc cho bệnh nhân.</p>
+<h2>5. Content</h2>
+<p class="g">• Dùng chữ trong bản vẽ làm bản nháp 1. Câu mở Trang chủ theo mẫu &quot;APOHAIR serves as … and offers …&quot;.</p>
+<p class="g">• H1: Trang chủ &quot;APOHAIR: Vietnamese Hair Vendor and Wholesale Factory&quot;; Hybrid &quot;Wholesale Human Hair Extensions From a Vietnamese Factory&quot;; Giới thiệu &quot;About APOHAIR, a Vietnamese Hair Factory in Ninh Binh&quot;.</p>
+<p class="g">• Không dùng: best, largest, No.1, REACH, free samples, donors, 5,000+ partners, 90% reorder, 30 to 40% below retail, cho tới khi có chứng từ.</p>
+<p class="g">• Mỗi dữ kiện lấy từ bảng mục 6. Đổi một lần trên toàn site.</p>
+<p class="g">• <code>/private-label/</code> trùng ý với OEM/ODM: gộp rồi 301, hoặc chỉ giữ phần nhãn và hộp.</p>
+<p class="g">• Bảng cụm từ thêm, bớt, chốt nghĩa: Tab 2 và Tab 3, mục Onpage, Bảng 2. Ba đoạn viết lại mỗi trang: Bảng 5.</p>
+<h2>6. Account: danh sách <code>[CẦN SỐ]</code> xin khách</h2>
+<div class="c"><table>
+<tr><td>#</td><td>Dữ kiện</td><td>Các bản đang có</td><td>Bản vẽ đang dùng</td></tr>
+<tr><td>1</td><td>Số thợ</td><td>500+, 250, 600, 700, 1.000+</td><td>500+</td></tr>
+<tr><td>2</td><td>Số quốc gia</td><td>120+ trên web; khách nghiêng về 50+</td><td>120+</td></tr>
+<tr><td>3</td><td>Bậc giảm giá</td><td>2/5/20 kg và 30/50 kg</td><td>2/5/20 kg</td></tr>
+<tr><td>4</td><td>Bảng giá theo phương pháp và độ dài</td><td>Trang sống và bản nháp catalogue lệch nhau</td><td>Trang sống</td></tr>
+<tr><td>5</td><td>Thời gian làm hàng</td><td>7 đến 14 và 7 đến 15 ngày</td><td>7 đến 15 ngày</td></tr>
+<tr><td>6</td><td>Thời gian giao</td><td>3 đến 7 và 5 đến 7 ngày làm việc</td><td>3 đến 7</td></tr>
+<tr><td>7</td><td>Đơn tối thiểu của OEM</td><td>200 g mỗi mẫu hay 200 g cả đơn</td><td>200 g cả đơn</td></tr>
+<tr><td>8</td><td>Mức tối thiểu cho tag, hộp, công thức màu riêng</td><td>Chưa có bảng</td><td>Tag từ khoảng 1 kg</td></tr>
+<tr><td>9</td><td>Ngày thành lập</td><td>9/10/2011 và 10/9/2011</td><td>9 October 2011</td></tr>
+<tr><td>10</td><td>Trụ sở trên chứng chỉ</td><td>Golden Field và Duy Tan</td><td>Duy Tan</td></tr>
+<tr><td>11</td><td>Biên bản giám sát SA 8000 trước 16/3/2026</td><td>Chưa thấy</td><td>Ghi hạn đến 16/3/2028</td></tr>
+<tr><td>12</td><td>Năm của số &quot;Tây Âu 30,1%&quot;</td><td>Không ghi</td><td>30.1%</td></tr>
+<tr><td>13</td><td>Quy định thăm nhà máy, khu hoá chất, xe đưa đón</td><td>Bản nháp 30/12 của team</td><td>Hẹn trước một ngày</td></tr>
+<tr><td>14</td><td>Quyền dùng tên nước, ảnh, lời của người mua</td><td>Chưa có giấy</td><td>3 lời trích</td></tr>
+<tr><td>15</td><td>Chứng từ cho 5,000+ partners, 90% reorder, 1.500 đơn mỗi tháng, 30 to 40% below retail</td><td>Không có</td><td>Không dùng</td></tr>
+<tr><td>16</td><td>Link LinkedIn, Pinterest đúng của công ty</td><td>Schema và chân trang khác nhau</td><td>Chờ khách</td></tr>
+<tr><td>17</td><td>Cách bán tóc raw</td><td>Tài liệu Hair Quality ghi bán theo lô riêng; bản nháp Trang chủ ghi bundle raw bán thường</td><td>Bán theo lô riêng</td></tr>
+<tr><td>18</td><td>Công ty tại Mỹ năm 2022</td><td>Ảnh dòng thời gian, không có tên pháp nhân</td><td>&quot;APOHAIR opens a company in the US&quot;</td></tr>
+<tr><td>19</td><td>Lời của người mua extension</td><td>Ba lời đang có nói về thăm xưởng, bundle và giao hàng</td><td>Dùng tạm ba lời đó</td></tr>
+<tr><td>20</td><td>Phiên và user từ tự nhiên sau 02/11</td><td>Sheet chưa có</td><td>Không dùng</td></tr>
+</table></div>
+<h2>7. Thứ tự đăng</h2>
+<p>1. Tuần 1: 12 việc P0, bảng số liệu.</p>
+<p>2. Tuần 2 đến 4: Trang chủ, Hybrid mẫu, Giới thiệu. Đăng cùng đợt vì ba trang dùng chung số liệu.</p>
+<p>3. Tuần 5 đến 8: áp khuôn Hybrid cho tape-in, keratin, weft, clip-in; sửa các trang P1 ở Tab 4.</p>
+<p>4. Mỗi lần đăng: chụp 1440 và 390, chạy lại phép đo, rồi mới sang trang kế.</p>
+<p>Không hứa hạng. Google ghi thay đổi có thể thấy sau vài ngày hoặc vài tháng, có khi phải chờ Core Update kế tiếp (Google Search Central).</p>
+<h2>8. Đo lại</h2>
+<p>```bash</p>
+<p>cd v2</p>
+<p>node cong-cu/kiem-mockup.mjs mockup anh/mockup-kiem hybrid   # đo và bấm thử một bản vẽ</p>
+<p>node cong-cu/kiem-bao-cao.mjs apohair_visual-semantic-tung-section_v2.html</p>
+<p>node cong-cu/kiem-url.mjs du-lieu/kiem-url-moi.json            # trạng thái, H1, H2, KB của trang Core</p>
+<p>```</p>
+<h2>9. Giới hạn</h2>
+<p class="g">• Không có Search Console của apohair.com, nên chưa loại trừ được án phạt thủ công.</p>
+<p class="g">• Chưa đo PageSpeed, chưa thử máy thật, Safari và trình đọc màn hình.</p>
+<p class="g">• Trang kết quả tìm kiếm lấy qua Firecrawl, không phải SERP Google.</p>
+<p class="g">• Tỷ trọng các khối và ma trận 4×4 là phán đoán của GTV.</p></html>
