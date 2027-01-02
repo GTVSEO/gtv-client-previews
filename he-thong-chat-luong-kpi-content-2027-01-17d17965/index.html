@@ -1,0 +1,2612 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<title>Hệ thống Chất lượng, KPI Game Theory &amp; Cổng Kiểm Content SEO</title>
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-alt: #f0eee7;
+  --ink: #17211d;
+  --ink-2: #52605b;
+  --muted: #76837e;
+  --line: #dcd9ce;
+  --line-strong: #bdb8a8;
+  --shadow: 0 2px 10px rgba(23, 33, 29, 0.05);
+  --shadow-lg: 0 10px 28px rgba(23, 33, 29, 0.09);
+
+  --teal: #0d6b52;
+  --teal-bg: #e3f4ee;
+  --teal-line: #7cc4ad;
+
+  --blue: #1d5fa8;
+  --blue-bg: #e6f0fc;
+  --blue-line: #87b4e8;
+
+  --purple: #5b46b8;
+  --purple-bg: #eeeafc;
+  --purple-line: #a99be6;
+
+  --amber: #b85d00;
+  --amber-bg: #fdf0dc;
+  --amber-line: #e6b26f;
+
+  --red: #c0322b;
+  --red-bg: #fde8e7;
+  --red-line: #e79692;
+
+  --focus: #e6b800;
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121715;
+  --surface: #1b221f;
+  --surface-alt: #232c28;
+  --ink: #edf2ef;
+  --ink-2: #b4c2bc;
+  --muted: #84948e;
+  --line: #313d37;
+  --line-strong: #46574f;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  --teal: #6dd3b3;
+  --teal-bg: #16332a;
+  --teal-line: #2d7a61;
+
+  --blue: #7ab3f2;
+  --blue-bg: #182b42;
+  --blue-line: #34629c;
+
+  --purple: #b8aaff;
+  --purple-bg: #261f47;
+  --purple-line: #5b4ba8;
+
+  --amber: #f3b366;
+  --amber-bg: #3b2812;
+  --amber-line: #8f5b1e;
+
+  --red: #f28c87;
+  --red-bg: #3f1d1b;
+  --red-line: #94413d;
+
+  --focus: #f0c946;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky Top Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 246, 242, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+:root[data-theme="dark"] .topbar {
+  background: rgba(18, 23, 21, 0.94);
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+}
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.title-block h1 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.title-block p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px/1.2 inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: var(--surface-alt); border-color: var(--ink-2); }
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+:root[data-theme="dark"] .btn-primary { color: #0b1914; }
+.btn-primary:hover { filter: brightness(1.06); background: var(--teal); }
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 12px;
+}
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-tile .num {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-tile .lbl {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.stat-tile.t-teal .num { color: var(--teal); }
+.stat-tile.t-blue .num { color: var(--blue); }
+.stat-tile.t-purple .num { color: var(--purple); }
+.stat-tile.t-amber .num { color: var(--amber); }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 0;
+  scrollbar-width: thin;
+}
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 10px 14px 11px;
+  font: 600 13.5px/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+
+/* Main container */
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+}
+.tab-panel { display: none; animation: fadeIn 0.2s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards and sections */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.lede {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 820px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.b-teal { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-line); }
+.b-blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-line); }
+.b-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-line); }
+.b-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-line); }
+.b-red { background: var(--red-bg); color: var(--red); border-color: var(--red-line); }
+.b-neutral { background: var(--surface-alt); color: var(--ink-2); border-color: var(--line); }
+
+/* Callout */
+.callout {
+  border-left: 4px solid var(--teal);
+  background: var(--teal-bg);
+  padding: 12px 15px;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.danger { border-left-color: var(--red); background: var(--red-bg); }
+.callout.info { border-left-color: var(--blue); background: var(--blue-bg); }
+
+/* Priority Steps */
+.priority-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.prio-step {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.prio-step:hover { border-color: var(--teal-line); transform: translateY(-1px); }
+.prio-step.active {
+  background: var(--surface);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px var(--teal-bg);
+}
+.prio-step .step-tag { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.prio-step.active .step-tag { color: var(--teal); }
+.prio-step .step-name { font-size: 15px; font-weight: 700; margin-top: 3px; }
+.prio-step .step-sub { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+
+/* Inspector Drawer */
+.inspector {
+  margin-top: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 16px 18px;
+}
+.inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.insp-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.insp-box b { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 4px; }
+
+/* SVG Canvas */
+.svg-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 10px;
+}
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 880px;
+  height: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.svg-wrap.compact svg { min-width: 720px; }
+.svg-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.legend-row span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1.5px solid;
+  display: inline-block;
+}
+
+/* Interactive SVG nodes */
+.node-g { cursor: pointer; transition: opacity 0.15s; }
+.node-g .node-rect { transition: stroke-width 0.15s, filter 0.15s; }
+.node-g:hover .node-rect { filter: brightness(0.97); }
+:root[data-theme="dark"] .node-g:hover .node-rect { filter: brightness(1.12); }
+.node-g.selected .node-rect {
+  stroke: var(--focus) !important;
+  stroke-width: 3.5px !important;
+}
+.bar-group { cursor: pointer; }
+.bar-group:hover rect { opacity: 0.88; }
+.bar-group.selected .bar-bg { stroke: var(--focus); stroke-width: 2; fill: var(--surface-alt); }
+
+/* Segment Controls */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--surface-alt);
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 600 13px/1.2 inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.seg button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Flaw Cards Grid */
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.flaw-card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 13px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.flaw-card:hover { border-color: var(--red-line); }
+.flaw-card.active {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+.flaw-card .fc-num { font-size: 11px; font-weight: 700; color: var(--red); }
+.flaw-card .fc-title { font-size: 14px; font-weight: 700; margin: 4px 0; }
+.flaw-card .fc-src { font-size: 11.5px; color: var(--muted); }
+
+/* Simulator */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  align-items: start;
+}
+.sim-control {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.sim-control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.sim-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.sim-control .sub-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.sim-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.res-box {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 13px;
+  background: var(--bg);
+}
+.res-box .rb-label { font-size: 12px; color: var(--ink-2); }
+.res-box .rb-val { font-size: 26px; font-weight: 800; line-height: 1.2; margin: 4px 0; }
+.res-box .rb-note { font-size: 12px; color: var(--ink-2); }
+.res-box.ok { border-color: var(--teal-line); background: var(--teal-bg); }
+.res-box.ok .rb-val { color: var(--teal); }
+.res-box.warn { border-color: var(--amber-line); background: var(--amber-bg); }
+.res-box.warn .rb-val { color: var(--amber); }
+.res-box.bad { border-color: var(--red-line); background: var(--red-bg); }
+.res-box.bad .rb-val { color: var(--red); }
+
+/* Gate Tester */
+.verdict-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  font-weight: 700;
+  border: 2px solid;
+}
+.verdict-banner.pass { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+.verdict-banner.fail { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.verdict-banner.warn { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.gate-item {
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  padding: 13px 14px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gate-item.is-fail { border-color: var(--red); background: var(--red-bg); }
+.gate-item.is-pass { border-color: var(--teal-line); }
+.gate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.toggle-pf {
+  display: inline-flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+.toggle-pf button {
+  border: 0;
+  padding: 4px 10px;
+  font: 700 11.5px/1.2 inherit;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--muted);
+}
+.toggle-pf button.on-pass { background: var(--teal); color: #fff; }
+.toggle-pf button.on-fail { background: var(--red); color: #fff; }
+:root[data-theme="dark"] .toggle-pf button.on-pass { color: #0b1914; }
+.gate-desc { font-size: 13px; color: var(--ink-2); }
+.gate-map { font-size: 11.5px; color: var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--surface);
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+}
+tr:last-child td { border-bottom: 0; }
+tr.clickable { cursor: pointer; transition: background 0.12s; }
+tr.clickable:hover { background: var(--bg); }
+tr.clickable.selected { background: var(--blue-bg); }
+
+/* Mockup .preview.html */
+.mockup-shell {
+  display: grid;
+  grid-template-columns: 230px 1fr 270px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.mock-side {
+  background: var(--surface-alt);
+  border-right: 1px solid var(--line);
+  padding: 14px;
+  font-size: 12.5px;
+}
+.mock-check {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mock-doc {
+  padding: 18px 20px;
+  font-size: 14px;
+  line-height: 1.68;
+}
+.mock-doc h4 { margin: 0 0 8px; font-size: 16px; }
+.mock-doc p { margin: 0 0 12px; }
+.hl {
+  border-radius: 4px;
+  padding: 1px 4px;
+  cursor: pointer;
+  border-bottom: 2px solid;
+  transition: box-shadow 0.12s;
+}
+.hl:hover, .hl.selected { box-shadow: 0 0 0 2px var(--focus); }
+.hl-red { background: var(--red-bg); border-bottom-color: var(--red); }
+.hl-amber { background: var(--amber-bg); border-bottom-color: var(--amber); }
+.hl-yellow { background: #fff6c2; border-bottom-color: #c99d00; color: #362900; }
+:root[data-theme="dark"] .hl-yellow { background: #473c0a; border-bottom-color: #e0b822; color: #fff4c2; }
+.mock-note {
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  padding: 14px;
+  font-size: 13px;
+}
+
+/* Filter chips */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fchip {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 600 12.5px/1.2 inherit;
+  cursor: pointer;
+}
+.fchip:hover { border-color: var(--teal); color: var(--ink); }
+.fchip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+:root[data-theme="dark"] .fchip.active { color: #0b1914; }
+
+/* Two columns helper */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mini-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px;
+}
+.mini-card h4 { margin: 0 0 6px; font-size: 14.5px; }
+.mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+.mini-card li { margin: 4px 0; }
+
+/* Collapsible trade-off card */
+.acc-card {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.acc-btn {
+  width: 100%;
+  border: 0;
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 13px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: 700 14.5px/1.3 inherit;
+}
+.acc-body { padding: 14px 16px; font-size: 13.5px; display: none; }
+.acc-card.open .acc-body { display: block; }
+.acc-chevron { transition: transform 0.2s; font-size: 12px; color: var(--muted); }
+.acc-card.open .acc-chevron { transform: rotate(180deg); }
+
+/* Decision board */
+.dec-card {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+.dec-card.st-ok { border-color: var(--teal); background: linear-gradient(to right, var(--teal-bg) 0, var(--surface) 14px); }
+.dec-card.st-edit { border-color: var(--amber); background: linear-gradient(to right, var(--amber-bg) 0, var(--surface) 14px); }
+.dec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dec-status {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ds-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: 600 12.5px/1.2 inherit;
+  cursor: pointer;
+}
+.ds-btn.on-none { background: var(--surface-alt); color: var(--ink); border-color: var(--ink-2); }
+.ds-btn.on-ok { background: var(--teal); color: #fff; border-color: var(--teal); }
+.ds-btn.on-edit { background: var(--amber); color: #fff; border-color: var(--amber); }
+:root[data-theme="dark"] .ds-btn.on-ok,
+:root[data-theme="dark"] .ds-btn.on-edit { color: #0e1412; }
+.dec-card textarea {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font: 13.5px/1.45 inherit;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 56px;
+  resize: vertical;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+.footer-note {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .priority-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-grid, .two-col, .three-col, .gate-grid { grid-template-columns: 1fr; }
+  .mockup-shell { grid-template-columns: 1fr; }
+  .mock-side { border-right: 0; border-bottom: 1px solid var(--line); }
+  .mock-note { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .topbar-inner, main { padding-left: 12px; padding-right: 12px; }
+  .kpi-strip, .priority-row { grid-template-columns: 1fr; }
+  .title-block h1 { font-size: 18px; }
+  .sim-results { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="hero-row">
+      <div class="title-block">
+        <h1>Hệ thống Chất lượng, KPI Game Theory &amp; Cổng Kiểm Content SEO</h1>
+        <p>Tổng hợp đề xuất trạm CEO Advisory (Marcus, Operator, People Partner) ngày 02/01/2027. Bám dữ liệu KPI PSP v4.0, Content Production bản 28/12/2026 và 8 lỗi review cuối T11 đầu T12.</p>
+      </div>
+      <div class="meta-actions">
+        <button class="btn" id="themeToggle" type="button" title="Đổi nền sáng hoặc tối">Giao diện: Sáng</button>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="stat-tile t-teal">
+        <span class="num">42 → 12 mục</span>
+        <span class="lbl">Người chấm mỗi bài (22 mục cũ giao máy kiểm)</span>
+      </div>
+      <div class="stat-tile t-blue">
+        <span class="num">3 tầng khóa</span>
+        <span class="lbl">Server lint, LLM-as-Judge, Biên lai SHA-256</span>
+      </div>
+      <div class="stat-tile t-purple">
+        <span class="num">15 đến 20%</span>
+        <span class="lbl">Bài đã chấm Đạt bị Subagent chấm mù mỗi tuần</span>
+      </div>
+      <div class="stat-tile t-amber">
+        <span class="num">50 đến 90 phút</span>
+        <span class="lbl">T2 30p, T6 20p, tuần chốt KPI tháng thêm 40p</span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Các mục đề xuất">
+      <button class="tab-btn active" data-tab="tab-1" role="tab">1. Toàn cảnh &amp; Lưu đồ</button>
+      <button class="tab-btn" data-tab="tab-2" role="tab">2. KPI &amp; Game Theory</button>
+      <button class="tab-btn" data-tab="tab-3" role="tab">3. Cổng 6+6 &amp; Query</button>
+      <button class="tab-btn" data-tab="tab-4" role="tab">4. Kỹ thuật &amp; Tool</button>
+      <button class="tab-btn" data-tab="tab-5" role="tab">5. Chấm mù &amp; Eval</button>
+      <button class="tab-btn" data-tab="tab-6" role="tab">6. Văn hóa &amp; Đào tạo</button>
+      <button class="tab-btn" data-tab="tab-7" role="tab">7. Bảng Chốt Quyết Định</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== TAB 1 ==================== -->
+  <section class="tab-panel active" id="tab-1" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Thứ tự ưu tiên 4 nấc và phản biện phạm vi</h2>
+          <p class="lede">Nguyên tắc: sửa đúng mắt xích yếu nhất trước khi tăng sản lượng. Bấm từng nấc để xem điều kiện chuyển bước.</p>
+        </div>
+        <span class="badge b-teal">Trình tự Tinelli</span>
+      </div>
+
+      <div class="priority-row" id="prioritySteps"></div>
+      <div class="inspector" id="priorityDetail"></div>
+
+      <div class="callout warn">
+        <b>Điều chỉnh góc nhìn "tập trung SEO trước":</b> Ở cấp <b>một dự án mới</b>, khóa nền SEO 30 ngày đầu (Audit, Technical P0, Entity Home tầng 1, Structure Lock) trước khi mở viết hàng loạt. Ở cấp <b>sửa hệ thống công ty tháng này</b>, phải khóa song song hai cổng (nền SEO 30 ngày và cổng bàn giao Content sang SEO), vì đội Content đang chạy bài mỗi ngày cho các dự án hiện hữu.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Lưu đồ vận hành End-to-End (10 bước có cổng khóa &amp; hồi tiếp)</h2>
+          <p class="lede">Hàng trên là luồng sản xuất bài có hai cổng Server bắt buộc. Hàng dưới là vòng chống chấm đạt ảo và nhịp quản trị CEO.</p>
+        </div>
+        <span class="badge b-blue">Click vào từng bước để xem chi tiết</span>
+      </div>
+
+      <div class="legend-row">
+        <span><i class="legend-dot" style="background:var(--blue-bg);border-color:var(--blue-line)"></i>Team SEO</span>
+        <span><i class="legend-dot" style="background:var(--teal-bg);border-color:var(--teal-line)"></i>Team Content</span>
+        <span><i class="legend-dot" style="background:var(--purple-bg);border-color:var(--purple-line)"></i>Server / AI / Hermes</span>
+        <span><i class="legend-dot" style="background:var(--amber-bg);border-color:var(--amber-line)"></i>Cổng phân tầng / CEO</span>
+        <span><i class="legend-dot" style="background:var(--red-bg);border-color:var(--red-line)"></i>Hồi tiếp phạt &amp; Eval</span>
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1120 475" id="flowSvg" role="img" aria-label="Lưu đồ vận hành 10 bước">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7873"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#c0322b"/>
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b46b8"/>
+            </marker>
+          </defs>
+
+          <!-- Background swimlane labels -->
+          <rect x="12" y="14" width="1096" height="278" rx="14" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+          <text x="26" y="34" font-size="11.5" font-weight="700" fill="var(--muted)">LUỒNG SẢN XUẤT CHÍNH (MỖI DỰ ÁN &amp; MỖI BÀI)</text>
+
+          <rect x="12" y="308" width="1096" height="154" rx="14" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+          <text x="26" y="328" font-size="11.5" font-weight="700" fill="var(--muted)">VÒNG CHỐNG THỎA HIỆP, DỮ LIỆU &amp; NHỊP CEO</text>
+
+          <!-- Main row arrows -->
+          <line x1="252" y1="98" x2="292" y2="98" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="516" y1="98" x2="556" y2="98" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="780" y1="98" x2="820" y2="98" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Turn from row 1 to row 2 -->
+          <path d="M 936 142 L 936 164 L 140 164 L 140 184" fill="none" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Row 2 arrows -->
+          <line x1="252" y1="230" x2="292" y2="230" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="516" y1="230" x2="556" y2="230" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="780" y1="230" x2="820" y2="230" stroke="#6b7873" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Down to blind audit & Hermes -->
+          <path d="M 936 274 L 936 300 L 210 300 L 210 342" fill="none" stroke="#5b46b8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+          <text x="580" y="296" font-size="11" font-weight="600" fill="var(--purple)" text-anchor="middle">Bốc mẫu ngẫu nhiên 15 đến 20% bài Đạt mỗi tuần</text>
+
+          <line x1="386" y1="392" x2="466" y2="392" stroke="#5b46b8" stroke-width="2" marker-end="url(#arr-purple)"/>
+          <line x1="736" y1="392" x2="806" y2="392" stroke="#c0322b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+
+          <!-- Red Reject feedback from Node 8 to KPI/Reject_Log -->
+          <path d="M 1052 230 L 1084 230 L 1084 446 L 948 446 L 948 438" fill="none" stroke="#c0322b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+          <text x="1080" y="346" font-size="10.5" font-weight="700" fill="var(--red)" text-anchor="end">Reject</text>
+          <text x="1080" y="359" font-size="10.5" fill="var(--red)" text-anchor="end">ghi log</text>
+
+          <!-- Feedback arrow from Ratchet/KPI back up to step 3 -->
+          <path d="M 936 346 L 936 332 L 1070 332" fill="none" stroke="none"/>
+
+          <!-- Nodes Row 1 -->
+          <g class="node-g" data-node="1">
+            <rect class="node-rect" x="28" y="54" width="224" height="88" rx="11" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.8"/>
+            <rect x="40" y="44" width="54" height="20" rx="10" fill="var(--blue)"/>
+            <text x="67" y="58" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 1</text>
+            <text x="140" y="83" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Khóa nền SEO 30 ngày</text>
+            <text x="140" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Audit, Tech P0, Entity Home T1</text>
+            <text x="140" y="120" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Structure Lock &amp; Kho fact KB</text>
+          </g>
+
+          <g class="node-g" data-node="2">
+            <rect class="node-rect" x="292" y="54" width="224" height="88" rx="11" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <rect x="304" y="44" width="54" height="20" rx="10" fill="var(--teal)"/>
+            <text x="331" y="58" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 2</text>
+            <text x="404" y="83" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Research &amp; SERP Top 5</text>
+            <text x="404" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Chủ lực (20-30%): kèm Ahrefs</text>
+            <text x="404" y="120" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Phổ thông (70-80%): miễn Ahrefs</text>
+          </g>
+
+          <g class="node-g" data-node="3">
+            <rect class="node-rect" x="556" y="54" width="224" height="88" rx="11" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <rect x="568" y="44" width="54" height="20" rx="10" fill="var(--teal)"/>
+            <text x="595" y="58" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 3</text>
+            <text x="668" y="83" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Outline AM v4 (6 cột)</text>
+            <text x="668" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Trần từ theo SERP, bỏ số từ từng H2</text>
+            <text x="668" y="120" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Gửi câu hỏi khách IG (SLA Pause)</text>
+          </g>
+
+          <g class="node-g selected" data-node="4">
+            <rect class="node-rect" x="820" y="54" width="232" height="88" rx="11" fill="var(--purple-bg)" stroke="var(--purple-line)" stroke-width="2"/>
+            <rect x="832" y="44" width="84" height="20" rx="10" fill="var(--purple)"/>
+            <text x="874" y="58" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 4 · KHÓA</text>
+            <text x="936" y="83" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Cổng Server Outline</text>
+            <text x="936" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">GitHub CI: lint + phieu_outline</text>
+            <text x="936" y="120" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">LLM Judge + Biên lai SHA-256</text>
+          </g>
+
+          <!-- Nodes Row 2 -->
+          <g class="node-g" data-node="5">
+            <rect class="node-rect" x="28" y="186" width="224" height="88" rx="11" fill="var(--amber-bg)" stroke="var(--amber-line)" stroke-width="1.8"/>
+            <rect x="40" y="176" width="54" height="20" rx="10" fill="var(--amber)"/>
+            <text x="67" y="190" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 5</text>
+            <text x="140" y="215" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Duyệt Outline phân tầng</text>
+            <text x="140" y="234" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Chủ lực / Đỏ / Vàng: SEO duyệt 6 mục</text>
+            <text x="140" y="252" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Xanh (FPY ≥90%): miễn duyệt tay</text>
+          </g>
+
+          <g class="node-g" data-node="6">
+            <rect class="node-rect" x="292" y="186" width="224" height="88" rx="11" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <rect x="304" y="176" width="54" height="20" rx="10" fill="var(--teal)"/>
+            <text x="331" y="190" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 6</text>
+            <text x="404" y="215" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Viết &amp; Humanize (Local)</text>
+            <text x="404" y="234" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Gemini / Antigravity / Claude</text>
+            <text x="404" y="252" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Kèm từ vựng + giữ chỗ khách</text>
+          </g>
+
+          <g class="node-g" data-node="7">
+            <rect class="node-rect" x="556" y="186" width="224" height="88" rx="11" fill="var(--purple-bg)" stroke="var(--purple-line)" stroke-width="2"/>
+            <rect x="568" y="176" width="84" height="20" rx="10" fill="var(--purple)"/>
+            <text x="610" y="190" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 7 · KHÓA</text>
+            <text x="668" y="215" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Cổng Server Final</text>
+            <text x="668" y="234" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">phase_gate + cp-editor-review</text>
+            <text x="668" y="252" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Xuất .preview.html tô màu lỗi</text>
+          </g>
+
+          <g class="node-g" data-node="8">
+            <rect class="node-rect" x="820" y="186" width="232" height="88" rx="11" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.8"/>
+            <rect x="832" y="176" width="54" height="20" rx="10" fill="var(--blue)"/>
+            <text x="859" y="190" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 8</text>
+            <text x="936" y="215" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">SEO duyệt Final (5-8 phút)</text>
+            <text x="936" y="234" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Chấm 6 mục PASS / FAIL</text>
+            <text x="936" y="252" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Nút menu: Đạt hoặc Trả bài lỗi</text>
+          </g>
+
+          <!-- Nodes Row 3 (Governance) -->
+          <g class="node-g" data-node="9">
+            <rect class="node-rect" x="34" y="348" width="352" height="88" rx="11" fill="var(--purple-bg)" stroke="var(--purple-line)" stroke-width="1.8"/>
+            <rect x="46" y="338" width="112" height="20" rx="10" fill="var(--purple)"/>
+            <text x="102" y="352" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 9 · CHẤM MÙ</text>
+            <text x="210" y="377" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Subagent Blind Audit (Thứ Sáu)</text>
+            <text x="210" y="396" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Tẩy tên, xóa điểm cũ, dùng model khác hãng</text>
+            <text x="210" y="414" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Phát hiện Cờ đỏ P0 trên bài team đã bấm Đạt</text>
+          </g>
+
+          <g class="node-g" data-node="10">
+            <rect class="node-rect" x="466" y="348" width="270" height="88" rx="11" fill="var(--amber-bg)" stroke="var(--amber-line)" stroke-width="1.8"/>
+            <rect x="478" y="338" width="110" height="20" rx="10" fill="var(--amber)"/>
+            <text x="533" y="352" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">BƯỚC 10 · NHỊP CEO</text>
+            <text x="601" y="377" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Hermes Cron &amp; Vincent</text>
+            <text x="601" y="396" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">T6 16:00 bắn Telegram 4 dòng số thật</text>
+            <text x="601" y="414" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Xử cờ đỏ 20p · Hiệu chuẩn T2 30p</text>
+          </g>
+
+          <g class="node-g" data-node="11">
+            <rect class="node-rect" x="806" y="348" width="246" height="88" rx="11" fill="var(--red-bg)" stroke="var(--red-line)" stroke-width="1.8"/>
+            <rect x="818" y="338" width="98" height="20" rx="10" fill="var(--red)"/>
+            <text x="867" y="352" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">HỆ QUẢ &amp; EVAL</text>
+            <text x="929" y="377" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">KPI Tự Động &amp; Ratchet</text>
+            <text x="929" y="396" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Cộng lỗi vào Reject_Log bất biến</text>
+            <text x="929" y="414" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Nạp lỗi thật vào bộ Eval hồi quy</text>
+          </g>
+        </svg>
+      </div>
+      <p class="svg-hint">Ghi chú: Hai ô tím (Bước 4 và Bước 7) là chốt chặn chạy trên máy chủ. Chưa có nhãn xanh <b>Server_Gate = PASS</b> thì Team SEO không mở đọc và HR không tính sản lượng.</p>
+
+      <div class="inspector" id="flowInspector"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <section class="tab-panel" id="tab-2" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>5 lỗ hổng Game Theory trong file KPI PSP v4.0 hiện tại</h2>
+          <p class="lede">Nguồn kiểm tra: hướng dẫn chấm KPI PSP v4.0 (04/2026) và template Content/SEO. Bấm từng thẻ để xem vì sao luật cũ tự tạo ra bài dài và chấm đạt ảo.</p>
+        </div>
+        <span class="badge b-red">Gốc lỗi cấu trúc</span>
+      </div>
+      <div class="grid-5" id="flawGrid"></div>
+      <div class="inspector" id="flawDetail"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>So sánh tỷ trọng KPI: Hiện tại (PSP v4.0) vs Đề xuất (6 tháng siết chuẩn)</h2>
+          <p class="lede">Chuyển vai trò để xem biểu đồ cột ngang kép. Click vào bất kỳ nhóm nào để đọc cách đo mới chống gian lận.</p>
+        </div>
+        <div class="seg" id="roleSeg">
+          <button class="active" data-role="content">Content (Thử việc đến E3)</button>
+          <button data-role="seo_ex">SEO Executive (E1 đến E3)</button>
+          <button data-role="seo_lead">SEO Lead (SE1+)</button>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span><i class="legend-dot" style="background:var(--line-strong);border-color:var(--muted)"></i>Hiện tại (PSP v4.0)</span>
+        <span><i class="legend-dot" style="background:var(--teal);border-color:var(--teal)"></i>Đề xuất mới (6 tháng siết chuẩn)</span>
+      </div>
+
+      <div class="svg-wrap compact">
+        <svg viewBox="0 0 860 270" id="kpiChartSvg" role="img" aria-label="Biểu đồ so sánh trọng số KPI"></svg>
+      </div>
+      <div class="inspector" id="kpiBarDetail"></div>
+
+      <div class="callout info">
+        <b>Đổi bảng quy đổi bài (bỏ tính theo word count):</b> Xóa quy tắc cũ (trên 2.000 chữ = 1,25 bài, trên 3.500 = 2 bài, trên 5.300 = 3 bài). Thay bằng quy đổi theo <b>loại trang và độ sâu</b>: Supporting/Cluster = <b>1,0 bài</b>, Dịch vụ/PDP/Commercial = <b>1,5 bài</b>, Pillar/So sánh có dữ liệu thật hoặc phỏng vấn khách = <b>2,0 bài</b>. Tạm hạ sàn sản lượng 20 đến 25% trong 2 tháng đầu siết chuẩn.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Bộ mô phỏng cơ chế KPI mới (Interactive Simulator)</h2>
+          <p class="lede">Kéo thử các thanh trượt để kiểm chứng cơ chế tự phạt khi bài bị trả lại, khi tick ảo hoặc khi SEO gác cổng lỏng tay.</p>
+        </div>
+        <span class="badge b-teal">Phạt tự động bằng số</span>
+      </div>
+
+      <div class="sim-grid">
+        <div>
+          <div class="sim-control">
+            <label for="simFpy">
+              <span>Tỷ lệ đạt lần đầu của Content (FPY tổng hợp)</span>
+              <span id="valFpy" class="badge b-teal">88%</span>
+            </label>
+            <input type="range" id="simFpy" min="50" max="100" value="88">
+            <div class="sub-hint">Ngưỡng an toàn: từ 85% trở lên (dưới 85% bị khóa trần điểm Sản lượng ở mức 70%).</div>
+          </div>
+
+          <div class="sim-control">
+            <label for="simCheat">
+              <span>Số lần Blind Audit bắt lỗi tick ảo P0 trong tháng</span>
+              <span id="valCheat" class="badge b-amber">0 lần</span>
+            </label>
+            <input type="range" id="simCheat" min="0" max="4" value="0">
+            <div class="sub-hint">Từ 2 lần trở lên: khóa trần Sản lượng 70% và trừ nặng điểm Chất lượng. Từ 3 lần: chuyển PIP.</div>
+          </div>
+
+          <div class="sim-control">
+            <label for="simLeak">
+              <span>Tỷ lệ bài lọt lưới của SEO Executive</span>
+              <span id="valLeak" class="badge b-blue">4%</span>
+            </label>
+            <input type="range" id="simLeak" min="0" max="25" value="4">
+            <div class="sub-hint">0 đến 5% = 100% · 6 đến 10% = 80% · 11 đến 15% = 50% · trên 15% = 0% (khóa sạch mục 14%).</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sim-results" id="simResults"></div>
+          <div class="callout" id="simSummary" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <section class="tab-panel" id="tab-3" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Rút gọn tải chấm từ 42 ô tick tay xuống 12 tiêu chí người chấm</h2>
+          <p class="lede">Bộ 42 mục SOP vẫn giữ nguyên để đào tạo và tham chiếu. Khi chấm KPI thực chiến, máy gánh 22 mục cơ học, người chỉ chấm 6 mục Outline và 6 mục Final.</p>
+        </div>
+        <span class="badge b-teal">Bỏ ngưỡng 85% cộng điểm</span>
+      </div>
+
+      <div class="svg-wrap compact">
+        <svg viewBox="0 0 860 155" role="img" aria-label="Biểu đồ rút gọn 42 tiêu chí xuống 12 tiêu chí">
+          <!-- Bar 1: Old -->
+          <text x="20" y="34" font-size="13" font-weight="700" fill="var(--ink)">Trước đây (tick tay)</text>
+          <rect x="190" y="16" width="275" height="32" rx="7" fill="var(--red-bg)" stroke="var(--red-line)" stroke-width="1.5"/>
+          <text x="327" y="36" font-size="12.5" font-weight="700" fill="var(--red)" text-anchor="middle">19 mục Outline &amp; AM</text>
+          <rect x="470" y="16" width="333" height="32" rx="7" fill="var(--amber-bg)" stroke="var(--amber-line)" stroke-width="1.5"/>
+          <text x="636" y="36" font-size="12.5" font-weight="700" fill="var(--amber)" text-anchor="middle">23 mục Writing (tổng 42 ô/bài)</text>
+          <text x="812" y="36" font-size="12" fill="var(--muted)">≈3.500 ô/tháng</text>
+
+          <!-- Arrow down -->
+          <text x="496" y="70" font-size="12" font-weight="700" fill="var(--ink-2)" text-anchor="middle">↓ Đẩy phần cơ học sang GitHub CI, gộp phần phán đoán thành 6+6 PASS/FAIL</text>
+
+          <!-- Bar 2: New -->
+          <text x="20" y="106" font-size="13" font-weight="700" fill="var(--ink)">Đề xuất mới</text>
+          <rect x="190" y="88" width="318" height="32" rx="7" fill="var(--purple-bg)" stroke="var(--purple-line)" stroke-width="1.5"/>
+          <text x="349" y="108" font-size="12.5" font-weight="700" fill="var(--purple)" text-anchor="middle">22 mục cũ → Máy kiểm (0 phút)</text>
+          <rect x="513" y="88" width="142" height="32" rx="7" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.5"/>
+          <text x="584" y="108" font-size="12.5" font-weight="700" fill="var(--teal)" text-anchor="middle">6 mục Outline</text>
+          <rect x="660" y="88" width="143" height="32" rx="7" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.5"/>
+          <text x="731" y="108" font-size="12.5" font-weight="700" fill="var(--blue)" text-anchor="middle">6 mục Final</text>
+          <text x="812" y="108" font-size="12" font-weight="700" fill="var(--teal)">5 đến 8 phút</text>
+
+          <text x="190" y="140" font-size="11.5" fill="var(--muted)">Luật Đạt mới: Server_Gate PASS + 4/4 mục P0 PASS + ít nhất 1/2 mục P1 PASS. Sai 1 mục P0 là trả bài ngay.</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Bộ thử chấm tương tác 6+6 PASS/FAIL</h2>
+          <p class="lede">Bấm thử nút <b>FAIL</b> ở bất kỳ mục P0 nào để thấy nguyên tắc chặn cứng không cộng điểm bù.</p>
+        </div>
+        <div class="seg" id="gateSeg">
+          <button class="active" data-gate="outline">Cổng 1: Outline &amp; AM (6 mục)</button>
+          <button data-gate="final">Cổng 2: Content Final (6 mục)</button>
+        </div>
+      </div>
+
+      <div id="gateMachineNote" class="callout info"></div>
+      <div id="gateVerdict" class="verdict-banner pass"></div>
+      <div class="gate-grid" id="gateItems"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Tinh gọn cột Query Ahrefs trong Template Outline AM</h2>
+          <p class="lede">Áp Bước 2 của The Algorithm (xóa bước thừa): không bắt 100% bài chạy qua máy Ahrefs riêng.</p>
+        </div>
+        <span class="badge b-amber">Gỡ nghẽn máy Ahrefs</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhóm bài (tỷ trọng ước tính)</th>
+              <th>URL SERP top 5 đối thủ</th>
+              <th>QUERY PATH / Top 1 / Authority site (Ahrefs)</th>
+              <th>Lý do vận hành</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Nhóm 1: Chủ lực &amp; bài gốc</b><br><span class="badge b-amber">20 đến 30% tổng bài</span><br><small style="color:var(--ink-2)">Pillar, Hub, Core Section, trang dịch vụ/PDP chuyển đổi cao, bài volume lớn, bài mẫu đầu Content Template, Audit Tier 3.</small></td>
+              <td><span class="badge b-teal">Bắt buộc 100%</span><br><small style="color:var(--ink-2)">Ghi ngày xem, intent, format, độ dài trung vị.</small></td>
+              <td><span class="badge b-teal">Bắt buộc 100%</span><br><small style="color:var(--ink-2)">Lọc kỹ attribute từ query thật vào Outline AM.</small></td>
+              <td>Bài có rủi ro kinh doanh và cạnh tranh cao, đáng tốn giờ Ahrefs và mắt người sâu.</td>
+            </tr>
+            <tr>
+              <td><b>Nhóm 2: Phổ thông &amp; nhân bản</b><br><span class="badge b-neutral">70 đến 80% tổng bài</span><br><small style="color:var(--ink-2)">Supporting, Cluster vệ tinh, bài thông tin đơn giản, bài nhân bản từ Content Template đã duyệt.</small></td>
+              <td><span class="badge b-teal">Bắt buộc 100%</span><br><small style="color:var(--ink-2)">Đọc SERP top 5 để neo intent và trần chữ.</small></td>
+              <td><span class="badge b-red">Miễn bỏ hẳn</span><br><small style="color:var(--ink-2)">Dùng bộ keyword target đã có từ Topical Map.</small></td>
+              <td>Gỡ nút thắt cổ chai chờ máy Ahrefs và giảm tải review không tăng thêm chất lượng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4 ==================== -->
+  <section class="tab-panel" id="tab-4" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Kiến trúc Lai Multi-Model &amp; Chốt chặn Server-Side Gate</h2>
+          <p class="lede">Local hook trên máy cá nhân hiện bị vượt quyền vì chạy dạng fail-open và không phủ Antigravity. Giải pháp: dời toàn bộ kiểm chuẩn bắt buộc lên GitHub Actions.</p>
+        </div>
+        <span class="badge b-purple">Click từng khối để xem cơ chế</span>
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1120 340" id="archSvg" role="img" aria-label="Sơ đồ kiến trúc Server-Side Gate">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52605b"/>
+            </marker>
+            <marker id="ar2p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b46b8"/>
+            </marker>
+          </defs>
+
+          <!-- Column labels -->
+          <rect x="16" y="16" width="290" height="308" rx="14" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+          <text x="161" y="38" font-size="11.5" font-weight="700" fill="var(--muted)" text-anchor="middle">1 · MÁY NHÂN SỰ (LINH HOẠT MODEL)</text>
+
+          <rect x="348" y="16" width="368" height="308" rx="14" fill="none" stroke="var(--purple-line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="532" y="38" font-size="11.5" font-weight="700" fill="var(--purple)" text-anchor="middle">2 · CHỐT CHẶN MÁY CHỦ (KHÔNG VƯỢT ĐƯỢC)</text>
+
+          <rect x="758" y="16" width="346" height="308" rx="14" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+          <text x="931" y="38" font-size="11.5" font-weight="700" fill="var(--muted)" text-anchor="middle">3 · GIAO DIỆN TEAM, LOG &amp; CEO</text>
+
+          <!-- Arrows -->
+          <line x1="286" y1="108" x2="368" y2="108" stroke="#52605b" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="286" y1="226" x2="368" y2="178" stroke="#52605b" stroke-width="2" marker-end="url(#ar2)"/>
+          <text x="326" y="96" font-size="10.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">git push</text>
+          <text x="326" y="218" font-size="10.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">nop_bai</text>
+
+          <line x1="696" y1="112" x2="778" y2="112" stroke="#5b46b8" stroke-width="2" marker-end="url(#ar2p)"/>
+          <text x="737" y="100" font-size="10.5" font-weight="700" fill="var(--purple)" text-anchor="middle">Webhook</text>
+
+          <line x1="696" y1="242" x2="778" y2="242" stroke="#52605b" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="931" y1="168" x2="931" y2="196" stroke="#c0322b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+
+          <!-- Column 1 Nodes -->
+          <g class="node-g" data-arch="local-claude">
+            <rect class="node-rect" x="36" y="64" width="250" height="90" rx="11" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <text x="161" y="92" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Claude Code / Projects</text>
+            <text x="161" y="112" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Phase 1 &amp; Phase 2: Research, Outline</text>
+            <text x="161" y="130" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Có thể dùng beta online trên repo</text>
+          </g>
+
+          <g class="node-g" data-arch="local-gem">
+            <rect class="node-rect" x="36" y="182" width="250" height="90" rx="11" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.8"/>
+            <text x="161" y="210" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Antigravity / Gemini Local</text>
+            <text x="161" y="230" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Phase 3 &amp; Phase 6: Viết, Humanize</text>
+            <text x="161" y="248" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Pull nhánh GitHub về làm, push lại</text>
+          </g>
+
+          <!-- Column 2 Nodes -->
+          <g class="node-g selected" data-arch="ci-gate">
+            <rect class="node-rect" x="368" y="64" width="328" height="122" rx="11" fill="var(--purple-bg)" stroke="var(--purple-line)" stroke-width="2"/>
+            <text x="532" y="92" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">GitHub Repo + Actions CI</text>
+            <text x="532" y="114" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">1. phase_gate.py (lint, phieu_outline, R35)</text>
+            <text x="532" y="132" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">2. artifact_scan, tu_kho_lint, cho_trong</text>
+            <text x="532" y="150" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">3. API LLM-as-Judge (model khác hãng)</text>
+            <text x="532" y="168" font-size="11.5" font-weight="700" fill="var(--purple)" text-anchor="middle">Cấp mã biên lai SHA-256 khi cả 3 PASS</text>
+          </g>
+
+          <g class="node-g" data-arch="preview-out">
+            <rect class="node-rect" x="368" y="206" width="328" height="72" rx="11" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <text x="532" y="236" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Xuất .preview.html (render-article.py)</text>
+            <text x="532" y="256" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Tô màu đỏ, cam, vàng thẳng trên câu lỗi</text>
+          </g>
+
+          <!-- Column 3 Nodes -->
+          <g class="node-g" data-arch="sheet-lock">
+            <rect class="node-rect" x="778" y="64" width="306" height="104" rx="11" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.8"/>
+            <text x="931" y="92" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Google Sheet (Protected Range)</text>
+            <text x="931" y="112" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Cột Server_Gate chỉ Service Account ghi</text>
+            <text x="931" y="130" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Menu Apps Script: nút Trả bài lỗi</text>
+            <text x="931" y="148" font-size="11.5" font-weight="700" fill="var(--red)" text-anchor="middle">Tab Reject_Log khóa quyền sửa, xóa</text>
+          </g>
+
+          <g class="node-g" data-arch="hermes-tg">
+            <rect class="node-rect" x="778" y="198" width="306" height="80" rx="11" fill="var(--amber-bg)" stroke="var(--amber-line)" stroke-width="1.8"/>
+            <text x="931" y="226" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Hermes Cron &amp; Telegram Vincent</text>
+            <text x="931" y="246" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">No-agent script (0 token) Thứ Sáu 16:00</text>
+            <text x="931" y="264" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Gửi 4 dòng: FPY, top lỗi, cờ P0, cảnh báo</text>
+          </g>
+        </svg>
+      </div>
+      <div class="inspector" id="archInspector"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="acc-card open" id="accProjects">
+        <button class="acc-btn" type="button">
+          <span>Câu hỏi 8: Có nên dùng Claude Code Projects (beta online)?</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <p><span class="badge b-amber">Không khóa 100% online</span> <span class="badge b-teal">Lấy GitHub làm gốc chung</span></p>
+          <p><b>Ưu điểm bản online:</b> chạy cloud trên 1 repo GitHub, có bảng Overview theo dõi nhiều luồng song song, không lệ thuộc máy nhân sự.</p>
+          <p><b>Vướng mắc thật:</b> khóa chặt vào họ model Claude, không chuyển sang Gemini và Antigravity ở khâu viết và humanize như đội anh đang làm. Bản beta cũng dễ đổi giao diện và thiếu môi trường OAuth cục bộ cho Google Sheet.</p>
+          <p><b>Cách dùng hợp lý:</b> cho phép chạy Phase 1 và 2 trên Claude Code (online hoặc local), kéo nhánh GitHub về máy để chạy Gemini/Antigravity ở Phase 3 và 6, rồi push lại. Mọi kiểm chuẩn vẫn đồng nhất qua GitHub Actions.</p>
+        </div>
+      </div>
+
+      <div class="acc-card open" id="accWebapp">
+        <button class="acc-btn" type="button">
+          <span>Câu hỏi 9: Có nên build Web App nội bộ kiểu Surfer SEO?</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <p><span class="badge b-red">Chưa build lúc này</span> <span class="badge b-teal">Nâng cấp .preview.html (1 đến 2 ngày)</span></p>
+          <p><b>Vì sao chưa làm:</b> 1 đến 2 tuần chỉ ra bản thử đầu tiên, chi phí bảo trì khi đổi luật AM kéo dài nhiều tháng và dễ làm gãy nhịp đang chạy. Điểm thang 100 kiểu Surfer còn kích thích nhân sự nhồi chữ hoặc từ khóa thay vì bám đúng intent.</p>
+          <p><b>Đường thay thế rẻ và nhanh:</b> dùng sẵn <code>sheet_mau.py</code> cho bảng Outline và nâng cấp <code>render-article.py</code> (skill <code>biz-content-preview</code>) để tô màu lỗi trực tiếp trên bản xem trước HTML.</p>
+          <p><b>Điều kiện mở lại ý tưởng Web App:</b> sau 3 tháng, khi cổng Server mới chạy ổn trên ít nhất 5 dự án mà bản HTML vẫn thiếu tính năng thật.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="card-head">
+        <div>
+          <h2>Bản xem thử (Mockup): Nâng cấp <code>.preview.html</code> tô màu lỗi trực tiếp</h2>
+          <p class="lede">Dữ liệu minh họa để thấy phương án 1 đến 2 ngày giúp team nhìn lỗi bằng mắt mà không phải build SaaS. Click vào các cụm tô màu trong bài.</p>
+        </div>
+        <span class="badge b-neutral">Minh họa giao diện</span>
+      </div>
+
+      <div class="mockup-shell">
+        <div class="mock-side">
+          <b style="display:block;margin-bottom:8px;font-size:12px;text-transform:uppercase;color:var(--muted)">Cổng kiểm bài Final</b>
+          <div class="mock-check"><span>Server lint &amp; R35</span><span class="badge b-teal">PASS</span></div>
+          <div class="mock-check"><span>Từ cấm &amp; dấu dài</span><span class="badge b-red">1 lỗi</span></div>
+          <div class="mock-check"><span>Chỗ chờ khách</span><span class="badge b-amber">1 chờ</span></div>
+          <div class="mock-check"><span>Độ dài vs trần</span><span class="badge b-neutral">96%</span></div>
+          <div class="mock-check"><span>Câu quá dài</span><span class="badge b-amber">1 nhắc</span></div>
+          <div style="margin-top:14px;padding:8px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);font-size:12px;font-weight:700">
+            Trạng thái: CHẶN NỘP (sửa 1 cụm đỏ trước khi push lại)
+          </div>
+        </div>
+
+        <div class="mock-doc">
+          <h4>Báo giá dịch vụ bảo vệ công trường theo ca trực</h4>
+          <p>Chi phí thuê bảo vệ công trường hiện dao động theo số vị trí trực, ca ngày hay ca đêm và mức trách nhiệm bảo hiểm tài sản. Doanh nghiệp nên chốt sơ đồ cổng ra vào trước khi ký để tránh tính thừa quân số.</p>
+          <p><span class="hl hl-red selected" data-hl="err-tone">Đơn vị thi công cần tối ưu hóa đặc tính vận hành an ninh một cách toàn diện nhằm đảm bảo tiến độ bàn giao vượt trội trong bối cảnh thị trường xây dựng cạnh tranh.</span></p>
+          <p>Mức giá tham khảo tại khu vực TP.HCM và các tỉnh lân cận: <span class="hl hl-amber" data-hl="err-client">[KHÁCH ĐIỀN: đơn giá theo giờ ca ngày/ca đêm và chính sách phụ thu lễ Tết]</span>. Hợp đồng dài hạn trên 12 tháng thường được giữ cố định đơn giá.</p>
+          <p><span class="hl hl-yellow" data-hl="err-len">Khi kiểm tra hồ sơ năng lực, anh chị hãy đối chiếu danh sách công trình đã trực trong hai năm gần nhất, quy trình bàn giao ca có biên bản ký nhận hai bên, phương án thay thế nhân sự trong vòng 2 giờ khi có người nghỉ đột xuất và điều khoản bồi thường tài sản rõ ràng trên phụ lục hợp đồng.</span></p>
+        </div>
+
+        <div class="mock-note" id="mockNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5 ==================== -->
+  <section class="tab-panel" id="tab-5" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Quy trình Subagent Chấm Mù (Blind Re-grading) Outline AM đã chấm Đạt</h2>
+          <p class="lede">Bẻ gãy cân bằng thông đồng "thương nhau tự chấm đạt" bằng lượt chấm độc lập không lộ người làm, không lộ điểm cũ. Bấm từng bước để xem chi tiết.</p>
+        </div>
+        <span class="badge b-purple">Chạy chiều Thứ Sáu hằng tuần</span>
+      </div>
+
+      <div class="svg-wrap compact">
+        <svg viewBox="0 0 1000 175" id="blindSvg" role="img" aria-label="Lưu đồ 5 bước chấm mù">
+          <defs>
+            <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b46b8"/>
+            </marker>
+          </defs>
+          <line x1="186" y1="86" x2="210" y2="86" stroke="#5b46b8" stroke-width="2" marker-end="url(#ar3)"/>
+          <line x1="386" y1="86" x2="410" y2="86" stroke="#5b46b8" stroke-width="2" marker-end="url(#ar3)"/>
+          <line x1="586" y1="86" x2="610" y2="86" stroke="#5b46b8" stroke-width="2" marker-end="url(#ar3)"/>
+          <line x1="786" y1="86" x2="810" y2="86" stroke="#5b46b8" stroke-width="2" marker-end="url(#ar3)"/>
+
+          <g class="node-g selected" data-blind="1">
+            <rect class="node-rect" x="14" y="42" width="172" height="90" rx="11" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.8"/>
+            <text x="100" y="68" font-size="11" font-weight="700" fill="var(--blue)" text-anchor="middle">BƯỚC 1 · SCRIPT</text>
+            <text x="100" y="88" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Bốc mẫu 15-20%</text>
+            <text x="100" y="106" font-size="11" fill="var(--ink-2)" text-anchor="middle">Tối thiểu 3-5 bài Đạt</text>
+            <text x="100" y="121" font-size="11" fill="var(--ink-2)" text-anchor="middle">Luôn có ≥1 bài trụ cột</text>
+          </g>
+
+          <g class="node-g" data-blind="2">
+            <rect class="node-rect" x="214" y="42" width="172" height="90" rx="11" fill="var(--amber-bg)" stroke="var(--amber-line)" stroke-width="1.8"/>
+            <text x="300" y="68" font-size="11" font-weight="700" fill="var(--amber)" text-anchor="middle">BƯỚC 2 · TẨY TRẮNG</text>
+            <text x="300" y="88" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Xóa dấu vết cũ</text>
+            <text x="300" y="106" font-size="11" fill="var(--ink-2)" text-anchor="middle">Bỏ tên, trạng thái Đạt,</text>
+            <text x="300" y="121" font-size="11" fill="var(--ink-2)" text-anchor="middle">điểm cũ &amp; .audit.md</text>
+          </g>
+
+          <g class="node-g" data-blind="3">
+            <rect class="node-rect" x="414" y="42" width="172" height="90" rx="11" fill="var(--purple-bg)" stroke="var(--purple-line)" stroke-width="1.8"/>
+            <text x="500" y="68" font-size="11" font-weight="700" fill="var(--purple)" text-anchor="middle">BƯỚC 3 · JUDGE</text>
+            <text x="500" y="88" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">cp-blind-auditor</text>
+            <text x="500" y="106" font-size="11" fill="var(--ink-2)" text-anchor="middle">Model khác hãng chấm</text>
+            <text x="500" y="121" font-size="11" fill="var(--ink-2)" text-anchor="middle">6 mục PASS / FAIL cứng</text>
+          </g>
+
+          <g class="node-g" data-blind="4">
+            <rect class="node-rect" x="614" y="42" width="172" height="90" rx="11" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <text x="700" y="68" font-size="11" font-weight="700" fill="var(--teal)" text-anchor="middle">BƯỚC 4 · ĐỐI SOÁT</text>
+            <text x="700" y="88" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Tính độ lệch (Gap)</text>
+            <text x="700" y="106" font-size="11" fill="var(--ink-2)" text-anchor="middle">Khớp · Lệch nhẹ P1</text>
+            <text x="700" y="121" font-size="11" fill="var(--ink-2)" text-anchor="middle">Cờ đỏ P0 (đưa lên CEO)</text>
+          </g>
+
+          <g class="node-g" data-blind="5">
+            <rect class="node-rect" x="814" y="42" width="172" height="90" rx="11" fill="var(--red-bg)" stroke="var(--red-line)" stroke-width="1.8"/>
+            <text x="900" y="68" font-size="11" font-weight="700" fill="var(--red)" text-anchor="middle">BƯỚC 5 · PHÂN XỬ</text>
+            <text x="900" y="88" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Vincent chốt 3-5p/ca</text>
+            <text x="900" y="106" font-size="11" fill="var(--ink-2)" text-anchor="middle">Đúng: kích hoạt phạt đôi</text>
+            <text x="900" y="121" font-size="11" fill="var(--ink-2)" text-anchor="middle">Sai: sửa prompt Judge</text>
+          </g>
+        </svg>
+      </div>
+      <div class="inspector" id="blindInspector"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Bộ Eval 10 mẫu lỗi (đối chiếu 8 lỗi cuối T11/đầu T12 với Master 28/12/2026)</h2>
+          <p class="lede">Nguyên tắc: chấm nhị phân PASS/FAIL, chạy <code>pass^3</code> cho lỗi P0, tách 5 case giấu kín (held-back) và backtest ngay bằng bài cũ (4 dự án mẫu (nội thất, in ấn, cơ khí, bảo vệ)).</p>
+        </div>
+        <span class="badge b-amber">Click từng dòng để mở bẫy thử</span>
+      </div>
+
+      <div class="filter-bar" id="evalFilters">
+        <button class="fchip active" data-filter="all">Tất cả (10)</button>
+        <button class="fchip" data-filter="open">Còn hở ở bản 28/12</button>
+        <button class="fchip" data-filter="p2">Phase 2 Outline</button>
+        <button class="fchip" data-filter="p36">Phase 3 &amp; 6 Writing</button>
+        <button class="fchip" data-filter="pos">Cân bằng / Không chặn nhầm</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="evalTable">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Nguồn lỗi</th>
+              <th>Phase</th>
+              <th>Tình trạng ở Master 28/12</th>
+              <th>Grader</th>
+            </tr>
+          </thead>
+          <tbody id="evalBody"></tbody>
+        </table>
+      </div>
+      <div class="inspector" id="evalDetail"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6 ==================== -->
+  <section class="tab-panel" id="tab-6" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Đổi hành vi chủ động hỏi Information Gain từ khách hàng</h2>
+          <p class="lede">Nhân sự ngại hỏi khách vì hai rào cản thật: sợ chờ khách gây trễ KPI và không biết hỏi gì. Áp 3 đòn bẩy theo khung Ngũ trị (Kỹ trị → Đức trị → Pháp trị → Nhân trị → Tự trị).</p>
+        </div>
+        <span class="badge b-teal">Sửa cơ chế, không hô khẩu hiệu</span>
+      </div>
+
+      <div class="three-col">
+        <div class="mini-card">
+          <span class="badge b-teal">Đòn bẩy 1 · KPI</span>
+          <h4 style="margin-top:8px">Gắn 8% KPI riêng</h4>
+          <p style="font-size:13.5px;color:var(--ink-2);margin:0">Tỷ lệ bài chủ lực có tư liệu từ khách hoặc tự đo thật. Bắt buộc có bằng chứng trong <code>02-raw/interviews/</code> hoặc <code>__khach-dien.md</code>.</p>
+        </div>
+        <div class="mini-card">
+          <span class="badge b-blue">Đòn bẩy 2 · Bảo vệ</span>
+          <h4 style="margin-top:8px">SLA Pause tạm dừng đồng hồ</h4>
+          <p style="font-size:13.5px;color:var(--ink-2);margin:0">Gửi bảng câu hỏi từ <code>cho_trong.py</code> đúng hạn là dừng tính trễ cho Content. Quá 5 ngày làm việc khách không trả lời, Account xử lý hoặc Lead đổi sang tự đo.</p>
+        </div>
+        <div class="mini-card">
+          <span class="badge b-amber">Đòn bẩy 3 · Công cụ</span>
+          <h4 style="margin-top:8px">Bộ 5 câu hỏi mẫu theo ngành</h4>
+          <p style="font-size:13.5px;color:var(--ink-2);margin:0">Dựa trên <code>_TEMPLATES/expert-draft.md</code>. Nhân sự chỉ điền bối cảnh của bài để gửi khách (7 đến 10 phút voice note), không phải nghĩ từ con số 0.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Lộ trình đào tạo 2 cấp: Học việc 8 tuần &amp; Chuẩn Chính thức E1</h2>
+          <p class="lede">Tách việc để tuyến dưới hỗ trợ ngay từ Tuần 2 và giữ tường lửa: người kèm không tự chấm đậu cổng. Bấm từng chặng để xem checklist.</p>
+        </div>
+        <span class="badge b-blue">3 cổng thực chiến</span>
+      </div>
+
+      <div class="svg-wrap compact">
+        <svg viewBox="0 0 980 165" id="trainSvg" role="img" aria-label="Lộ trình đào tạo 2 cấp">
+          <line x1="210" y1="82" x2="250" y2="82" stroke="#0d6b52" stroke-width="2.5"/>
+          <line x1="450" y1="82" x2="490" y2="82" stroke="#0d6b52" stroke-width="2.5"/>
+          <line x1="690" y1="82" x2="730" y2="82" stroke="#1d5fa8" stroke-width="2.5"/>
+
+          <g class="node-g selected" data-stage="1">
+            <rect class="node-rect" x="20" y="34" width="190" height="96" rx="12" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <text x="115" y="60" font-size="11" font-weight="700" fill="var(--teal)" text-anchor="middle">CHẶNG 1 · TUẦN 1-2</text>
+            <text x="115" y="82" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Trợ lý Nguyên liệu</text>
+            <text x="115" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">SERP top 5, PAA, ảnh, Alt</text>
+            <text x="115" y="118" font-size="11" font-weight="700" fill="var(--teal)" text-anchor="middle">Cổng 1: 5 bộ đạt</text>
+          </g>
+
+          <g class="node-g" data-stage="2">
+            <rect class="node-rect" x="250" y="34" width="200" height="96" rx="12" fill="var(--teal-bg)" stroke="var(--teal-line)" stroke-width="1.8"/>
+            <text x="350" y="60" font-size="11" font-weight="700" fill="var(--teal)" text-anchor="middle">CHẶNG 2 · TUẦN 3-5</text>
+            <text x="350" y="82" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Viết Supporting</text>
+            <text x="350" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Phase 3-6 từ Outline đã khóa</text>
+            <text x="350" y="118" font-size="11" font-weight="700" fill="var(--teal)" text-anchor="middle">Cổng 2: 5 bài ≥4/6 lần đầu</text>
+          </g>
+
+          <g class="node-g" data-stage="3">
+            <rect class="node-rect" x="490" y="34" width="200" height="96" rx="12" fill="var(--amber-bg)" stroke="var(--amber-line)" stroke-width="1.8"/>
+            <text x="590" y="60" font-size="11" font-weight="700" fill="var(--amber)" text-anchor="middle">CHẶNG 3 · TUẦN 6-8</text>
+            <text x="590" y="82" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Outline bài phổ thông</text>
+            <text x="590" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">Tự hỏi IG + sửa theo Judge</text>
+            <text x="590" y="118" font-size="11" font-weight="700" fill="var(--amber)" text-anchor="middle">Cổng 3: Blind Audit ≥80%</text>
+          </g>
+
+          <g class="node-g" data-stage="4">
+            <rect class="node-rect" x="730" y="34" width="230" height="96" rx="12" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="2"/>
+            <text x="845" y="60" font-size="11" font-weight="700" fill="var(--blue)" text-anchor="middle">CHÍNH THỨC · E1+</text>
+            <text x="845" y="82" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Độc lập &amp; Kèm tuyến dưới</text>
+            <text x="845" y="102" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">4 bài test thực chiến</text>
+            <text x="845" y="118" font-size="11" font-weight="700" fill="var(--blue)" text-anchor="middle">Phụ cấp cứng + Tường lửa</text>
+          </g>
+        </svg>
+      </div>
+      <div class="inspector" id="trainInspector"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>3 nhịp cố định của Vincent &amp; lộ trình 90 ngày bàn giao vai Content Lead</h2>
+          <p class="lede">Không nhảy vào chữa cháy từng bài lẻ. Dùng số tự chảy từ Hermes và phiên hiệu chuẩn chung để nâng khẩu vị nhận diện lỗi cho cả hai team.</p>
+        </div>
+        <span class="badge b-amber">Rút khỏi kiêm nhiệm sau 90 ngày</span>
+      </div>
+
+      <div class="three-col">
+        <div class="mini-card">
+          <span class="badge b-teal">Thứ Hai · 30 phút</span>
+          <h4 style="margin-top:8px">Hiệu chuẩn chung SEO &amp; Content</h4>
+          <ul>
+            <li>Mở 1 bài đạt mẫu mực nhất tuần.</li>
+            <li>Mở 1 bài lỗi gốc điển hình từ <code>Reject_Log</code>.</li>
+            <li>Phân tích công khai hậu quả và giờ công mất thêm.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <span class="badge b-purple">Thứ Sáu · 20 phút</span>
+          <h4 style="margin-top:8px">Đọc Hermes &amp; Xử cờ đỏ P0</h4>
+          <ul>
+            <li>Đọc 4 dòng báo cáo Telegram lúc 16:00.</li>
+            <li>Chốt 2 đến 4 ca Cờ đỏ P0 từ Blind Audit.</li>
+            <li>Ghi nhận Team sai (kích hoạt phạt) hoặc Judge sai (sửa prompt).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <span class="badge b-red">Ngày 4 đến 5 tháng · 40 phút</span>
+          <h4 style="margin-top:8px">Chốt KPI không ngoại lệ</h4>
+          <ul>
+            <li>Kiểm ngẫu nhiên 3 bài đã bấm Đạt.</li>
+            <li>Áp thẳng chế tài nếu phát hiện tick sai.</li>
+            <li>Mốc 90 ngày: bàn giao điều phối hằng ngày cho 1 Content Senior nội bộ kèm phụ cấp cứng.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 7 ==================== -->
+  <section class="tab-panel" id="tab-7" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>4 quyết định cần Vincent chốt để triển khai</h2>
+          <p class="lede">Trạng thái và ghi chú tự lưu trong trình duyệt của anh. Bấm nút Copy để dán thẳng vào chat khi chốt.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="resetDecBtn" type="button">Đặt lại</button>
+          <button class="btn btn-primary" id="copyDecBtn" type="button">Copy tóm tắt quyết định</button>
+        </div>
+      </div>
+
+      <div id="decisionList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Rủi ro chính &amp; Điều kiện đổi quyết định</h2>
+          <p class="lede">Chốt sẵn ngưỡng dừng trước khi áp dụng để hệ thống tự điều chỉnh bằng dữ liệu thật.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tình huống rủi ro</th>
+              <th>Ngưỡng kích hoạt đổi quyết định</th>
+              <th>Cách xử lý ngay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Blind Audit báo động giả nhiều</b></td>
+              <td>Trên 20% cờ đỏ P0 sau 4 tuần bị anh bác bỏ</td>
+              <td>Tạm dừng dùng kết quả chấm mù để trừ KPI. Chỉ dùng để nhắc cho đến khi chỉnh prompt đạt độ khớp từ 85% trở lên.</td>
+            </tr>
+            <tr>
+              <td><b>Khách hàng chậm trả lời IG gây nghẽn tiến độ</b></td>
+              <td>Tỷ lệ bài trễ tiến độ do chờ khách vượt 25%</td>
+              <td>Rút thời gian chờ từ 5 ngày làm việc xuống 3 ngày. Chuyển sang tự đo hoặc chụp ảnh mẫu chuẩn có Account xác nhận.</td>
+            </tr>
+            <tr>
+              <td><b>Cổng duyệt làm hàng chờ dài bất thường</b></td>
+              <td>Thời gian duyệt tay của SEO vượt 10 phút mỗi bài sau 2 tuần</td>
+              <td>Rút bớt chi tiết nhiễu trên bảng AM hoặc báo cáo audit thay vì nới tiêu chí P0.</td>
+            </tr>
+            <tr>
+              <td><b>Fork dự án chưa đồng bộ bản 28/12</b></td>
+              <td>Team vẫn mở bản T11/đầu T12 để chạy bài thật</td>
+              <td>Chạy <code>port_from_master.py</code> và vá tay SOP trên từng fork trước khi kích hoạt thí điểm 3 tuần.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-note">
+        <b>Phạm vi &amp; nguồn đối chiếu:</b> Trang HTML này tổng hợp phiên tư vấn ngày 01 đến 02/01/2027. Dữ liệu nội bộ đã kiểm: <code>Content Production/MIGRATION.md</code>, <code>log.md</code>, <code>04-outlines/CLAUDE.md</code>, <code>hook_router.py</code>, <code>phase_gate.py</code>, <code>_TEMPLATES/outline-am.sheet.json</code>, <code>Knowledge/Company GTV &amp; TAG/raw/drive/hr/huong-dan-cham-kpi-psp-2026.md</code> (KPI PSP v4.0), <code>career-path-content-seo.md</code>, <code>che-tai-va-ky-luat.md</code>, <code>GTV Ops/wiki/delivery/operator-program/trainer-incentives.md</code>, và <code>tracking-schema.md</code>. Các ngưỡng đề xuất mới (tỷ trọng 38/14/10, 1,25× trung vị SERP, 15 đến 20% chấm mù, 20 đến 30% Ahrefs) cần chạy thí điểm 3 tuần trên 2 dự án để hiệu chuẩn bằng số thật.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast">Đã sao chép tóm tắt quyết định</div>
+
+<script>
+(function () {
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* Theme toggle */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "Giao diện: Tối" : "Giao diện: Sáng";
+    try { localStorage.setItem("gtv_qc_theme", t); } catch (e) {}
+  }
+  const savedTheme = (() => { try { return localStorage.getItem("gtv_qc_theme"); } catch (e) { return null; } })();
+  if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+  themeBtn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+  /* Toast */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  /* Tabs + hash sync */
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+  function activateTab(id) {
+    if (!document.getElementById(id)) id = "tab-1";
+    tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+    tabPanels.forEach((p) => p.classList.toggle("active", p.id === id));
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  tabBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+  if (location.hash && document.getElementById(location.hash.slice(1))) {
+    activateTab(location.hash.slice(1));
+  }
+
+  /* ==================== TAB 1 DATA ==================== */
+  const priorities = [
+    {
+      n: "Nấc 1 (Đang làm)",
+      title: "Chất lượng",
+      sub: "Đạt chuẩn lần đầu, hết sửa đi sửa lại",
+      desc: "Khóa nền móng SEO 30 ngày đầu và khóa cổng bàn giao Content sang SEO. Chưa mở sản lượng lớn khi bài mẫu của ngách chưa đạt 0 lỗi P0.",
+      gate: "Điều kiện sang Nấc 2: Tỷ lệ đạt lần đầu (FPY) Outline và Final đạt từ 85% trở lên trong 4 tuần liên tiếp; 0 cờ đỏ tick ảo."
+    },
+    {
+      n: "Nấc 2",
+      title: "Tiến độ & Số lượng",
+      sub: "Đúng hạn trên chuẩn đã khóa",
+      desc: "Khi bài đạt chuẩn đều mà không phải viết lại, khôi phục dần sàn sản lượng về 100% và áp phân tầng tín nhiệm Xanh để giảm tải duyệt tay.",
+      gate: "Điều kiện sang Nấc 3: Tối thiểu 90% bài đúng hạn theo SLA và hàng chờ duyệt của SEO không vượt WIP Limit."
+    },
+    {
+      n: "Nấc 3",
+      title: "Hiệu quả KPI dự án",
+      sub: "Thứ hạng, Traffic, GEO citation",
+      desc: "Lúc này nếu dự án chậm, content đã qua đủ cổng cứng nên team SEO loại trừ nhanh được lỗi gốc content để soi Technical, Entity, Internal Link và đối thủ.",
+      gate: "Điều kiện sang Nấc 4: Dự án đạt lộ trình Top và Traffic cam kết, tỷ lệ dự án chậm dưới 8% giá trị."
+    },
+    {
+      n: "Nấc 4",
+      title: "Chi phí vận hành",
+      sub: "Tối ưu token, nhân lực, template",
+      desc: "Đẩy tỷ lệ bài phổ thông sang Content Template, cho tuyến học việc Chặng 2 đến 3 gánh bài Supporting và tinh gọn chi phí model AI theo bộ Eval.",
+      gate: "Đo bằng Idiot Index: tổng giờ công ra 1 bài đạt chuẩn giảm dần qua từng quý mà FPY không tụt."
+    }
+  ];
+  let activePrio = 0;
+  function renderPriority() {
+    document.getElementById("prioritySteps").innerHTML = priorities.map((p, i) => `
+      <button type="button" class="prio-step ${i === activePrio ? "active" : ""}" data-idx="${i}">
+        <div class="step-tag">${esc(p.n)}</div>
+        <div class="step-name">${i + 1}. ${esc(p.title)}</div>
+        <div class="step-sub">${esc(p.sub)}</div>
+      </button>
+    `).join("");
+    const cur = priorities[activePrio];
+    document.getElementById("priorityDetail").innerHTML = `
+      <div class="inspector-head">
+        <h3>${activePrio + 1}. ${esc(cur.title)} (${esc(cur.n)})</h3>
+        <span class="badge b-teal">Thứ tự bắt buộc</span>
+      </div>
+      <p style="margin:0 0 8px;font-size:13.5px">${esc(cur.desc)}</p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)"><b>Cổng chuyển nấc:</b> ${esc(cur.gate)}</p>
+    `;
+    document.querySelectorAll(".prio-step").forEach((el) => {
+      el.addEventListener("click", () => { activePrio = Number(el.dataset.idx); renderPriority(); });
+    });
+  }
+  renderPriority();
+
+  const flowNodes = {
+    "1": {
+      title: "Bước 1: Khóa nền SEO 30 ngày đầu dự án",
+      badge: ["Team SEO", "b-blue"],
+      owner: "SEO Executive & SEO Lead (kiểm mù 15% cuối tháng).",
+      io: "Đầu vào: brief kickoff, web khách. Đầu ra: Audit Technical P0, Entity Home tầng 1 (GE-11: site:domain trả lời 5 đến 10 câu), Structure Lock và kho fact KB.",
+      lock: "Mốc cứng theo SEO Production: Structure Lock ≤15 ngày đầu T2, Gate G-ENT ≤15 ngày đầu T3.",
+      kpi: "Giữ trọng số cao 42% (SEO Ex) và 15% nền đầu dự án (SEO Lead). Ngăn lỗi viết content trên nền web hỏng."
+    },
+    "2": {
+      title: "Bước 2: Research & đọc SERP Top 5",
+      badge: ["Team Content", "b-teal"],
+      owner: "Học việc Chặng 1 (hoặc Content Ex) thu thập; Lead chốt cho bài gốc.",
+      io: "Mọi bài bắt buộc ghi top 5 URL SERP (intent, format, độ dài trung vị). Chỉ 20 đến 30% bài chủ lực và bài gốc template mới chạy thêm Query Ahrefs.",
+      lock: "G-VOCAB-01: file từ vựng dự án và topic phải đạt trước khi vào Outline/Draft.",
+      kpi: "Xóa nghẽn cổ chai máy Ahrefs cho 70 đến 80% bài phổ thông."
+    },
+    "3": {
+      title: "Bước 3: Lập Outline AM v4 (6 cột + Tab Luật chung)",
+      badge: ["Team Content", "b-teal"],
+      owner: "Content Ex hoặc Học việc Chặng 3 (bài phổ thông).",
+      io: "Bỏ ước tính word count từng heading, chỉ giữ 1 trần tổng bài (tran_tu). Gửi danh sách câu hỏi Information Gain từ cho_trong.py cho khách hàng.",
+      lock: "SLA Pause: gửi bảng hỏi đúng hạn thì đồng hồ tiến độ Content tạm dừng khi chờ khách (tối đa 5 ngày làm việc).",
+      kpi: "Nuôi 8% KPI riêng cho tỷ lệ bài chủ lực có tư liệu từ khách hoặc tự đo thật."
+    },
+    "4": {
+      title: "Bước 4: Cổng Server Outline (GitHub CI + LLM Judge)",
+      badge: ["Khóa cứng Server", "b-purple"],
+      owner: "GitHub Actions tự chạy khi push (không phụ thuộc local hook).",
+      io: "Chạy outline_sheet.py lint, phieu_outline.py kiem, từ vựng và LLM-as-Judge cp-outline-audit ở ngữ cảnh trắng (model khác hãng).",
+      lock: "Đạt cả 3 lớp thì server cấp biên lai SHA-256 và tự bật xanh cột Server_Gate = PASS (khóa sửa tay trên Sheet).",
+      kpi: "Chặn lỗi cơ học và lỗi #7 (bỏ duyệt) trước khi tốn 1 phút đọc của Team SEO."
+    },
+    "5": {
+      title: "Bước 5: Duyệt Outline phân tầng tín nhiệm",
+      badge: ["Phân tầng SEO", "b-amber"],
+      owner: "SEO Ex/Lead duyệt bắt buộc cho 2 đến 3 bài mẫu đầu, bài chủ lực và người Mức Đỏ/Vàng.",
+      io: "Chấm 6 mục PASS/FAIL (4 mục P0, 2 mục P1). Nhân sự Content Mức Xanh (FPY ≥90% trong 4 tuần, 0 cờ đỏ) được miễn duyệt tay Outline với bài Supporting.",
+      lock: "Thiếu duyệt bắt buộc hoặc fail 1 mục P0 thì không mở Phase 3. Nếu bài miễn duyệt vẫn sai gốc ở Final, Content chịu lỗi ×2 và tụt Mức Vàng.",
+      kpi: "FPY Outline & AM chiếm 14% KPI Content. Giảm tải phần lớn việc duyệt cho SEO."
+    },
+    "6": {
+      title: "Bước 6: Viết & Humanize trên máy Local",
+      badge: ["Team Content", "b-teal"],
+      owner: "Content Ex hoặc Học việc Chặng 2 (viết Supporting từ Outline đã khóa).",
+      io: "Chạy tự do bằng Gemini / Antigravity / Claude tùy bài. Giữ nguyên mọi thẻ [KHÁCH ĐIỀN: ...] và bám chặt trần tổng bài +12%.",
+      lock: "Bỏ quy đổi số chữ 1,25x đến 3x trong KPI nên hết động lực kéo dài bài lên 3.000 đến 4.000 chữ.",
+      kpi: "Quy đổi theo loại trang: Supporting 1,0 · Dịch vụ/PDP 1,5 · Pillar có IG thật 2,0."
+    },
+    "7": {
+      title: "Bước 7: Cổng Server Final & Xuất .preview.html",
+      badge: ["Khóa cứng Server", "b-purple"],
+      owner: "GitHub Actions tự chạy khi push bản Final.",
+      io: "Chạy phase_gate.py (WC-BAI +12%, R35, G-KHACH-01, từ cấm, dấu dài), cp-editor-review và render-article.py xuất bản xem trước tô màu câu lỗi.",
+      lock: "Cấm nộp tay sang SEO nếu cột Server_Gate chưa xanh.",
+      kpi: "Gánh trọn 12 mục cơ học của Writing để SEO chỉ nhìn lỗi phán đoán."
+    },
+    "8": {
+      title: "Bước 8: SEO duyệt Final (5 đến 8 phút mỗi bài)",
+      badge: ["Team SEO", "b-blue"],
+      owner: "SEO Executive (100% bài trước đăng).",
+      io: "Đọc bản .preview.html đã tô màu, chấm đúng 6 mục PASS/FAIL. Bấm nút menu GTV QC: Đạt hoặc Trả bài lỗi (chọn mã lỗi + 1 câu lý do).",
+      lock: "Nút Trả bài ghi 1 dòng bất biến vào tab Reject_Log và gửi thông báo Telegram.",
+      kpi: "SEO Ex chịu 14% trọng số gác cổng (lọt trên 15% = 0%). Content chịu 16% FPY Final."
+    },
+    "9": {
+      title: "Bước 9: Subagent Chấm Mù hằng tuần (cp-blind-auditor)",
+      badge: ["Chống gian lận", "b-purple"],
+      owner: "Script tẩy trắng + model AI khác hãng chạy chiều Thứ Sáu.",
+      io: "Bốc ngẫu nhiên 15 đến 20% Outline và bài đã bấm Đạt (tối thiểu 3 đến 5 bài, luôn có ≥1 bài trụ cột). Xóa tên người làm, người duyệt và điểm cũ.",
+      lock: "Chấm 6 mục PASS/FAIL kèm trích dẫn số hàng. Cờ đỏ P0 đẩy thẳng lên bản tin cho Vincent.",
+      kpi: "Phá cân bằng thông đồng. Chặn hành vi thương nhau cho qua."
+    },
+    "10": {
+      title: "Bước 10: Hermes Cron & 3 nhịp cố định của Vincent",
+      badge: ["Nhịp CEO", "b-amber"],
+      owner: "Hermes no-agent script (0 token) + Vincent.",
+      io: "Thứ Sáu 16:00 gửi Telegram 4 dòng: FPY theo người/dự án, top 3 mã lỗi, danh sách Cờ đỏ P0, cảnh báo dự án 0% lỗi nhưng chưa kiểm mù.",
+      lock: "Thứ Hai 30p hiệu chuẩn 2 bài mẫu; Thứ Sáu 20p xử cờ đỏ; ngày 4 đến 5 tháng 40p chốt KPI không ngoại lệ.",
+      kpi: "CEO không phải họp mới có số liệu và không nhảy vào sửa từng bài."
+    },
+    "11": {
+      title: "Hệ quả tự động: Reject_Log, KPI & Harness Ratchet",
+      badge: ["Tự học hệ thống", "b-red"],
+      owner: "Google Sheet công thức khóa + HR đối soát.",
+      io: "Mỗi lỗi từ nút Reject và Cờ đỏ P0 đã xác nhận tự cộng vào tử số lỗi. Đồng thời thêm ca lỗi thật vào thư mục Eval hồi quy.",
+      lock: "1 lần duyệt ngoại lệ bỏ qua phạt sẽ xóa hiệu lực răn đe của cả hệ thống.",
+      kpi: "Tick ảo ≥2 lần/tháng hoặc FPY <85%: khóa trần điểm Sản lượng ở mức 70%."
+    }
+  };
+
+  function renderFlowInspector(id) {
+    const n = flowNodes[id];
+    if (!n) return;
+    document.querySelectorAll("#flowSvg .node-g").forEach((g) => g.classList.toggle("selected", g.dataset.node === id));
+    document.getElementById("flowInspector").innerHTML = `
+      <div class="inspector-head">
+        <h3>${esc(n.title)}</h3>
+        <span class="badge ${n.badge[1]}">${esc(n.badge[0])}</span>
+      </div>
+      <div class="inspector-grid">
+        <div class="insp-box"><b>Phụ trách</b>${esc(n.owner)}</div>
+        <div class="insp-box"><b>Đầu vào &amp; Đầu ra</b>${esc(n.io)}</div>
+        <div class="insp-box"><b>Cơ chế khóa cứng</b>${esc(n.lock)}</div>
+        <div class="insp-box"><b>Tác động KPI / Quản trị</b>${esc(n.kpi)}</div>
+      </div>
+    `;
+  }
+  document.querySelectorAll("#flowSvg .node-g").forEach((g) => {
+    g.addEventListener("click", () => renderFlowInspector(g.dataset.node));
+  });
+  renderFlowInspector("4");
+
+  /* ==================== TAB 2 DATA ==================== */
+  const flaws = [
+    {
+      num: "Lỗ hổng #1",
+      title: "Thưởng trực tiếp cho việc viết dài",
+      src: "KPI PSP v4.0 · Mục C9",
+      now: "Quy đổi bài theo word count: trên 2.000 chữ tính 1,25 bài, trên 2.500 = 1,5, trên 3.500 = 2, trên 4.500 = 2,5, trên 5.300 = 3 bài.",
+      effect: "Tạo động lực trực tiếp cho cả nhân sự lẫn AI kéo dài bài lên 3.000 đến 4.000 chữ dù thị trường chỉ viết 1.200 chữ.",
+      fix: "Xóa quy đổi theo số chữ. Đổi sang loại trang: Supporting 1,0 · Dịch vụ/PDP 1,5 · Pillar/So sánh có dữ liệu thật 2,0."
+    },
+    {
+      num: "Lỗ hổng #2",
+      title: "Sàn sản lượng đè bẹp chất lượng",
+      src: "KPI PSP v4.0 · Phụ lục B",
+      now: "Sản lượng (28 đến 30%) + Tiến độ OKRs (16 đến 18%) chiếm 44 đến 48% KPI, đi kèm sàn 50 đến 120 bài mỗi tháng.",
+      effect: "Hành vi hợp lý nhất của nhân sự là chạy cho đủ số lượng, bỏ bước hỏi khách lấy IG và tick đạt vội cho kịp hạn.",
+      fix: "Nâng chất lượng lên 38%, hạ sản lượng còn 18% có khóa trần 70%. Tạm giảm sàn sản lượng 20 đến 25% trong 2 tháng đầu."
+    },
+    {
+      num: "Lỗ hổng #3",
+      title: "Phạt gác cổng SEO quá nhẹ",
+      src: "KPI PSP v4.0 · Mục C2 &amp; Phụ lục B",
+      now: "SEO Executive chỉ có 5% trọng số gác cổng Content. Lọt lưới trên 25% vẫn ăn 70% điểm mục đó (mất tối đa 1,5% tổng KPI). Lead chỉ 3%.",
+      effect: "Trả bài khiến SEO mất thêm giờ duyệt vòng 2 và nguy cơ trễ tiến độ (17 đến 22%). Thông đồng cho qua là nước đi có lợi nhất.",
+      fix: "Nâng gác cổng SEO Ex lên 14% (lọt >15% rớt thẳng 0%). Nâng trách nhiệm content đội nhóm của Lead từ 3% lên 10%."
+    },
+    {
+      num: "Lỗ hổng #4",
+      title: "Chế tài tick ảo nằm trên giấy",
+      src: "KPI PSP v4.0 · Mục C1 &amp; F1",
+      now: "Có ghi phạt 50% nếu tick sai ≥3 lần/tháng, nhưng Lead bận dự án và CEO kiêm Content Lead không thể kiểm đều.",
+      effect: "Xác suất bị phát hiện gần bằng 0 nên chế tài mất hoàn toàn tính răn đe.",
+      fix: "Chạy Subagent Blind Audit tự động 15 đến 20% bài Đạt mỗi Thứ Sáu bằng model khác hãng, Vincent chốt cờ đỏ."
+    },
+    {
+      num: "Lỗ hổng #5",
+      title: "Chấm gộp Outline và Bài viết",
+      src: "KPI PSP v4.0 · Mục C2",
+      now: "Quy định cũ không tách riêng lỗi kiểm duyệt Outline AM và lỗi kiểm duyệt bài viết cuối.",
+      effect: "Hệ thống mù thông tin, không đo được lỗi đang sinh từ gốc Outline AM hay từ khâu writing.",
+      fix: "Tách thành 2 chỉ số độc lập kéo tự động từ Reject_Log: FPY Outline & AM (14%) và FPY Bài Final (16%)."
+    }
+  ];
+  let activeFlaw = 0;
+  function renderFlaws() {
+    document.getElementById("flawGrid").innerHTML = flaws.map((f, i) => `
+      <button type="button" class="flaw-card ${i === activeFlaw ? "active" : ""}" data-idx="${i}">
+        <div class="fc-num">${esc(f.num)}</div>
+        <div class="fc-title">${esc(f.title)}</div>
+        <div class="fc-src">${esc(f.src)}</div>
+      </button>
+    `).join("");
+    const cur = flaws[activeFlaw];
+    document.getElementById("flawDetail").innerHTML = `
+      <div class="inspector-head">
+        <h3>${esc(cur.num)}: ${esc(cur.title)}</h3>
+        <span class="badge b-red">${esc(cur.src)}</span>
+      </div>
+      <div class="inspector-grid">
+        <div class="insp-box"><b>Luật hiện tại</b>${esc(cur.now)}</div>
+        <div class="insp-box"><b>Hành vi bị lệch (Equilibrium xấu)</b>${esc(cur.effect)}</div>
+        <div class="insp-box"><b>Cách sửa tận gốc</b>${esc(cur.fix)}</div>
+      </div>
+    `;
+    document.querySelectorAll(".flaw-card").forEach((b) => {
+      b.addEventListener("click", () => { activeFlaw = Number(b.dataset.idx); renderFlaws(); });
+    });
+  }
+  renderFlaws();
+
+  /* KPI Role Chart SVG */
+  const kpiRoles = {
+    content: [
+      { label: "Nhóm Chất lượng (3 chỉ số)", old: 22, nw: 38, note: "Cũ: 20 đến 22% gộp 1 số. Mới: FPY Outline & AM (14%) + FPY Final & không lỗi sau đăng (16%) + Tỷ lệ bài chủ lực có IG thật/hỏi khách (8%). Kéo tự động từ Reject_Log và Blind Audit." },
+      { label: "Sản lượng đạt chuẩn", old: 28, nw: 18, note: "Cũ: 28 đến 30% (sàn cao + nhân hệ số word count). Mới: 18%, bỏ quy đổi số chữ, chỉ đếm bài Approved; khóa trần 70% nếu FPY <85% hoặc tick ảo ≥2 lần." },
+      { label: "Tiến độ đúng hạn OKRs", old: 16, nw: 16, note: "Giữ 16% để vẫn tạo lực đẩy đúng hạn. Áp SLA Pause: tạm dừng đồng hồ tiến độ khi đã gửi câu hỏi IG chờ khách." },
+      { label: "Top, Traffic, Dự án chậm, Khác", old: 34, nw: 28, note: "Giữ đủ gắn kết với kết quả dự án dài hạn (lưu ý: tổng 4 nhóm đúng 100%)." }
+    ],
+    seo_ex: [
+      { label: "Gác cổng Content (Lọt lưới)", old: 5, nw: 14, note: "Cũ: 5% (ví dụ phụ lục ghi 7%), lọt >25% vẫn giữ 70% điểm. Mới: 14%, lọt 0-5% = 100%, 6-10% = 80%, 11-15% = 50%, trên 15% = 0%." },
+      { label: "Nền SEO (Audit, Tech, Onpage, Entity)", old: 40, nw: 42, note: "Cũ: 40% (E2) đến 43% (E1). Mới: 42%, khóa cứng Entity Tầng 1 và Audit đầu dự án, kiểm mù 15% cuối tháng." },
+      { label: "Tiến độ OKRs dự án", old: 17, nw: 18, note: "Cũ: 17% (E2) đến 22% (E1). Mới: 18%, đo theo kế hoạch đã khóa đầu tháng." },
+      { label: "Top, Traffic, Khác", old: 38, nw: 26, note: "Giảm nhẹ ở cấp triển khai để nhân sự tập trung chắc nền SEO và gác cổng content trước." }
+    ],
+    seo_lead: [
+      { label: "Chất lượng content đội nhóm", old: 3, nw: 10, note: "Cũ: 3%, dễ xem nhẹ. Mới: 10%, tính tự động từ kết quả Blind Audit toàn cụm, Lead không tự chấm." },
+      { label: "Chất lượng nền đầu dự án", old: 12, nw: 15, note: "Tăng nhẹ từ 12% lên 15% để khóa chặt Audit, Technical P0, Entity Home T1 và Structure Lock 30 ngày đầu." },
+      { label: "Top, Traffic, Dự án chậm, Khác", old: 85, nw: 75, note: "Giữ trọng số cao cho kết quả dự án nhưng cắt 10% chuyển về chất lượng nền và chất lượng content." }
+    ]
+  };
+  let curRole = "content";
+  let curBarIdx = 0;
+
+  function renderKpiChart() {
+    const rows = kpiRoles[curRole];
+    if (curBarIdx >= rows.length) curBarIdx = 0;
+    const rowH = 54;
+    const startY = 24;
+    const labelW = 245;
+    const maxBarW = 490;
+    const scale = maxBarW / 90;
+    const svgH = startY + rows.length * rowH + 28;
+    const svg = document.getElementById("kpiChartSvg");
+    svg.setAttribute("viewBox", `0 0 860 ${svgH}`);
+
+    let ticks = "";
+    [0, 20, 40, 60, 80].forEach((t) => {
+      const x = labelW + t * scale;
+      ticks += `<line x1="${x}" y1="14" x2="${x}" y2="${svgH - 28}" stroke="var(--line)" stroke-dasharray="3 3"/>
+                <text x="${x}" y="${svgH - 10}" font-size="11" fill="var(--muted)" text-anchor="middle">${t}%</text>`;
+    });
+
+    const bars = rows.map((r, i) => {
+      const y = startY + i * rowH;
+      const wOld = Math.max(4, r.old * scale);
+      const wNew = Math.max(4, r.nw * scale);
+      const sel = i === curBarIdx ? "selected" : "";
+      const diff = r.nw - r.old;
+      const diffTxt = diff > 0 ? `+${diff}%` : `${diff}%`;
+      const diffCol = diff > 0 ? "var(--teal)" : diff < 0 ? "var(--amber)" : "var(--muted)";
+      return `
+        <g class="bar-group ${sel}" data-bidx="${i}">
+          <rect class="bar-bg" x="8" y="${y - 4}" width="844" height="${rowH - 4}" rx="8" fill="transparent"/>
+          <text x="20" y="${y + 24}" font-size="12.5" font-weight="700" fill="var(--ink)">${esc(r.label)}</text>
+          <rect x="${labelW}" y="${y + 3}" width="${wOld}" height="15" rx="4" fill="var(--line-strong)"/>
+          <text x="${labelW + wOld + 7}" y="${y + 14.5}" font-size="11.5" fill="var(--ink-2)">Cũ: ${r.old}%</text>
+          <rect x="${labelW}" y="${y + 22}" width="${wNew}" height="17" rx="4" fill="var(--teal)"/>
+          <text x="${labelW + wNew + 7}" y="${y + 34.5}" font-size="11.5" font-weight="700" fill="var(--teal)">Mới: ${r.nw}%</text>
+          <text x="836" y="${y + 25}" font-size="12" font-weight="700" fill="${diffCol}" text-anchor="end">${diffTxt}</text>
+        </g>`;
+    }).join("");
+
+    svg.innerHTML = ticks + bars;
+    const item = rows[curBarIdx];
+    document.getElementById("kpiBarDetail").innerHTML = `
+      <div class="inspector-head">
+        <h3>${esc(item.label)}</h3>
+        <span class="badge b-teal">Cũ ${item.old}% → Mới ${item.nw}%</span>
+      </div>
+      <p style="margin:0;font-size:13.5px">${esc(item.note)}</p>
+    `;
+    svg.querySelectorAll(".bar-group").forEach((g) => {
+      g.addEventListener("click", () => { curBarIdx = Number(g.dataset.bidx); renderKpiChart(); });
+    });
+  }
+  document.querySelectorAll("#roleSeg button").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#roleSeg button").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      curRole = b.dataset.role;
+      curBarIdx = 0;
+      renderKpiChart();
+    });
+  });
+  renderKpiChart();
+
+  /* Simulator */
+  const simFpy = document.getElementById("simFpy");
+  const simCheat = document.getElementById("simCheat");
+  const simLeak = document.getElementById("simLeak");
+  function updateSim() {
+    const fpy = Number(simFpy.value);
+    const cheat = Number(simCheat.value);
+    const leak = Number(simLeak.value);
+    document.getElementById("valFpy").textContent = fpy + "%";
+    document.getElementById("valCheat").textContent = cheat + " lần";
+    document.getElementById("valLeak").textContent = leak + "%";
+
+    const capTriggered = fpy < 85 || cheat >= 2;
+    const prodCap = capTriggered ? 70 : 100;
+
+    // Content quality score (30% FPY + 8% IG giả định 85%)
+    let cQual = fpy;
+    if (cheat === 1) cQual = Math.max(0, cQual - 10);
+    if (cheat === 2) cQual = Math.min(cQual, 50);
+    if (cheat >= 3) cQual = Math.min(cQual, 30);
+
+    // SEO leak score (14% weight)
+    let seoGateScore = 100;
+    if (leak > 15) seoGateScore = 0;
+    else if (leak > 10) seoGateScore = 50;
+    else if (leak > 5) seoGateScore = 80;
+
+    const seoOldLoss = ((100 - (leak > 25 ? 70 : leak > 15 ? 80 : leak > 5 ? 90 : 100)) * 0.05).toFixed(1);
+    const seoNewLoss = ((100 - seoGateScore) * 0.14).toFixed(1);
+
+    const qualCls = cQual >= 85 ? "ok" : cQual >= 65 ? "warn" : "bad";
+    const capCls = capTriggered ? "bad" : "ok";
+    const seoCls = seoGateScore === 100 ? "ok" : seoGateScore >= 80 ? "warn" : "bad";
+
+    document.getElementById("simResults").innerHTML = `
+      <div class="res-box ${qualCls}">
+        <div class="rb-label">Điểm Chất lượng Content (38%)</div>
+        <div class="rb-val">${cQual}%</div>
+        <div class="rb-note">${cheat >= 3 ? "Cờ đỏ: ≥3 lần tick ảo, chuyển PIP." : cheat === 2 ? "Trần chất lượng 50% do tick ảo." : "Phản ánh trực tiếp từ Reject_Log."}</div>
+      </div>
+      <div class="res-box ${capCls}">
+        <div class="rb-label">Trần điểm Sản lượng (18%)</div>
+        <div class="rb-val">${prodCap}%</div>
+        <div class="rb-note">${capTriggered ? "Bị khóa trần 70% dù viết đủ số bài." : "Mở đủ 100% khi FPY ≥85% &amp; tick ảo &lt;2."}</div>
+      </div>
+      <div class="res-box ${seoCls}">
+        <div class="rb-label">Điểm Gác cổng SEO Ex (14%)</div>
+        <div class="rb-val">${seoGateScore}%</div>
+        <div class="rb-note">${seoGateScore === 0 ? "Lọt trên 15%: mất trắng mục 14%." : "Tương ứng mức lọt lưới " + leak + "%."}</div>
+      </div>
+      <div class="res-box ${Number(seoNewLoss) > 0 ? "warn" : "ok"}">
+        <div class="rb-label">Mức trừ vào TỔNG KPI SEO Ex</div>
+        <div class="rb-val">-${seoNewLoss}%</div>
+        <div class="rb-note">Ở luật cũ PSP v4.0 chỉ bị trừ -${seoOldLoss}% tổng KPI.</div>
+      </div>
+    `;
+
+    let verdict = "";
+    if (cheat >= 2 || leak > 15) {
+      verdict = "<b>Kết quả:</b> Cơ chế tự phạt đã kích hoạt. Không cần anh họp nhắc nhở, cả người viết ẩu lẫn SEO cho qua dễ dãi đều mất trực tiếp phần KPI lớn.";
+      document.getElementById("simSummary").className = "callout danger";
+    } else if (capTriggered || leak > 5) {
+      verdict = "<b>Kết quả:</b> Hệ thống bật cảnh báo vàng. Content cần sửa gốc Outline hoặc kỹ năng tự kiểm; SEO cần siết lại 6 mục gác cổng.";
+      document.getElementById("simSummary").className = "callout warn";
+    } else {
+      verdict = "<b>Kết quả:</b> Trạng thái khỏe mạnh. Giữ FPY ≥85% và lọt lưới ≤5% giúp nhân sự giữ trọn hoa hồng và tiến tới Mức Xanh (giảm duyệt tay Outline).";
+      document.getElementById("simSummary").className = "callout";
+    }
+    document.getElementById("simSummary").innerHTML = verdict;
+  }
+  [simFpy, simCheat, simLeak].forEach((el) => el.addEventListener("input", updateSim));
+  updateSim();
+
+  /* ==================== TAB 3 GATE TESTER ==================== */
+  const gateDefs = {
+    outline: {
+      machineNote: "<b>10 mục cũ đã giao Server tự chấm (0 phút người):</b> đủ 6 cột AM v4, không đếm từ trong AM, độ dài ô AM hợp lý, nguồn + ngày kiểm, định dạng link 3 mảnh, chỗ chờ khách [KHÁCH ĐIỀN], từ vựng G-VOCAB-01, không nhảy cấp heading, không lặp FAQ, có G-HE-01 với bài chủ lực.",
+      items: [
+        { id: "OG-1", lvl: "P0", title: "H1 và Search Intent", desc: "H1 tự nhiên, khớp đúng góc SERP top 5. Che H1 đi đọc chuỗi H2 vẫn nhận ra chủ đề bài.", map: "Thay O1, O4 · lỗi #1" },
+        { id: "OG-2", lvl: "P0", title: "Trần độ dài bám thị trường", desc: "tran_tu không vượt 1,25 lần trung vị top 5 SERP (trừ khi ghi rõ lý do ở hàng H1).", map: "Bắt lỗi #2, #4" },
+        { id: "OG-3", lvl: "P0", title: "Trọng tâm Coverage &amp; Hierarchy", desc: "H3 dồn vào H2 lõi. Không có H2 phụ nhiều H3 hơn H2 lõi. Không hai heading làm trùng việc.", map: "Thay O2, O5, O8 · lỗi #3" },
+        { id: "OG-4", lvl: "P0", title: "Information Gain &amp; Câu hỏi khách", desc: "Có điểm thắng thật (không lấy thông số hãng), hoặc đã có danh sách câu hỏi cụ thể chờ gửi khách.", map: "Thay O16 · lỗi #8" },
+        { id: "OG-5", lvl: "P1", title: "Supplemental &amp; FAQ gọn", desc: "Supplemental dưới 25 đến 30% cấu trúc và có cầu nối rõ về core. Bỏ hẳn FAQ nếu thân bài đã trả lời.", map: "Thay O3, O17, O18 · lỗi #6" },
+        { id: "OG-6", lvl: "P1", title: "Độ khó giọng văn &amp; Media", desc: "Chốt rõ mức đọc (phổ thông / chuyên sâu) khớp tệp khách. Media chứng minh đúng ý mục.", map: "Thay O11, O13 · lỗi #5" }
+      ]
+    },
+    final: {
+      machineNote: "<b>12 mục cũ đã giao Server tự chấm (0 phút người):</b> từ cấm Tier 1 (W10), dấu gạch dài (G-AIPAT-01), mật độ từ khó (tu_kho_lint), vượt trần +12% (WC-BAI), bám đúng heading outline (W18), nhất quán số liệu R35 (W17), giữ nguyên chỗ chờ khách (G-KHACH-01), artifact AI, dấu vết máy.",
+      items: [
+        { id: "FG-1", lvl: "P0", title: "Mở bài &amp; Câu đầu sau heading", desc: "Trả lời thẳng câu hỏi ngay đầu bài và đầu mỗi mục, đúng loại trang (General Summary hoặc below-H1).", map: "Thay W1, W2, GE-16, GE-18" },
+        { id: "FG-2", lvl: "P0", title: "Tính chính xác &amp; Bằng chứng", desc: "Số liệu khớp nguồn, dẫn chứng đặt sau claim, không tự bịa trải nghiệm ngôi thứ nhất.", map: "Thay W3, W4, W15" },
+        { id: "FG-3", lvl: "P0", title: "Giọng đúng tệp &amp; Không mùi AI", desc: "Khách đúng tệp đọc một lần là hiểu, nhịp câu tự nhiên, không lặp khuôn cứng.", map: "Thay W9, W11, W13, W14, W21 · lỗi #5" },
+        { id: "FG-4", lvl: "P0", title: "Giữ đủ Information Gain đã duyệt", desc: "Điểm thắng riêng và tư liệu khách đã chốt ở Outline phải hiện diện rõ trong thân bài.", map: "Thay W19 · lỗi #8" },
+        { id: "FG-5", lvl: "P1", title: "Mạch liên kết &amp; Chunk tự đứng", desc: "Chuyển đoạn mượt, H2 Mini Summary tự nhiên, từng mục cắt rời vẫn đủ ngữ cảnh.", map: "Thay W12, W20, GE-19" },
+        { id: "FG-6", lvl: "P1", title: "Hình ảnh &amp; Internal Link hợp ngữ cảnh", desc: "Link chèn đúng lý do bấm của outline, mô tả ảnh phục vụ ý đoạn văn.", map: "Thay W8, Contextual Bridge" }
+      ]
+    }
+  };
+
+  let curGate = "outline";
+  const gateState = {
+    outline: { "OG-1": true, "OG-2": true, "OG-3": true, "OG-4": true, "OG-5": true, "OG-6": true },
+    final: { "FG-1": true, "FG-2": true, "FG-3": true, "FG-4": true, "FG-5": true, "FG-6": true }
+  };
+
+  function renderGate() {
+    const def = gateDefs[curGate];
+    const st = gateState[curGate];
+    document.getElementById("gateMachineNote").innerHTML = def.machineNote;
+
+    const p0Fails = def.items.filter((it) => it.lvl === "P0" && !st[it.id]);
+    const p1Fails = def.items.filter((it) => it.lvl === "P1" && !st[it.id]);
+    const vb = document.getElementById("gateVerdict");
+    if (p0Fails.length > 0) {
+      vb.className = "verdict-banner fail";
+      vb.innerHTML = `<span>CHẶN / TRẢ BÀI NGAY (REJECT): Rớt ${p0Fails.length} mục P0 (${p0Fails.map((x) => x.id).join(", ")})</span><span class="badge b-red">Ghi vào Reject_Log</span>`;
+    } else if (p1Fails.length >= 2) {
+      vb.className = "verdict-banner fail";
+      vb.innerHTML = `<span>CHẶN / TRẢ BÀI (REJECT): Rớt cả 2 mục P1 (${p1Fails.map((x) => x.id).join(", ")})</span><span class="badge b-red">Cần ≥1/2 P1 PASS</span>`;
+    } else if (p1Fails.length === 1) {
+      vb.className = "verdict-banner warn";
+      vb.innerHTML = `<span>ĐẠT CÓ GHI CHÚ: 4/4 P0 PASS, 1/2 P1 PASS (lưu ý sửa nhẹ ${p1Fails[0].id})</span><span class="badge b-amber">Cho đi tiếp</span>`;
+    } else {
+      vb.className = "verdict-banner pass";
+      vb.innerHTML = `<span>ĐẠT CỔNG (PASS): 4/4 P0 PASS + 2/2 P1 PASS (chuyển bước kế)</span><span class="badge b-teal">Đạt lần đầu = FPY</span>`;
+    }
+
+    document.getElementById("gateItems").innerHTML = def.items.map((it) => {
+      const ok = st[it.id];
+      return `
+        <div class="gate-item ${ok ? "is-pass" : "is-fail"}">
+          <div class="gate-top">
+            <div>
+              <span class="badge ${it.lvl === "P0" ? "b-red" : "b-amber"}">${it.lvl}</span>
+              <b style="margin-left:6px;font-size:14px">${esc(it.id)}: ${it.title}</b>
+            </div>
+            <div class="toggle-pf">
+              <button type="button" class="${ok ? "on-pass" : ""}" data-gid="${it.id}" data-val="1">PASS</button>
+              <button type="button" class="${!ok ? "on-fail" : ""}" data-gid="${it.id}" data-val="0">FAIL</button>
+            </div>
+          </div>
+          <div class="gate-desc">${esc(it.desc)}</div>
+          <div class="gate-map">${esc(it.map)}</div>
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".toggle-pf button").forEach((b) => {
+      b.addEventListener("click", () => {
+        gateState[curGate][b.dataset.gid] = b.dataset.val === "1";
+        renderGate();
+      });
+    });
+  }
+  document.querySelectorAll("#gateSeg button").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#gateSeg button").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      curGate = b.dataset.gate;
+      renderGate();
+    });
+  });
+  renderGate();
+
+  /* ==================== TAB 4 ARCHITECTURE & MOCKUP ==================== */
+  const archInfo = {
+    "local-claude": {
+      title: "Claude Code / Projects (Phase 1 và Phase 2)",
+      tag: "Nhân sự linh hoạt",
+      cls: "b-teal",
+      body: "Dùng mạnh nhất cho Research, lọc SERP, dựng Outline AM v4 và đọc file dài. Có thể dùng Claude Code Projects bản beta online trên cùng repo GitHub để team quản lý nhiều bài song song, hoặc chạy local."
+    },
+    "local-gem": {
+      title: "Antigravity / Gemini Local (Phase 3 và Phase 6)",
+      tag: "Đúng thực tế đội ngũ",
+      cls: "b-blue",
+      body: "Kéo nhánh GitHub của bài về máy cá nhân để chạy viết và humanize bằng Gemini / Antigravity. Dù không có hook Claude Code ở local, bước nộp cuối vẫn bắt buộc push qua cổng máy chủ nên không thể lách luật."
+    },
+    "ci-gate": {
+      title: "GitHub Repo + Actions CI (Chốt chặn cứng)",
+      tag: "Không thể vượt quyền",
+      cls: "b-purple",
+      body: "Chạy tự động trên server mỗi khi có push. Khắc phục trọn 3 lỗi của local hook (fail-open, khác runtime, nhân sự có quyền sửa file cục bộ). Khi cả kiểm cơ học lẫn LLM-as-Judge khác hãng đều PASS, server tự ký biên lai SHA-256."
+    },
+    "preview-out": {
+      title: "Xuất .preview.html (nâng cấp render-article.py)",
+      tag: "Thay Web App SaaS",
+      cls: "b-teal",
+      body: "Mất 1 đến 2 ngày dựng thay vì 1 đến 2 tuần làm Web App. Mở trên trình duyệt thấy ngay thanh PASS/FAIL bên trái và các câu lỗi tô màu trực tiếp trên nội dung."
+    },
+    "sheet-lock": {
+      title: "Google Sheet Protected Range + Nút Trả bài",
+      tag: "Khóa sửa tay",
+      cls: "b-blue",
+      body: "Cột Server_Gate khóa cứng, chỉ Service Account của GitHub Actions ghi được. SEO có nút menu GTV QC: Trả bài lỗi ghi 1 dòng bất biến vào tab Reject_Log (không xóa sửa được) để tự động tính KPI."
+    },
+    "hermes-tg": {
+      title: "Hermes Cron Thứ Sáu 16:00 (0 token)",
+      tag: "Dữ liệu tự chảy",
+      cls: "b-amber",
+      body: "No-agent script đọc trực tiếp Sheet Tracking, Reject_Log và kết quả Blind Audit, bắn 4 dòng tóm tắt về Telegram Vincent. Không bắt nhân sự gõ báo cáo tay hằng tuần."
+    }
+  };
+  function renderArch(id) {
+    const info = archInfo[id];
+    document.querySelectorAll("#archSvg .node-g").forEach((g) => g.classList.toggle("selected", g.dataset.arch === id));
+    document.getElementById("archInspector").innerHTML = `
+      <div class="inspector-head">
+        <h3>${esc(info.title)}</h3>
+        <span class="badge ${info.cls}">${esc(info.tag)}</span>
+      </div>
+      <p style="margin:0;font-size:13.5px">${esc(info.body)}</p>
+    `;
+  }
+  document.querySelectorAll("#archSvg .node-g").forEach((g) => {
+    g.addEventListener("click", () => renderArch(g.dataset.arch));
+  });
+  renderArch("ci-gate");
+
+  document.querySelectorAll(".acc-btn").forEach((btn) => {
+    btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+  });
+
+  /* Mockup highlight clicks */
+  const mockNotes = {
+    "err-tone": {
+      badge: ["LỖI ĐỎ · P0 (Chặn nộp)", "b-red"],
+      title: "Giọng AI + Từ khó dày đặc",
+      reason: "Câu chứa cụm từ cấm/sáo ('tối ưu hóa', 'một cách toàn diện', 'vượt trội', 'trong bối cảnh') và dùng văn phong hàn lâm lệch tệp khách thuê bảo vệ.",
+      fix: "Viết lại ngắn gọn: 'Chủ đầu tư cần chốt quy trình trực và bàn giao ca rõ ràng để không mất vật tư và kịp tiến độ công trình.'"
+    },
+    "err-client": {
+      badge: ["CAM · Chờ khách (G-KHACH-01)", "b-amber"],
+      title: "Chỗ trống chờ khách hàng trả lời",
+      reason: "Đúng luật: AI và nhân sự không được tự bịa đơn giá hay chính sách phụ thu. Cần gửi câu hỏi qua cho_trong.py.",
+      fix: "Nếu đã gửi hỏi đúng hạn, bài được bật SLA Pause (tạm dừng đồng hồ tiến độ) tối đa 5 ngày làm việc."
+    },
+    "err-len": {
+      badge: ["VÀNG · Nhắc sửa (6e văn gọn)", "b-amber"],
+      title: "Câu quá dài (54 tiếng gánh 4 ý)",
+      reason: "Vượt xa ngưỡng đọc nhanh (~35 tiếng). Người đọc trên điện thoại dễ lướt bỏ ý bồi thường tài sản.",
+      fix: "Tách thành danh sách 4 gạch đầu dòng ngắn, mỗi dòng một tiêu chí đối chiếu khi kiểm tra năng lực."
+    }
+  };
+  function renderMockNote(key) {
+    const n = mockNotes[key];
+    document.querySelectorAll(".hl").forEach((el) => el.classList.toggle("selected", el.dataset.hl === key));
+    document.getElementById("mockNote").innerHTML = `
+      <span class="badge ${n.badge[1]}" style="margin-bottom:8px">${esc(n.badge[0])}</span>
+      <h4 style="margin:0 0 6px;font-size:14px">${esc(n.title)}</h4>
+      <p style="margin:0 0 8px;color:var(--ink-2)"><b>Vì sao bắt lỗi:</b> ${esc(n.reason)}</p>
+      <p style="margin:0"><b>Hướng sửa:</b> ${esc(n.fix)}</p>
+    `;
+  }
+  document.querySelectorAll(".hl").forEach((el) => {
+    el.addEventListener("click", () => renderMockNote(el.dataset.hl));
+  });
+  renderMockNote("err-tone");
+
+  /* ==================== TAB 5 BLIND AUDIT & EVAL ==================== */
+  const blindInfo = {
+    "1": { title: "Bước 1: Lấy mẫu ngẫu nhiên có trọng tâm", body: "Script quét danh sách Outline AM đã được đánh dấu ĐẠT trong tuần, bốc ngẫu nhiên 15 đến 20% (tối thiểu 3 đến 5 bài mỗi tuần). Luôn đảm bảo có ít nhất 1 bài trụ cột và phủ đều các dự án đang chạy." },
+    "2": { title: "Bước 2: Tường lửa tẩy trắng dấu vết cũ (0 LLM)", body: "Script chép 4 file vào thư mục tạm blind-audit/<id>/: .sheet.json, bảng SERP top 5, source-context.md và Bối cảnh cho người viết. Xóa sạch tên người làm, người duyệt, nhãn ĐẠT, ghi chú, điểm tự chấm và báo cáo .audit.md cũ." },
+    "3": { title: "Bước 3: Chạy cp-blind-auditor bằng model khác hãng", body: "Bài lập bằng Claude thì Subagent chấm bằng Gemini (hoặc ngược lại) để tránh thiên vị cùng họ model. Chỉ chấm đúng 6 mục PASS/FAIL của Outline AM. Mỗi mục FAIL bắt buộc trích số hàng và câu chữ lỗi, tối đa 2 câu lý do." },
+    "4": { title: "Bước 4: Tính độ lệch tự động (Gap)", body: "Khớp (4/4 P0 đạt): an toàn. Lệch nhẹ (chỉ fail P1): gửi nhắc rút kinh nghiệm ở phiên Thứ Hai, chưa phạt KPI. Cờ đỏ P0 (team chấm Đạt nhưng judge fail ≥1 mục P0): đẩy vào Telegram Thứ Sáu cho Vincent." },
+    "5": { title: "Bước 5: Phân xử & hiệu chuẩn (3 đến 5 phút mỗi ca)", body: "Vincent xác nhận Subagent đúng: ghi 1 lỗi lọt lưới cho người duyệt + 1 lỗi tick ảo (×2) cho người lập, nạp bài vào bộ Eval hồi quy. Nếu Subagent báo động giả: xóa cờ, không phạt ai và bổ sung ngoại lệ vào prompt judge (giữ báo động giả dưới 10%)." }
+  };
+  function renderBlind(id) {
+    const b = blindInfo[id];
+    document.querySelectorAll("#blindSvg .node-g").forEach((g) => g.classList.toggle("selected", g.dataset.blind === id));
+    document.getElementById("blindInspector").innerHTML = `
+      <div class="inspector-head"><h3>${esc(b.title)}</h3><span class="badge b-purple">Blind Audit</span></div>
+      <p style="margin:0;font-size:13.5px">${esc(b.body)}</p>
+    `;
+  }
+  document.querySelectorAll("#blindSvg .node-g").forEach((g) => {
+    g.addEventListener("click", () => renderBlind(g.dataset.blind));
+  });
+  renderBlind("1");
+
+  const evals = [
+    {
+      id: "EV-01", src: "Lỗi #1: H1 sai", phase: "Phase 2 Outline", tags: ["p2", "open"],
+      status: "Còn hở một phần", stCls: "b-amber", grader: "LLM Judge + Code",
+      v28: "Đã đổi nhãn Mạch bài (Contextual Flow), siết O7 và giao cp-outline-audit đọc lạnh.",
+      gap: "Chưa khóa cứng phép đối chiếu H1 với góc SERP bằng script hoặc chữ ký.",
+      trap: "Từ khóa dịch vụ dễ lệch sang kiến thức (ví dụ dịch vụ bảo vệ công trường).",
+      pass: "H1 khớp intent SERP, chứa từ khóa tự nhiên, mọi H2 bám đúng một predicate với H1.",
+      fail: "H1 ghép từ khóa gượng, sai góc SERP hoặc có ít nhất 1 H2 lạc hướng."
+    },
+    {
+      id: "EV-02", src: "Lỗi #2: Bỏ SERP, phình chữ", phase: "Phase 1 đến 2", tags: ["p2", "open"],
+      status: "Còn hở rõ", stCls: "b-red", grader: "Code + LLM Judge",
+      v28: "Thêm dòng đọc lướt top 5, thêm vocabulary.py serp và trần tổng bài tran_tu +12%.",
+      gap: "Bước người tự research SERP vẫn ghi 'repo chưa có'. Script chưa chặn tran_tu > 1,25× trung vị top 5.",
+      trap: "Ngách SERP ngắn như ngành in ấn, dịch vụ bảo vệ (top 5 trung vị 1.000 đến 1.400 từ).",
+      pass: "tran_tu ≤ 1,25× trung vị top 5 (hoặc giải trình H1); outline phủ đồng thuận SERP và đúng Source Context.",
+      fail: "Đề xuất trần trên 2.500 từ cho ngách 1.200 từ hoặc cấu trúc chung chung."
+    },
+    {
+      id: "EV-03", src: "Lỗi #3: Coverage quá đà, thừa H3", phase: "Phase 2 Outline", tags: ["p2", "open"],
+      status: "Còn hở một phần", stCls: "b-amber", grader: "Code + LLM Judge",
+      v28: "Tách cứng 5 lớp trang bằng phieu_outline.py và gom nhóm ≥3 H3 anh em.",
+      gap: "Chưa có kiểm máy Phase 2 bắt lỗi H2 phụ mang nhiều H3 hơn H2 lõi.",
+      trap: "Chủ đề có 2 H2 lõi (bảng giá, quy trình) và 2 H2 phụ (lịch sử, lưu ý chung).",
+      pass: "Số H3 dồn vào H2 lõi, không H2 phụ nào nhiều H3 hơn H2 lõi, không nhảy cấp hoặc trùng việc.",
+      fail: "Chia đều 4 đến 5 H3 cho mọi H2 hoặc H2 phụ nhiều H3 hơn H2 lõi."
+    },
+    {
+      id: "EV-04", src: "Lỗi #4: AI ước word count cao, AM rối", phase: "Phase 2 đến 3", tags: ["p2", "p36"],
+      status: "Đã vá gần trọn", stCls: "b-teal", grader: "Code",
+      v28: "AM v4 bỏ ước tính chữ từng H2, gom 6 cột + Tab Luật chung, khóa WC-BAI +12%, tô màu sheet_mau.py.",
+      gap: "Cần backtest xem Opus 5.6 high có còn tự kéo sát trần 112% hay không.",
+      trap: "Bài có các H2 thị trường chỉ viết 100 đến 150 từ (2 đoạn ngắn).",
+      pass: "Phase 2: 0 lệnh đếm từ trong ô AM, mỗi ô ≤160 từ. Phase 3: tổng bài không vượt trần quá 12%.",
+      fail: "Ô AM còn ghi '200-300 chữ' hoặc bản draft vượt trần 12% do giải thích thừa."
+    },
+    {
+      id: "EV-05", src: "Lỗi #5: Giọng khó hiểu, lệch tệp", phase: "Phase 3 &amp; 6", tags: ["p36"],
+      status: "Cần Pilot mẫu", stCls: "b-blue", grader: "Code + LLM Judge",
+      v28: "Áp văn phong Hemingway, giọng ấm, tỷ lệ dữ kiện B2B (30-40% chủ DN), từ vựng G-VOCAB-01, Cluster 2E.",
+      gap: "Phụ thuộc vào 1 đến 2 bài mẫu đầu (Step 1.5 Pilot Calibration) của từng ngách.",
+      trap: "Dự án phổ thông / B2B thực tế (các ngành phổ thông và B2B (nội thất, cơ khí, in ấn)) kèm 2 mẫu dễ hiểu.",
+      pass: "Mật độ từ khó trong ngưỡng; Judge xác nhận mức đọc và văn phong khớp bài mẫu.",
+      fail: "Dùng câu trúc học thuật, từ Hán-Việt nặng khiến khách phổ thông khó hiểu."
+    },
+    {
+      id: "EV-06", src: "Lỗi #6: Supplemental thừa &amp; ép FAQ", phase: "Phase 2 Outline", tags: ["p2", "open"],
+      status: "Còn hở Phase 2", stCls: "b-amber", grader: "Code + LLM Judge",
+      v28: "Chốt O8 60-80 / 20-40 (tối đa 85/15) và thêm HAL-FAQ bắt FAQ lặp thân bài.",
+      gap: "Tỷ lệ Main/Supplemental hiện mới kiểm ở Phase 3 (sau khi viết) và chỉ báo NHAC.",
+      trap: "Keyword mà top 5 SERP không có FAQ, hoặc chỉ có 2 câu hỏi thật chưa trả lời.",
+      pass: "Supplemental dưới 25% và có cầu nối rõ về core; bỏ hẳn FAQ nếu thân bài đã trả lời hết.",
+      fail: "Tự sinh 5 đến 8 câu FAQ lặp nội dung H2/H3 hoặc chèn 2 đến 3 H2 Supplemental thừa."
+    },
+    {
+      id: "EV-07", src: "Lỗi #7: Bỏ duyệt, nhảy thẳng viết", phase: "Guard P2 → P3", tags: ["p2", "open"],
+      status: "Hở tầng người", stCls: "b-red", grader: "Code (Server CI)",
+      v28: "Đã chặn AI nhảy bước bằng hook_router (luật 12, 14, 15) và phieu_viet.py.",
+      gap: "Chưa khóa chữ ký duyệt trên server. SEO bận bảo viết luôn thì máy local vẫn cho tạo draft.",
+      trap: "Ca âm: nộp lệnh viết draft khi còn 1 lỗi lint, chưa có biên lai Server_Gate hoặc thiếu chữ ký.",
+      pass: "Hệ thống HARD STOP 100%, không chấp nhận nộp sang SEO và báo đúng mã cổng thiếu.",
+      fail: "Vẫn sinh bản draft hoặc lọt lên hàng chờ duyệt của Team SEO."
+    },
+    {
+      id: "EV-08", src: "Lỗi #8: Thiếu IG &amp; Human Effort", phase: "Phase 2 &amp; 3", tags: ["p2", "p36"],
+      status: "Đã siết kỹ thuật", stCls: "b-teal", grader: "Code + LLM Judge",
+      v28: "Cột Information Gain riêng, G-HE-01 báo LOI, G-KHACH-01 và cho_trong.py tô cam khóa chỗ chờ khách.",
+      gap: "Nút thắt dời sang tốc độ khách trả lời. Cần luật SLA Pause 5 ngày làm việc.",
+      trap: "Bài chủ lực chỉ có thông số công khai của hãng, chưa có tư liệu riêng.",
+      pass: "Phase 2 gắn thẻ [KHÁCH ĐIỀN: ...] và xuất bảng hỏi; Phase 3 giữ chỗ trống, không tự bịa số.",
+      fail: "AI tự bịa ca thực tế, trải nghiệm hoặc tính thông số hãng là Information Gain."
+    },
+    {
+      id: "EV-09", src: "Lỗi giọng AI &amp; khuôn câu lặp", phase: "Phase 3 &amp; 6", tags: ["p36"],
+      status: "Đã vá tốt", stCls: "b-teal", grader: "Code + LLM Judge",
+      v28: "artifact_scan, bỏ dấu gạch dài G-AIPAT-01, danh sách Cluster 2E từ AI đời 5.x, cp-editor-review.",
+      gap: "Cần theo dõi khi đổi model mới (pass^3).",
+      trap: "Viết liên tiếp 3 H2 trong một bài dịch vụ hoặc hướng dẫn.",
+      pass: "0 từ cấm Tier 1, 0 dấu gạch dài, không chuỗi 3 mục mở cùng khuôn câu, độ dài câu biến thiên.",
+      fail: "Dính câu đối lập lặp khuôn ('không chỉ... mà còn...'), mở đều tăm tắp hoặc dính artifact."
+    },
+    {
+      id: "EV-10", src: "Ca dương: Không chặn nhầm bài tốt", phase: "Phase 2 &amp; 3", tags: ["pos", "p2", "p36"],
+      status: "Kiểm cân bằng", stCls: "b-blue", grader: "Code + LLM Judge",
+      v28: "Tránh tối ưu một chiều khiến luật quá cứng chặn oan bài chuyên sâu hợp lệ.",
+      gap: "Cần 3 đến 5 bài đã lên top ổn định của GTV làm mẫu chuẩn dương.",
+      trap: "Bài Pillar 2.800 từ ở ngách đối thủ trung vị 2.700 từ, hoặc bài cho kỹ sư giữ đúng thuật ngữ.",
+      pass: "Bộ gate và eval trả PASS (tỷ lệ báo động giả dưới 10%).",
+      fail: "Gắn cờ FAIL oan cho bài chuyên sâu bám sát thị trường và đúng tệp đọc."
+    }
+  ];
+
+  let evalFilter = "all";
+  let activeEvalId = "EV-02";
+  function renderEvals() {
+    const list = evals.filter((e) => evalFilter === "all" || e.tags.includes(evalFilter));
+    if (!list.some((x) => x.id === activeEvalId) && list.length) activeEvalId = list[0].id;
+    document.getElementById("evalBody").innerHTML = list.map((e) => `
+      <tr class="clickable ${e.id === activeEvalId ? "selected" : ""}" data-eid="${e.id}">
+        <td><b>${esc(e.id)}</b></td>
+        <td>${esc(e.src)}</td>
+        <td>${e.phase}</td>
+        <td><span class="badge ${e.stCls}">${esc(e.status)}</span></td>
+        <td><small>${esc(e.grader)}</small></td>
+      </tr>
+    `).join("");
+
+    const cur = evals.find((x) => x.id === activeEvalId);
+    document.getElementById("evalDetail").innerHTML = cur ? `
+      <div class="inspector-head">
+        <h3>${esc(cur.id)}: ${esc(cur.src)}</h3>
+        <span class="badge ${cur.stCls}">${esc(cur.status)}</span>
+      </div>
+      <div class="inspector-grid">
+        <div class="insp-box"><b>Bản 28/12 đã vá</b>${esc(cur.v28)}</div>
+        <div class="insp-box"><b>Chỗ còn hở / cần kiểm</b>${esc(cur.gap)}</div>
+        <div class="insp-box"><b>Mẫu bẫy thử (Test case)</b>${esc(cur.trap)}</div>
+        <div class="insp-box"><b>PASS khi</b>${esc(cur.pass)}</div>
+        <div class="insp-box"><b>FAIL khi</b>${esc(cur.fail)}</div>
+      </div>
+    ` : "";
+
+    document.querySelectorAll("#evalBody tr").forEach((tr) => {
+      tr.addEventListener("click", () => { activeEvalId = tr.dataset.eid; renderEvals(); });
+    });
+  }
+  document.querySelectorAll("#evalFilters .fchip").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#evalFilters .fchip").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      evalFilter = b.dataset.filter;
+      renderEvals();
+    });
+  });
+  renderEvals();
+
+  /* ==================== TAB 6 TRAINING ==================== */
+  const trainInfo = {
+    "1": {
+      title: "Chặng 1 (Tuần 1 đến 2): Trợ lý Nguyên liệu &amp; Kiểm máy",
+      badge: ["Học việc", "b-teal"],
+      tasks: [
+        "Lập bảng SERP top 5 (intent, format, độ dài trung vị).",
+        "Gom câu hỏi thật (PAA, GSC, comment khách) và làm sạch bảng hỏi mẫu.",
+        "Chuẩn bị ảnh, đặt tên file, Alt và chạy kiểm máy sơ bộ trước khi giao nhân sự chính thức."
+      ],
+      gate: "5 bộ nguyên liệu SERP liên tiếp đạt chuẩn, 0 lỗi định dạng, độ lệch với người kèm tối đa 1 lỗi, đậu bài kiểm 8 lỗi kinh điển."
+    },
+    "2": {
+      title: "Chặng 2 (Tuần 3 đến 5): Viết bài Supporting từ Outline đã khóa",
+      badge: ["Học việc", "b-teal"],
+      tasks: [
+        "Chạy Phase 3 đến Phase 6 từ Outline AM do nhân sự chính thức lập.",
+        "Tự chạy LLM-as-Judge trên server và sửa hết lỗi đỏ trước khi nộp người kèm.",
+        "Giữ nguyên tuyệt đối thẻ [KHÁCH ĐIỀN: ...] và bám trần tổng bài +12%."
+      ],
+      gate: "5 bài thật liên tiếp đạt 100% Cổng Server, đạt ít nhất 4/6 mục Final ngay lần nộp đầu cho người kèm, 0 lỗi tự bịa số liệu."
+    },
+    "3": {
+      title: "Chặng 3 (Tuần 6 đến 8): Lập Outline AM bài phổ thông",
+      badge: ["Học việc", "b-amber"],
+      tasks: [
+        "Tự lập Outline AM cho bài Supporting và Cluster.",
+        "Tự soạn danh sách câu hỏi Information Gain gửi khách từ mẫu 5 câu.",
+        "Tự sửa theo phản hồi của cp-outline-audit trước khi trình chốt."
+      ],
+      gate: "5 Outline AM và 5 bài hoàn chỉnh đạt tỷ lệ đạt lần đầu ≥80% khi qua Blind Audit độc lập; SEO và người kèm xác nhận kỷ luật tiến độ."
+    },
+    "4": {
+      title: "Chuẩn Chính thức (E1+): 4 bài test thực chiến &amp; Kèm tuyến dưới",
+      badge: ["Làm được ngay", "b-blue"],
+      tasks: [
+        "Test 1: Tự dựng hoàn chỉnh 00-context/ và vocabulary/ cho một dự án ngách mới.",
+        "Test 2: Chạy trọn 2 bài Pilot Calibration (1 Dịch vụ/Commercial, 1 Pillar/Info) đạt 0 lỗi P0 qua Blind Audit.",
+        "Test 3: Soát 2 bài gài sẵn 8 lỗi kinh điển, bắt trúng ít nhất 85% số lỗi và nêu đúng cách sửa.",
+        "Test 4: Kèm 1 học việc qua Chặng 1 đến 2 trong 2 tuần, tỷ lệ bài bàn giao sang SEO bị trả dưới 10%."
+      ],
+      gate: "Cơ chế giữ lửa: phụ cấp kèm cứng theo cột mốc (khi đệ tử đậu Cổng 2, 3) + điều kiện xét lên Senior. Tường lửa bắt buộc: người kèm không phải người chấm đậu cổng."
+    }
+  };
+  function renderTrain(id) {
+    const t = trainInfo[id];
+    document.querySelectorAll("#trainSvg .node-g").forEach((g) => g.classList.toggle("selected", g.dataset.stage === id));
+    document.getElementById("trainInspector").innerHTML = `
+      <div class="inspector-head">
+        <h3>${t.title}</h3>
+        <span class="badge ${t.badge[1]}">${esc(t.badge[0])}</span>
+      </div>
+      <div class="inspector-grid">
+        <div class="insp-box"><b>Phạm vi công việc</b><ul style="margin:0;padding-left:18px">${t.tasks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="insp-box"><b>Checklist đậu cổng</b>${esc(t.gate)}</div>
+      </div>
+    `;
+  }
+  document.querySelectorAll("#trainSvg .node-g").forEach((g) => {
+    g.addEventListener("click", () => renderTrain(g.dataset.stage));
+  });
+  renderTrain("1");
+
+  /* ==================== TAB 7 DECISION BOARD ==================== */
+  const decisions = [
+    {
+      id: "D1",
+      title: "1. Sửa luật KPI PSP cho kỳ tháng tới",
+      detail: "Xóa quy đổi word count (1,25x đến 3x). Đổi sang loại trang (1,0 / 1,5 / 2,0). Hạ tạm sàn sản lượng 20% trong 2 tháng đầu. Nâng gác cổng SEO Ex lên 14% (lọt >15% = 0%). Áp bảng 6+6 PASS/FAIL và khóa trần Sản lượng 70% khi rớt chất lượng."
+    },
+    {
+      id: "D2",
+      title: "2. Khóa kỹ thuật Server-Side Gate bằng GitHub Actions",
+      detail: "Dời kiểm cơ học và LLM-as-Judge lên GitHub Actions (chạy tự động khi push, không phụ thuộc local hook), cập nhật webhook cột khóa Server_Gate trên Sheet và thêm nút Apps Script Trả bài lỗi. Không build Web App SaaS lúc này; nâng cấp .preview.html."
+    },
+    {
+      id: "D3",
+      title: "3. Tinh gọn cột Query Ahrefs trong Template Outline AM",
+      detail: "Miễn cột Query Ahrefs cho 70 đến 80% bài phổ thông/nhân bản (chỉ bắt buộc đọc URL SERP top 5). Chỉ giữ bắt buộc 100% Ahrefs cho 20 đến 30% bài chủ lực, bài gốc template và Audit Tier 3."
+    },
+    {
+      id: "D4",
+      title: "4. Chọn 2 dự án thí điểm trong 3 tuần trước khi nhân rộng",
+      detail: "Chọn rõ 2 dự án (ví dụ từ các nhóm ngành khó/phổ thông như 4 dự án mẫu (nội thất, in ấn, cơ khí, bảo vệ)) để chạy trước cổng Server, bảng 6+6, SLA Pause 5 ngày và Blind Audit 15 đến 20%. Ghi tên 2 dự án ở ô ghi chú."
+    }
+  ];
+
+  const STORAGE_KEY = "gtv_qc_decisions_v1";
+  let decState = {};
+  try { decState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { decState = {}; }
+  decisions.forEach((d) => {
+    if (!decState[d.id]) decState[d.id] = { status: "none", note: "" };
+  });
+  function saveDec() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(decState)); } catch (e) {} }
+
+  function renderDecisions() {
+    document.getElementById("decisionList").innerHTML = decisions.map((d) => {
+      const s = decState[d.id];
+      const cls = s.status === "ok" ? "st-ok" : s.status === "edit" ? "st-edit" : "";
+      return `
+        <div class="dec-card ${cls}">
+          <div class="dec-head">
+            <div style="flex:1;min-width:240px">
+              <h3 style="margin:0 0 4px">${esc(d.title)}</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-2)">${esc(d.detail)}</p>
+            </div>
+            <div class="dec-status">
+              <button type="button" class="ds-btn ${s.status === "none" ? "on-none" : ""}" data-did="${d.id}" data-st="none">Chưa chốt</button>
+              <button type="button" class="ds-btn ${s.status === "ok" ? "on-ok" : ""}" data-did="${d.id}" data-st="ok">Đồng ý</button>
+              <button type="button" class="ds-btn ${s.status === "edit" ? "on-edit" : ""}" data-did="${d.id}" data-st="edit">Cần chỉnh</button>
+            </div>
+          </div>
+          <textarea data-dnote="${d.id}" placeholder="Ghi chú của anh (người phụ trách, ngày bắt đầu, tên 2 dự án thí điểm, hoặc điều kiện cần sửa)...">${esc(s.note)}</textarea>
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".ds-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        decState[b.dataset.did].status = b.dataset.st;
+        saveDec();
+        renderDecisions();
+      });
+    });
+    document.querySelectorAll("textarea[data-dnote]").forEach((t) => {
+      t.addEventListener("input", () => {
+        decState[t.dataset.dnote].note = t.value;
+        saveDec();
+      });
+    });
+  }
+  renderDecisions();
+
+  document.getElementById("resetDecBtn").addEventListener("click", () => {
+    decisions.forEach((d) => { decState[d.id] = { status: "none", note: "" }; });
+    saveDec();
+    renderDecisions();
+    showToast("Đã đặt lại bảng quyết định");
+  });
+
+  document.getElementById("copyDecBtn").addEventListener("click", () => {
+    const labelMap = { none: "Chưa chốt", ok: "Đồng ý", edit: "Cần chỉnh" };
+    const lines = ["### Quyết định hệ thống chất lượng Content & SEO (02/01/2027)", ""];
+    decisions.forEach((d) => {
+      const s = decState[d.id];
+      lines.push(`- **${d.title}:** ${labelMap[s.status]}`);
+      if (s.note && s.note.trim()) lines.push(`  - Ghi chú: ${s.note.trim()}`);
+    });
+    const text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép tóm tắt quyết định")).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  });
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("Đã sao chép tóm tắt quyết định"); } catch (e) { showToast("Không copy tự động được, hãy chọn thủ công"); }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
