@@ -160,6 +160,10 @@ td small{display:block;font-size:14.5px;color:var(--ink-2);margin-top:2px}
 .q textarea{width:100%;min-height:52px;margin-top:12px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);padding:10px 14px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.map{padding:10px}.map svg{display:block;width:100%;min-width:880px;height:auto;font-family:inherit}
+.map .nd rect{fill:var(--bg);stroke:var(--line-2);stroke-width:1.3}.map text{fill:var(--ink)}.map .t{font-size:14.5px;font-weight:600}.map .s{font-size:13.5px;fill:var(--ink-2)}.map .lb{font-size:13.5px;font-weight:500;fill:var(--ink-2)}
+.map .ed{fill:none;stroke:var(--ink-2);stroke-width:1.8}.map .rr{stroke:var(--red)}.map marker .g{fill:var(--ink-2)}.map marker .r{fill:var(--red)}
+.map [data-e]{transition:opacity .2s}.map .off{opacity:.16}
 @media(max-width:1180px){.pick.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.pick.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{grid-template-columns:1fr}}
 @media(max-width:940px){
 .app{display:block}
@@ -302,8 +306,18 @@ table.st thead{display:none}table.st tr{display:block;padding:12px 0;border-bott
 
 <section class="view" id="quy-trinh" hidden>
   <h1>Quy trình 10 bước</h1>
-  <p class="lead">Mỗi bài đi qua hai cổng: cổng Outline trước khi viết và cổng Final trước khi đăng. Bấm từng bước để xem ai làm, làm gì và luật cần nhớ.</p>
+  <p class="lead">Mỗi bài đi qua hai cổng: cổng Outline trước khi viết và cổng Final trước khi đăng. Chọn một trường hợp để xem bài đi đường nào.</p>
   <div class="blk" style="margin-top:28px">
+    <h2>Lưu đồ theo từng trường hợp</h2>
+    <p>Mũi tên đỏ là lúc bài quay lại hoặc phải xử lý riêng.</p>
+    <div class="seg" id="mapSeg" style="margin-bottom:14px"></div>
+    <div class="legend"><span><i style="--c:var(--seo)"></i>SEO</span><span><i style="--c:var(--content)"></i>Content</span><span><i style="--c:var(--may)"></i>Máy</span><span><i style="--c:var(--ceo)"></i>CEO, Account, Lead</span></div>
+    <div class="tw map"><svg id="mapSvg" viewBox="0 0 972 530" role="img" aria-label="Lưu đồ bài viết từ lúc nhận tới lúc chấm lại, chia theo trường hợp"></svg></div>
+    <div class="note" id="mapTxt" role="status"></div>
+  </div>
+  <div class="blk">
+    <h2>Chi tiết từng bước</h2>
+    <p>Bấm một bước để xem ai làm, làm gì và luật cần nhớ.</p>
     <div class="legend"><span><i style="--c:var(--seo)"></i>SEO</span><span><i style="--c:var(--content)"></i>Content</span><span><i style="--c:var(--may)"></i>Máy kiểm</span><span><i style="--c:var(--ceo)"></i>CEO</span></div>
     <div class="pick c4" id="flow"></div>
     <div class="note"><p>Cổng máy ở bước 4 và 7 chưa dựng. Trong pilot, người làm tự chạy script rồi SEO chấm. Khi cổng máy chạy, bài chưa qua máy thì SEO không mở đọc và không tính sản lượng.</p></div>
@@ -1203,6 +1217,36 @@ Cảm ơn bạn.` }
   const FLOW = [["1", "Nền SEO", "30 ngày đầu dự án", "seo", "SEO"], ["2", "Xem top 5 Google", "Ahrefs chỉ cho bài chủ lực", "content", "Content"], ["3", "Lập outline", "Một trần độ dài cho cả bài", "content", "Content"], ["4", "Cổng máy: outline", "Lỗi thì về bước 3", "may", "Máy kiểm"], ["5", "SEO duyệt outline", "6 mục. Trả thì về bước 3", "seo", "SEO"], ["6", "Viết và sửa giọng", "Dùng công cụ AI nào cũng được", "content", "Content"], ["7", "Cổng máy: bài Final", "Lỗi thì về bước 6", "may", "Máy kiểm"], ["8", "SEO duyệt Final", "5 mục. Trả thì về bước 6", "seo", "SEO"], ["9", "Chấm lại độc lập", "Thứ Sáu, 3 đến 5 bài đã Đạt", "may", "Máy kiểm"], ["10", "Nhịp của CEO", "Thứ Hai 30 phút, Thứ Sáu 20 phút", "ceo", "CEO"], ["11", "Học từ lỗi", "Lỗi thật vào bộ thử", "", "Sau mỗi tuần"]];
   picker($("#flow"), FLOW.map((f) => ({ id: f[0], t: (f[0] === "11" ? "" : f[0] + ". ") + f[1], s: f[2], c: f[3], rl: f[4] })), (x) => { const n = flowNodes[x.id]; return `<h3>${esc(n.title)}</h3>${kv([["Ai làm", n.owner], ["Làm gì", n.io], ["Luật cần nhớ", n.lock], ["KPI (đề xuất)", n.kpi]])}`; }, 4);
   picker($("#prio"), priorities.map((p, i) => ({ t: p.title, s: p.sub, rl: "Nấc " + (i + 1) + (i ? "" : ", đang làm") })), (x, i) => `<p>${esc(priorities[i].desc)}</p><p><b>${esc(priorities[i].gate)}</b></p>`);
+
+
+  /* Lưu đồ theo trường hợp */
+  const ND = { nhan: [16, 80, "Nhận bài", "Trong sức duyệt", "ceo"], ol: [212, 80, "Lập outline", "Content", "content"], so: [408, 80, "Kiểm outline", "Script", "may"], do: [604, 80, "Duyệt outline", "SEO, 6 mục", "seo"], viet: [800, 80, "Viết bài", "Content", "content"],
+    cho: [16, 196, "Xếp hàng", "Giãn sang tuần sau", "ceo"], kh: [212, 196, "Chờ khách", "Tối đa 5 ngày", "content"], ac: [408, 196, "Xử lý quá hạn", "Account hoặc Lead", "ceo"],
+    sf: [800, 330, "Kiểm bài Final", "Script", "may"], df: [604, 330, "Duyệt Final", "SEO, 5 mục", "seo"], dang: [408, 330, "Xong, đăng bài", "Ghi Done", "content"], lai: [212, 330, "Chấm lại", "Thứ Sáu, bốc mẫu", "may"], px: [16, 330, "Phân xử", "Vincent", "ceo"],
+    hoc: [16, 450, "Học từ lỗi", "Sửa bài hoặc máy", "may"], ok: [212, 450, "Giữ nguyên", "Hai bên khớp", "content"], her: [408, 450, "Hermes quét bài Done chưa có người duyệt", "Chạy tay trong pilot, chưa bật tự động", "may", 352] };
+  const ED = { a: "M172 112H210", b: "M368 112H406", c: "M564 112H602", d: "M760 112H798", e: "M910 144V328", f: "M800 362H762", g: "M604 362H566", h: "M408 362H370", i: "M212 362H174", j: "M94 394V448", k: "M290 394V448",
+    q1: "M64 144V194", q2: "M124 196V146", k1: "M260 144V194", k2: "M320 196V146", k3: "M368 226H406", k4: "M486 196V146", r1: "M682 80V46H290V78", r2: "M682 330V290H846V146", m1: "M486 394V448", m2: "M682 450V396" };
+  const BACK = ["r1", "r2", "q1", "k3", "i", "j", "m1", "m2"];
+  const LB = [["r1", 486, 36, "Trả: sửa outline"], ["r2", 764, 280, "Trả: sửa bài"], ["q1", 20, 174, "Vượt"], ["k1", 222, 174, "Hỏi"], ["k2", 328, 174, "Đã trả lời"], ["k3", 388, 274, "Quá 5 ngày"], ["i", 193, 318, "Lệch"], ["k", 300, 426, "Khớp"], ["m1", 496, 426, "Chưa duyệt"], ["m2", 692, 426, "Trả về duyệt"]];
+  const MAIN = "nhan a ol b so c do d viet e sf f df g dang";
+  const CS = [
+    ["Tất cả", "", "Chọn một trường hợp để xem bài đi đường nào và ai phải làm gì."],
+    ["Bài đạt ngay", MAIN, "Đường lý tưởng: outline Đạt rồi mới viết, Final Đạt rồi mới ghi Done. Bài này tính vào tỷ lệ đạt lần đầu."],
+    ["Outline bị trả", "ol b so c do r1", "SEO ghi mã lỗi OG và trả về Content. Content sửa, chạy lại script rồi gửi duyệt lại. Chưa Đạt thì chưa viết."],
+    ["Final bị trả", "viet e sf f df r2", "SEO ghi mã lỗi FW và trả về khâu viết. Sửa xong phải qua lại script và SEO."],
+    ["Chờ khách", "ol k1 kh k2 k3 ac k4 so", "Content hỏi khách trước khi viết và ghi ngày gửi. Khách trả lời thì làm tiếp. Quá 5 ngày làm việc thì Account xử lý, hoặc Lead đổi sang tự đo, tự chụp."],
+    ["SEO hết giờ duyệt", "nhan q1 cho q2", "Giảm số bài nhận trong tuần, Account báo giãn lịch. Không bỏ bước duyệt."],
+    ["Quên duyệt", "dang m1 her m2 df", "Bài ghi Done nhưng cột duyệt trống thì quay lại SEO duyệt. Trong pilot, SEO Lead cũng lọc tay mỗi Thứ Sáu."],
+    ["Chấm lại bị lệch", "dang h lai i px j hoc", "Máy chấm khác người thì anh phân xử. Người sót lỗi: sửa bài và thêm ca này vào bộ thử. Máy sai: sửa máy, không tính lỗi cho ai."]
+  ];
+  $("#mapSvg").innerHTML = `<defs>${["g", "r"].map((m) => `<marker id="mk${m}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="${m}" d="M0 0L10 5L0 10z"/></marker>`).join("")}</defs>` +
+    Object.entries(ED).map(([k, d]) => { const r = BACK.includes(k); return `<path class="ed${r ? " rr" : ""}" data-e="${k}" d="${d}" marker-end="url(#mk${r ? "r" : "g"})"/>`; }).join("") +
+    LB.map(([k, x, y, t]) => `<text class="lb" data-e="${k}" x="${x}" y="${y}"${["r1", "r2", "i", "k3"].includes(k) ? ' text-anchor="middle"' : ""}>${t}</text>`).join("") +
+    Object.entries(ND).map(([k, n]) => { const w = n[5] || 156, h = n[1] === 196 ? 60 : 64; return `<g class="nd" data-e="${k}"><rect x="${n[0]}" y="${n[1]}" width="${w}" height="${h}" rx="10"/><rect x="${n[0] + 12}" y="${n[1] + 16}" width="10" height="10" rx="3" style="fill:var(--${n[4]});stroke:none"/><text class="t" x="${n[0] + 29}" y="${n[1] + 26}">${n[2]}</text><text class="s" x="${n[0] + 12}" y="${n[1] + 48}">${n[3]}</text></g>`; }).join("");
+  $("#mapSeg").innerHTML = CS.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${!i}">${c[0]}</button>`).join("");
+  function mapCase(i) { const on = CS[i][1].split(" "); $$("#mapSvg [data-e]").forEach((e) => e.classList.toggle("off", i > 0 && !on.includes(e.dataset.e))); $("#mapTxt").innerHTML = `<p><b>${CS[i][0]}.</b> ${CS[i][2]}</p>`;
+    const first = i && $(`#mapSvg .nd[data-e="${on[0]}"]`), box = $("#mapSvg").parentNode; if (first) box.scrollLeft = Math.min(...on.filter((k) => ND[k]).map((k) => ND[k][0])) * $("#mapSvg").getBoundingClientRect().width / 972 - 16; else box.scrollLeft = 0; }
+  seg($("#mapSeg"), "c", (v) => mapCase(+v)); mapCase(0);
 
   /* Phiếu chấm */
   let gate = "outline"; const gs = {};
