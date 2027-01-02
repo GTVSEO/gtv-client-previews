@@ -320,7 +320,7 @@ table.st thead{display:none}table.st tr{display:block;padding:12px 0;border-bott
     <p>Bấm một bước để xem ai làm, làm gì và luật cần nhớ.</p>
     <div class="legend"><span><i style="--c:var(--seo)"></i>SEO</span><span><i style="--c:var(--content)"></i>Content</span><span><i style="--c:var(--may)"></i>Máy kiểm</span><span><i style="--c:var(--ceo)"></i>CEO</span></div>
     <div class="pick c4" id="flow"></div>
-    <div class="note"><p>Cổng máy ở bước 4 và 7 chưa dựng. Trong pilot, người làm tự chạy script rồi SEO chấm. Khi cổng máy chạy, bài chưa qua máy thì SEO không mở đọc và không tính sản lượng.</p></div>
+    <div class="note"><p>Máy chạy tự động cho bước 4 và 7 chưa dựng. Trong pilot, Content tự chạy script và AI Judge rồi SEO chấm. Khi cổng máy chạy, bài chưa qua máy thì SEO không mở đọc và không tính sản lượng.</p></div>
   </div>
   <div class="blk">
     <h2>Thứ tự bốn nấc của cả công ty</h2>
@@ -532,7 +532,7 @@ table.st thead{display:none}table.st tr{display:block;padding:12px 0;border-bott
     { name: "Mốc 3. Pilot 3 tuần", date: "11 đến 30/01", goal: "Đo số thật trên 2 dự án bằng công cụ đang có. Chưa dựng thêm công cụ.", steps: [
       { t: "Mọi bài của 2 dự án đi qua hai cổng", who: ["Content", "SEO"],
         why: "Chạy tay trước để biết luật nào đúng. Tự động hoá một luật sai chỉ làm ra lỗi nhanh hơn.",
-        ck: ["Content gửi câu hỏi cho khách trước khi viết và ghi ngày gửi.", "Outline: chạy script hết lỗi, SEO chấm 6 mục, Đạt rồi mới viết.", "Final: chạy script, đọc bản xem trước, SEO chấm 5 mục trước khi đăng.", "SEO ghi số phút duyệt từng bài."],
+        ck: ["Content gửi câu hỏi cho khách trước khi viết và ghi ngày gửi.", "Outline: chạy script hết lỗi, AI Judge đọc lạnh, SEO chấm 6 mục, Đạt rồi mới viết.", "Final: chạy script, AI Judge đọc lạnh, SEO chấm 5 mục trước khi đăng.", "SEO ghi số phút duyệt từng bài."],
         done: "mọi bài của 2 dự án có đủ hai kết quả duyệt." },
       { t: "Thứ Hai: 30 phút chấm chung", who: ["Vincent", "SEO", "Content"],
         why: "Hai team nhìn cùng một bài để hiểu giống nhau thế nào là Đạt.",
@@ -634,7 +634,7 @@ Có gì mới từ 05/01:
 
 Việc của mỗi bạn:
 1. Ghi độ dài trung vị của top 5 và trần bài vào outline.
-2. Chạy script kiểm, hết lỗi rồi mới gửi SEO.
+2. Chạy script kiểm tới khi hết lỗi, rồi chạy AI Judge ở một phiên riêng. Sửa xong thì gửi SEO kèm file nhận xét của AI.
 3. Bài cần thông tin của khách: gửi câu hỏi trước khi viết và ghi ngày gửi. Chỗ chưa có thông tin thì để nguyên ô chờ, mình không tự điền.
 4. Thấy mục chấm nào chưa hợp lý thì nói ở buổi Thứ Hai.
 
@@ -736,9 +736,9 @@ Cảm ơn bạn.` }
       kpi: "Nuôi 8% KPI riêng cho tỷ lệ bài chủ lực có tư liệu từ khách hoặc tự đo thật."
     },
     "4": {
-      title: "Bước 4: Cổng Server Outline (bộ chạy trung tâm + LLM Judge)",
+      title: "Bước 4: Script và AI Judge kiểm outline",
       badge: ["Khóa cứng Server", "b-purple"],
-      owner: "Bộ chạy trung tâm trên Mac mini, nhận nhánh submit/** (không phụ thuộc local hook).",
+      owner: "Trong pilot: Content tự chạy. Sau pilot: bộ chạy trung tâm trên Mac mini nhận nhánh submit/**.",
       io: "Chạy outline_sheet.py lint, phieu_outline.py kiem, từ vựng và cp-outline-audit ở phiên mới. Outline của khách chưa được gửi Jev, GLM hay Gemini Decision 2 qua API.",
       lock: "Đạt cả 3 lớp thì ghi Server_Gate = PASS kèm Commit_SHA và Body_SHA256. Phép kiểm nào bị bỏ qua thì tính là BLOCK.",
       kpi: "Chặn lỗi cơ học và lỗi #7 (bỏ duyệt) trước khi tốn 1 phút đọc của Team SEO."
@@ -760,9 +760,9 @@ Cảm ơn bạn.` }
       kpi: "Quy đổi theo loại trang: Supporting 1,0 · Dịch vụ/PDP 1,5 · Pillar có Information Gain thật 2,0."
     },
     "7": {
-      title: "Bước 7: Cổng Server Final & Xuất .preview.html",
+      title: "Bước 7: Script và AI Judge kiểm bài Final",
       badge: ["Khóa cứng Server", "b-purple"],
-      owner: "Bộ chạy trung tâm, khi có nhánh submit/** của bản Final.",
+      owner: "Trong pilot: Content tự chạy. Sau pilot: bộ chạy trung tâm nhận nhánh submit/**.",
       io: "Chạy phase_gate.py 3 và 6 (chặn: WC-BAI +12% ở Phase 3, G-KHACH-01, dấu gạch dài; chỉ nhắc: R35, từ cấm Tier 1), cp-editor-review và render-article.py xuất bản xem trước tô màu câu lỗi.",
       lock: "Cấm nộp tay sang SEO nếu cột Server_Gate chưa xanh.",
       kpi: "Gánh trọn 12 mục cơ học của Writing để SEO chỉ nhìn lỗi phán đoán."
@@ -1214,26 +1214,31 @@ Cảm ơn bạn.` }
   $("#askCopy").onclick = () => copy("Trả lời 4 câu về hệ thống chất lượng Content và SEO:\n\n" + ASK.map((a) => { const s = ans[a.id] || {}; return `${a.t}\n→ ${s.o || "Chưa chọn"}${s.n ? `. Ghi chú: ${s.n}` : ""}`; }).join("\n\n"), "Đã chép câu trả lời");
 
   /* Quy trình */
-  const FLOW = [["1", "Nền SEO", "30 ngày đầu dự án", "seo", "SEO"], ["2", "Xem top 5 Google", "Ahrefs chỉ cho bài chủ lực", "content", "Content"], ["3", "Lập outline", "Một trần độ dài cho cả bài", "content", "Content"], ["4", "Cổng máy: outline", "Lỗi thì về bước 3", "may", "Máy kiểm"], ["5", "SEO duyệt outline", "6 mục. Trả thì về bước 3", "seo", "SEO"], ["6", "Viết và sửa giọng", "Dùng công cụ AI nào cũng được", "content", "Content"], ["7", "Cổng máy: bài Final", "Lỗi thì về bước 6", "may", "Máy kiểm"], ["8", "SEO duyệt Final", "5 mục. Trả thì về bước 6", "seo", "SEO"], ["9", "Chấm lại độc lập", "Thứ Sáu, 3 đến 5 bài đã Đạt", "may", "Máy kiểm"], ["10", "Nhịp của CEO", "Thứ Hai 30 phút, Thứ Sáu 20 phút", "ceo", "CEO"], ["11", "Học từ lỗi", "Lỗi thật vào bộ thử", "", "Sau mỗi tuần"]];
-  picker($("#flow"), FLOW.map((f) => ({ id: f[0], t: (f[0] === "11" ? "" : f[0] + ". ") + f[1], s: f[2], c: f[3], rl: f[4] })), (x) => { const n = flowNodes[x.id]; return `<h3>${esc(n.title)}</h3>${kv([["Ai làm", n.owner], ["Làm gì", n.io], ["Luật cần nhớ", n.lock], ["KPI (đề xuất)", n.kpi]])}`; }, 4);
+  const chay = (a, b, c) => `<div class="note"><p><b>Cách chạy trong pilot, Content tự làm trước khi gửi SEO:</b></p><ol style="margin:0;padding-left:22px"><li>Chạy script: ${a}. Sửa tới khi báo 0 LOI.</li><li>Gọi AI Judge <code>${b}</code> một lượt ở phiên riêng. Nếu công cụ không có sub-agent thì mở phiên mới và cho đọc thẻ của agent này.</li><li>Sửa theo nhận xét trong file <code>${c}</code>, rồi gửi SEO kèm file đó.</li></ol><p style="margin-top:10px">Hiện hệ thống chỉ nhắc khi thiếu lượt AI Judge, chưa chặn. Vì vậy SEO không nhận bài thiếu file nhận xét.</p></div>`;
+  const CHAY = { "4": chay("<code>outline_sheet.py lint</code> và <code>phieu_outline.py kiem</code>", "cp-outline-audit", "&lt;slug&gt;.audit.md"), "7": chay("<code>phase_gate.py</code> 3 và 6", "cp-editor-review", "&lt;slug&gt;.review.md") };
+  const FLOW = [["1", "Nền SEO", "30 ngày đầu dự án", "seo", "SEO"], ["2", "Xem top 5 Google", "Ahrefs chỉ cho bài chủ lực", "content", "Content"], ["3", "Lập outline", "Một trần độ dài cho cả bài", "content", "Content"], ["4", "Script và AI Judge", "Lỗi thì về bước 3", "may", "Máy kiểm"], ["5", "SEO duyệt outline", "6 mục. Trả thì về bước 3", "seo", "SEO"], ["6", "Viết và sửa giọng", "Dùng công cụ AI nào cũng được", "content", "Content"], ["7", "Script và AI Judge", "Lỗi thì về bước 6", "may", "Máy kiểm"], ["8", "SEO duyệt Final", "5 mục. Trả thì về bước 6", "seo", "SEO"], ["9", "Chấm lại độc lập", "Thứ Sáu, 3 đến 5 bài đã Đạt", "may", "Máy kiểm"], ["10", "Nhịp của CEO", "Thứ Hai 30 phút, Thứ Sáu 20 phút", "ceo", "CEO"], ["11", "Học từ lỗi", "Lỗi thật vào bộ thử", "", "Sau mỗi tuần"]];
+  picker($("#flow"), FLOW.map((f) => ({ id: f[0], t: (f[0] === "11" ? "" : f[0] + ". ") + f[1], s: f[2], c: f[3], rl: f[4] })), (x) => { const n = flowNodes[x.id]; return `<h3>${esc(n.title)}</h3>${kv([["Ai làm", n.owner], ["Làm gì", n.io], ["Luật cần nhớ", n.lock], ["KPI (đề xuất)", n.kpi]])}${CHAY[x.id] || ""}`; }, 4);
   picker($("#prio"), priorities.map((p, i) => ({ t: p.title, s: p.sub, rl: "Nấc " + (i + 1) + (i ? "" : ", đang làm") })), (x, i) => `<p>${esc(priorities[i].desc)}</p><p><b>${esc(priorities[i].gate)}</b></p>`);
 
 
   /* Lưu đồ theo trường hợp */
-  const ND = { nhan: [16, 80, "Nhận bài", "Trong sức duyệt", "ceo"], ol: [212, 80, "Lập outline", "Content", "content"], so: [408, 80, "Kiểm outline", "Script", "may"], do: [604, 80, "Duyệt outline", "SEO, 6 mục", "seo"], viet: [800, 80, "Viết bài", "Content", "content"],
-    cho: [16, 196, "Xếp hàng", "Giãn sang tuần sau", "ceo"], kh: [212, 196, "Chờ khách", "Tối đa 5 ngày", "content"], ac: [408, 196, "Xử lý quá hạn", "Account hoặc Lead", "ceo"],
-    sf: [800, 330, "Kiểm bài Final", "Script", "may"], df: [604, 330, "Duyệt Final", "SEO, 5 mục", "seo"], dang: [408, 330, "Xong, đăng bài", "Ghi Done", "content"], lai: [212, 330, "Chấm lại", "Thứ Sáu, bốc mẫu", "may"], px: [16, 330, "Phân xử", "Vincent", "ceo"],
-    hoc: [16, 450, "Học từ lỗi", "Sửa bài hoặc máy", "may"], ok: [212, 450, "Giữ nguyên", "Hai bên khớp", "content"], her: [408, 450, "Hermes quét bài Done chưa có người duyệt", "Chạy tay trong pilot, chưa bật tự động", "may", 352] };
-  const ED = { a: "M172 112H210", b: "M368 112H406", c: "M564 112H602", d: "M760 112H798", e: "M910 144V328", f: "M800 362H762", g: "M604 362H566", h: "M408 362H370", i: "M212 362H174", j: "M94 394V448", k: "M290 394V448",
-    q1: "M64 144V194", q2: "M124 196V146", k1: "M260 144V194", k2: "M320 196V146", k3: "M368 226H406", k4: "M486 196V146", r1: "M682 80V46H290V78", r2: "M682 330V290H846V146", m1: "M486 394V448", m2: "M682 450V396" };
-  const BACK = ["r1", "r2", "q1", "k3", "i", "j", "m1", "m2"];
-  const LB = [["r1", 486, 36, "Trả: sửa outline"], ["r2", 764, 280, "Trả: sửa bài"], ["q1", 20, 174, "Vượt"], ["k1", 222, 174, "Hỏi"], ["k2", 328, 174, "Đã trả lời"], ["k3", 388, 274, "Quá 5 ngày"], ["i", 193, 318, "Lệch"], ["k", 300, 426, "Khớp"], ["m1", 496, 426, "Chưa duyệt"], ["m2", 692, 426, "Trả về duyệt"]];
-  const MAIN = "nhan a ol b so c do d viet e sf f df g dang";
+  const ND = { nhan: [6, 80, "Nhận bài", "Trong sức duyệt", "ceo"], ol: [170, 80, "Lập outline", "Content", "content"], so: [334, 80, "Chạy script", "Content bấm", "may"], jo: [498, 80, "AI Judge", "Đọc lạnh outline", "may"], do: [662, 80, "Duyệt outline", "SEO, 6 mục", "seo"], viet: [826, 80, "Viết bài", "Content", "content"],
+    cho: [6, 196, "Xếp hàng", "Sang tuần sau", "ceo"], kh: [170, 196, "Chờ khách", "Tối đa 5 ngày", "content"], ac: [334, 196, "Xử lý quá hạn", "Account, Lead", "ceo"],
+    sf: [826, 330, "Chạy script", "Content bấm", "may"], jf: [662, 330, "AI Judge", "Đọc lạnh bài", "may"], df: [498, 330, "Duyệt Final", "SEO, 5 mục", "seo"], dang: [334, 330, "Đăng bài", "Ghi Done", "content"], lai: [170, 330, "AI chấm lại", "Thứ Sáu, che tên", "may"], px: [6, 330, "Phân xử", "Vincent", "ceo"],
+    hoc: [6, 450, "Học từ lỗi", "Sửa bài, sửa máy", "may"], ok: [170, 450, "Giữ nguyên", "Hai bên khớp", "content"], her: [334, 450, "Hermes quét bài chưa duyệt", "Chạy tay, chưa bật tự động", "may", 304] };
+  const ED = { a: "M146 112H168", b: "M310 112H332", c: "M474 112H496", c2: "M638 112H660", d: "M802 112H824", e: "M930 144V328", f: "M826 362H804", f2: "M662 362H640", g: "M498 362H476", h: "M334 362H312", i: "M170 362H148", j: "M76 394V448", k: "M240 394V448",
+    q1: "M50 144V194", q2: "M104 196V146", k1: "M210 144V194", k2: "M266 196V146", k3: "M310 226H332", k4: "M404 196V146",
+    r1: "M732 80V46H240V78", s1: "M404 80V46H240V78", u1: "M568 80V46H240V78", r2: "M568 330V290H866V146", s2: "M866 330V146", u2: "M732 330V290H866V146", m1: "M404 394V448", m2: "M568 450V396" };
+  const BACK = ["r1", "r2", "s1", "s2", "u1", "u2", "q1", "k3", "i", "j", "m1", "m2"];
+  const LB = [["r1 s1 u1", 486, 36, "Có lỗi hoặc bị Trả: sửa outline"], ["r2 s2 u2", 716, 280, "Có lỗi hoặc bị Trả: sửa bài"], ["q1", 8, 174, "Vượt"], ["k1", 176, 174, "Hỏi"], ["k2", 273, 174, "Đã trả lời"], ["k3", 322, 274, "Quá 5 ngày"], ["i", 158, 318, "Lệch"], ["k", 250, 426, "Khớp"], ["m1", 414, 426, "Chưa duyệt"], ["m2", 578, 426, "Trả về duyệt"]];
+  const MAIN = "nhan a ol b so c jo c2 do d viet e sf f jf f2 df g dang";
   const CS = [
     ["Tất cả", "", "Chọn một trường hợp để xem bài đi đường nào và ai phải làm gì."],
     ["Bài đạt ngay", MAIN, "Đường lý tưởng: outline Đạt rồi mới viết, Final Đạt rồi mới ghi Done. Bài này tính vào tỷ lệ đạt lần đầu."],
-    ["Outline bị trả", "ol b so c do r1", "SEO ghi mã lỗi OG và trả về Content. Content sửa, chạy lại script rồi gửi duyệt lại. Chưa Đạt thì chưa viết."],
-    ["Final bị trả", "viet e sf f df r2", "SEO ghi mã lỗi FW và trả về khâu viết. Sửa xong phải qua lại script và SEO."],
+    ["Script báo lỗi", "ol b so s1 viet e sf s2", "Content tự bấm chạy script trước khi gửi. Script bắt phần đếm được: trần độ dài, từ cấm, ô còn trống. Còn lỗi thì sửa và chạy lại tới khi hết lỗi, chưa gửi SEO."],
+    ["AI Judge báo lỗi", "ol b so c jo u1 viet e sf f jf u2", "Script sạch rồi AI mới đọc lạnh bằng một phiên không lập bài đó. AI chỉ ra lỗi cần hiểu nghĩa: heading trùng việc, ý thiếu bằng chứng, giọng lệch. Content sửa, SEO đọc bản nhận xét rồi quyết. AI không tự cho Đạt."],
+    ["Outline bị trả", "ol b so c jo c2 do r1", "SEO ghi mã lỗi OG và trả về Content. Content sửa, chạy lại script rồi gửi SEO duyệt lại. Chưa Đạt thì chưa viết."],
+    ["Final bị trả", "viet e sf f jf f2 df r2", "SEO ghi mã lỗi FW và trả về khâu viết. Sửa xong phải qua lại script và SEO."],
     ["Chờ khách", "ol k1 kh k2 k3 ac k4 so", "Content hỏi khách trước khi viết và ghi ngày gửi. Khách trả lời thì làm tiếp. Quá 5 ngày làm việc thì Account xử lý, hoặc Lead đổi sang tự đo, tự chụp."],
     ["SEO hết giờ duyệt", "nhan q1 cho q2", "Giảm số bài nhận trong tuần, Account báo giãn lịch. Không bỏ bước duyệt."],
     ["Quên duyệt", "dang m1 her m2 df", "Bài ghi Done nhưng cột duyệt trống thì quay lại SEO duyệt. Trong pilot, SEO Lead cũng lọc tay mỗi Thứ Sáu."],
@@ -1241,10 +1246,10 @@ Cảm ơn bạn.` }
   ];
   $("#mapSvg").innerHTML = `<defs>${["g", "r"].map((m) => `<marker id="mk${m}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="${m}" d="M0 0L10 5L0 10z"/></marker>`).join("")}</defs>` +
     Object.entries(ED).map(([k, d]) => { const r = BACK.includes(k); return `<path class="ed${r ? " rr" : ""}" data-e="${k}" d="${d}" marker-end="url(#mk${r ? "r" : "g"})"/>`; }).join("") +
-    LB.map(([k, x, y, t]) => `<text class="lb" data-e="${k}" x="${x}" y="${y}"${["r1", "r2", "i", "k3"].includes(k) ? ' text-anchor="middle"' : ""}>${t}</text>`).join("") +
-    Object.entries(ND).map(([k, n]) => { const w = n[5] || 156, h = n[1] === 196 ? 60 : 64; return `<g class="nd" data-e="${k}"><rect x="${n[0]}" y="${n[1]}" width="${w}" height="${h}" rx="10"/><rect x="${n[0] + 12}" y="${n[1] + 16}" width="10" height="10" rx="3" style="fill:var(--${n[4]});stroke:none"/><text class="t" x="${n[0] + 29}" y="${n[1] + 26}">${n[2]}</text><text class="s" x="${n[0] + 12}" y="${n[1] + 48}">${n[3]}</text></g>`; }).join("");
+    LB.map(([k, x, y, t]) => `<text class="lb" data-e="${k}" x="${x}" y="${y}"${["r1 s1 u1", "r2 s2 u2", "i", "k3"].includes(k) ? ' text-anchor="middle"' : ""}>${t}</text>`).join("") +
+    Object.entries(ND).map(([k, n]) => { const w = n[5] || 140, h = n[1] === 196 ? 60 : 64; return `<g class="nd" data-e="${k}"><rect x="${n[0]}" y="${n[1]}" width="${w}" height="${h}" rx="10"/><rect x="${n[0] + 12}" y="${n[1] + 16}" width="10" height="10" rx="3" style="fill:var(--${n[4]});stroke:none"/><text class="t" x="${n[0] + 29}" y="${n[1] + 26}">${n[2]}</text><text class="s" x="${n[0] + 12}" y="${n[1] + 48}">${n[3]}</text></g>`; }).join("");
   $("#mapSeg").innerHTML = CS.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${!i}">${c[0]}</button>`).join("");
-  function mapCase(i) { const on = CS[i][1].split(" "); $$("#mapSvg [data-e]").forEach((e) => e.classList.toggle("off", i > 0 && !on.includes(e.dataset.e))); $("#mapTxt").innerHTML = `<p><b>${CS[i][0]}.</b> ${CS[i][2]}</p>`;
+  function mapCase(i) { const on = CS[i][1].split(" "); $$("#mapSvg [data-e]").forEach((e) => e.classList.toggle("off", i > 0 && !e.dataset.e.split(" ").some((k) => on.includes(k)))); $("#mapTxt").innerHTML = `<p><b>${CS[i][0]}.</b> ${CS[i][2]}</p>`;
     const first = i && $(`#mapSvg .nd[data-e="${on[0]}"]`), box = $("#mapSvg").parentNode; if (first) box.scrollLeft = Math.min(...on.filter((k) => ND[k]).map((k) => ND[k][0])) * $("#mapSvg").getBoundingClientRect().width / 972 - 16; else box.scrollLeft = 0; }
   seg($("#mapSeg"), "c", (v) => mapCase(+v)); mapCase(0);
 
